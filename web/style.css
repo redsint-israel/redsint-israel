@@ -4495,3 +4495,112 @@ html, body {
   .deck-modes-grid,
   .scan-steps-grid { grid-template-columns: 1fr; }
 }
+
+
+/* ========================================================================= */
+/* NEXT-GEN MONOCHROME LUXURY POLISH (AUTH, GLASS HEADER, SHEEN, SCROLLBAR)  */
+/* ========================================================================= */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.48);
+}
+
+.topbar-v2 {
+  background: rgba(0, 0, 0, 0.78) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.75);
+}
+
+/* Auth Modal Monochrome Luxury Upgrade */
+.auth-3d-card {
+  background: radial-gradient(circle at top center, rgba(255, 255, 255, 0.06), #050507 62%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.95), 0 0 40px rgba(255, 255, 255, 0.06) !important;
+}
+.auth-logo-orb {
+  background: #060609 !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.65) !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.2) !important;
+  overflow: hidden;
+}
+.auth-oauth-box {
+  padding: 18px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+}
+.auth-oauth-desc {
+  margin: 0;
+  font-size: 13px;
+  color: #b4b4be;
+  line-height: 1.6;
+}
+.btn-discord-mono {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 12px !important;
+  font-weight: 900 !important;
+  box-shadow: 0 8px 28px rgba(255, 255, 255, 0.22) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease !important;
+}
+.btn-discord-mono:hover {
+  transform: translateY(-2px);
+  background: #f4f4f5 !important;
+  box-shadow: 0 14px 36px rgba(255, 255, 255, 0.34) !important;
+}
+.auth-oauth-meta {
+  font-size: 10px;
+  color: #71717a;
+  letter-spacing: 1.2px;
+}
+
+/* Subtle Diagonal White Sheen on Interactive Cards */
+.land-card,
+.land-step,
+.land-tier-card,
+.deck-mode-card {
+  position: relative;
+  overflow: hidden;
+}
+.land-card::after,
+.land-step::after,
+.deck-mode-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.07) 50%, transparent 65%);
+  transform: translateX(120%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.land-card:hover::after,
+.land-step:hover::after,
+.deck-mode-card:hover::after {
+  transform: translateX(-120%);
+}
+
+/* Crisp White Focus Ring Everywhere */
+.input-field:focus,
+#searchInput:focus,
+.graph-search-mini:focus {
+  border-color: rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.09) !important;
+  outline: none;
+}
