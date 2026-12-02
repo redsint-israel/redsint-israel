@@ -1,0 +1,26 @@
+# REDSINT ISRAEL — Strict Security .gitignore
+# NEVER commit private databases, user credentials, or API secrets!
+databases/
+data/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+config.py
+.env
+.env.*
+secrets/
+*.key
+*.pem
+*.log
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+*.exe
+*.zip
+scratch/
+.DS_Store
+Thumbs.db

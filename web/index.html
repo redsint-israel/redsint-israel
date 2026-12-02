@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>REDSINT ISRAEL</title>
+  <meta name="description" content="REDSINT ISRAEL — מערכת תחקור, מודיעין סייבר וניתוח קשרים מתקדמת.">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="REDSINT ISRAEL">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261202_ui3">
+</head>
+<body class="oled-theme">
+  <!-- Top White Laser Scroll Progress Beam -->
+  <div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
+  <!-- Cinematic Monochrome Intro Splash (פתיח לאתר) -->
+  <div id="introSplash" class="intro-splash" aria-hidden="true">
+    <div class="intro-core">
+      <div class="intro-ring"></div>
+      <img id="introServerLogo" src="logo.png" alt="REDSINT ISRAEL" class="intro-logo-img" onerror="this.src='logo.svg'">
+    </div>
+    <div class="intro-title mono">REDSINT ISRAEL</div>
+    <div class="intro-sub mono">INITIALIZING INTELLIGENCE CORE // ENCRYPTED LINK</div>
+    <div class="intro-bar"><div class="intro-bar-fill"></div></div>
+  </div>
+
+  <!-- Pure Black Dotted Starfield Canvas -->
+  <div class="cyber-bg" aria-hidden="true">
+    <canvas id="bg3dCanvas" class="bg-3d-canvas"></canvas>
+    <div class="cyber-grid"></div>
+  </div>
+
+  <!-- Brand-New Clean Top Navigation Header (All Tabs On Top) -->
+  <header class="topbar topbar-v2">
+    <div class="topbar-inner topbar-v2-inner">
+      <div class="brand" id="brandHomeTrigger" style="cursor:pointer;">
+        <div class="brand-mono-mark">
+          <img id="navServerLogo" src="logo.png" alt="REDSINT ISRAEL" class="server-logo-mono" onerror="this.src='logo.svg'">
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">REDSINT <span class="brand-sub">ISRAEL</span></span>
+          <span class="brand-records"><span class="dot-live"></span><span id="headerRecordCount">58.1M</span> LIVE RECORDS</span>
+        </div>
+      </div>
+
+      <!-- Clean Top Navigation Tabs -->
+      <nav class="top-nav-tabs" aria-label="Primary Navigation">
+        <button class="top-nav-tab active" id="navHomeBtn" data-view="home" type="button">ראשי</button>
+        <button class="top-nav-tab" id="navSearchBtn" data-view="search" type="button">חיפוש</button>
+        <button class="top-nav-tab" id="navCrossBtn" type="button">הצלבות</button>
+        <button class="top-nav-tab" id="navCreditsBtn" type="button">פרימיום</button>
+        <a href="https://discord.gg/Nzg8QSFUyd" target="_blank" rel="noopener noreferrer" class="top-nav-tab">דיסקורד</a>
+        <a id="adminPanelBtn" href="/admin/" target="_blank" rel="noopener" class="top-nav-tab top-nav-admin" hidden>אדמין</a>
+      </nav>
+
+      <!-- Clean Single-Row Operator Status -->
+      <div class="topbar-actions">
+        <button id="creditBadgeBtn" class="pill-clean" type="button" title="סטטוס חשבון">
+          <span id="tierIcon">◈</span>
+          <b id="userCreditDisplay" class="mono">2/2</b>
+          <small id="userTierLabel">FREE</small>
+          <span id="upgradeQuickBadge" hidden></span>
+        </button>
+
+        <button id="authStatusBtn" class="pill-operator" type="button" title="חשבון מפעיל / התנתקות">
+          <span class="dot-live"></span>
+          <span id="operatorNameDisplay" class="mono">GUEST</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-wrap main-v2">
+    <!-- =================================================================== -->
+    <!-- VIEW 1: FULL LANDING PAGE / HOME SHOWCASE (WITH SCROLL ANIMATIONS)  -->
+    <!-- =================================================================== -->
+    <div id="viewHome" class="site-view">
+      <!-- Centerpiece Animated Orbital Logo Showcase (Real Server Logo + Real Live Stats) -->
+      <section class="orbital-showcase">
+        <div class="orbital-stage-wrap">
+          <canvas id="orbitalLogoCanvas" width="1040" height="560"></canvas>
+
+          <!-- Real Server Logo Floating in the Exact Center of the 3D Orbitals -->
+          <div class="orbital-center-logo">
+            <img id="orbitalServerLogo" src="logo.png" alt="REDSINT ISRAEL" class="server-logo-mono-big" onerror="this.src='logo.svg'">
+          </div>
+
+          <!-- Real Live Server Stats Callouts -->
+          <div class="orb-callout orb-c-tl">
+            <div class="orb-big mono" id="statRecordsBig">58.1M</div>
+            <div class="orb-sub">רשומות מאונדקסות <span class="orb-live-dot"></span> Live</div>
+            <div class="orb-dim mono"><span id="statDbCount">12</span> מאגרים פעילים בשרת</div>
+          </div>
+
+          <div class="orb-callout orb-c-tr">
+            <div class="orb-row-ic">
+              <span class="orb-mini-ring">◈</span>
+              <div>
+                <div class="orb-stat-line"><b id="statDiscordMembers">—</b> חברים בשרת הדיסקורד</div>
+                <div class="orb-dim"><span id="statDiscordOnline">—</span> מחוברים כרגע · <span id="statDiscordName">REDSINT ISRAEL</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="orb-callout orb-c-bl">
+            <div class="orb-row-ic">
+              <span class="orb-mini-ring">⌘</span>
+              <div>
+                <div class="orb-stat-line"><b id="statRegUsers">—</b> מפעילים רשומים באתר</div>
+                <div class="orb-dim"><span id="statTotalScans">—</span> סריקות עומק בוצעו בזמן אמת</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="orb-callout orb-c-bc">
+            <div class="orb-big mono" style="font-size:34px;">REDSINT ISRAEL</div>
+            <div class="orb-dim">מערכת מודיעין סייבר, הצלבת זהויות וניתוח קשרים מתקדם</div>
+          </div>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="hero-cta-row">
+          <button type="button" id="heroGoSearchBtn" class="btn-mono-primary">
+            <span>🔍 כניסה למנוע החיפוש (REDSINT SEARCH)</span>
+          </button>
+          <a href="https://discord.gg/Nzg8QSFUyd" target="_blank" rel="noopener noreferrer" class="btn-mono-ghost">
+            <span>💬 הצטרף לשרת הדיסקורד הרשמי</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- INFINITE MONOCHROME INTELLIGENCE MARQUEE TICKER -->
+      <div class="mono-marquee-strip" aria-hidden="true">
+        <div class="mono-marquee-track mono">
+          <span>◈ REDSINT DEEP ENGINE</span>
+          <span>•</span>
+          <span>58.1M+ LIVE INDEXED RECORDS</span>
+          <span>•</span>
+          <span>MULTI-HOP LINK GRAPH 2200×1400</span>
+          <span>•</span>
+          <span>DISCORD OAUTH2 VERIFIED</span>
+          <span>•</span>
+          <span>ORGANIZED ZIP ARCHIVE EXPORT</span>
+          <span>•</span>
+          <span>SHARED PASSWORD REUSE DETECTION</span>
+          <span>•</span>
+          <span>ZERO-TRUST ADMIN APPROVAL</span>
+          <span>•</span>
+          <span>◈ REDSINT DEEP ENGINE</span>
+          <span>•</span>
+          <span>58.1M+ LIVE INDEXED RECORDS</span>
+          <span>•</span>
+          <span>MULTI-HOP LINK GRAPH 2200×1400</span>
+          <span>•</span>
+          <span>DISCORD OAUTH2 VERIFIED</span>
+          <span>•</span>
+          <span>ORGANIZED ZIP ARCHIVE EXPORT</span>
+          <span>•</span>
+          <span>SHARED PASSWORD REUSE DETECTION</span>
+          <span>•</span>
+          <span>ZERO-TRUST ADMIN APPROVAL</span>
+          <span>•</span>
+        </div>
+      </div>
+
+      <!-- SCROLL-REVEAL SECTION 1: FULL SYSTEM EXPLANATION -->
+      <section class="land-section scroll-reveal">
+        <div class="land-head">
+          <span class="land-kicker mono">01 // SYSTEM ARCHITECTURE</span>
+          <h2 class="land-title">מה המערכת של REDSINT ISRAEL יודעת לעשות?</h2>
+          <p class="land-sub">פלטפורמת חקירת סייבר אחודה המשלבת שליפה חיה, הצלבת מאגרים מקומיים, מיפוי גרפי רב-שכבתי וייצוא מלא למחשב.</p>
+        </div>
+
+        <div class="land-grid-3">
+          <article class="land-card scroll-reveal">
+            <div class="land-ic mono">01</div>
+            <h3>גרף קשרים רב-שכבתי (2200×1400)</h3>
+            <p>ממפה אוטומטית את היעד המרכזי מול מחשבים נגועים, כתובות IP, HWID, טלפונים, אימיילים, פלטפורמות וסיסמאות משותפות — עם 4 פריסות תצוגה ומיני-מפה חיה.</p>
+          </article>
+          <article class="land-card scroll-reveal">
+            <div class="land-ic mono">02</div>
+            <h3>פלטפורמות והתחברויות מקובצות</h3>
+            <p>כל פרטי ההתחברות, הסיסמאות הגלויות, עוגיות הסשן (Cookies), אותות ה-Signals וההצלבות בין אתרים מוצגים מסודר אחד ליד השני בצמוד לכל פלטפורמה.</p>
+          </article>
+          <article class="land-card scroll-reveal">
+            <div class="land-ic mono">03</div>
+            <h3>מנוע REDSINT DEEP ENGINE</h3>
+            <p>בנוסף לסריקה החיה, המנוע הפנימי מפענח Snowflake בינארי, מבצע הצלבה מקבילית במאגרים המקומיים ומאתר יעדים רגישים (קריפטו, בנקים, .gov.il).</p>
+          </article>
+          <article class="land-card scroll-reveal">
+            <div class="land-ic mono">04</div>
+            <h3>טלמטריית מחשבים ועץ קבצים</h3>
+            <p>חשיפת מזהי חומרה (HWID), כתובות IP, אפליקציות מותקנות, חשבונות דיסקורד נוספים על אותו מחשב ועץ קבצים מפורט.</p>
+          </article>
+          <article class="land-card scroll-reveal">
+            <div class="land-ic mono">05</div>
+            <h3>הורדת ארכיון ZIP מסודר למחשב</h3>
+            <p>בלחיצה אחת מקבלים קובץ ZIP שלם המחולק לתיקיות לפי פלטפורמות, טבלאות CSV ל-Excel, דוח HTML מלא וגיבוי JSON גולמי.</p>
+          </article>
+          <article class="land-card scroll-reveal">
+            <div class="land-ic mono">06</div>
+            <h3>אבטחה 100%, Discord OAuth2 ולוגים</h3>
+            <p>התחברות מאובטחת דרך דיסקורד או חשבון מוצפן PBKDF2, הגנת Rate-Limit, כותרות אבטחה מלאות ויומן ביקורת חי לפאנל האדמין.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SCROLL-REVEAL SECTION 2: HOW IT WORKS -->
+      <section class="land-section scroll-reveal">
+        <div class="land-head">
+          <span class="land-kicker mono">02 // OPERATIONAL WORKFLOW</span>
+          <h2 class="land-title">איך מבצעים תחקור מלא ב-3 שלבים?</h2>
+        </div>
+
+        <div class="land-steps-row">
+          <div class="land-step scroll-reveal">
+            <span class="step-num mono">STEP 01</span>
+            <h4>התחברות למסוף</h4>
+            <p>מתחברים בשנייה עם Discord OAuth2 או נרשמים לחשבון אישי ומקבלים 2 סריקות התנסות חינם.</p>
+          </div>
+          <div class="land-step scroll-reveal">
+            <span class="step-num mono">STEP 02</span>
+            <h4>עוברים לטאב "חיפוש" ומזינים יעד</h4>
+            <p>מזינים מזהה דיסקורד (Snowflake ID), שם משתמש, אימייל או טלפון ומפעילים את REDSINT SEARCH.</p>
+          </div>
+          <div class="land-step scroll-reveal">
+            <span class="step-num mono">STEP 03</span>
+            <h4>חוקרים בגרף ומורידים ZIP</h4>
+            <p>סוקרים את הגרף המלא והטבלאות המסונכרנות ומורידים את כל התיק מסודר בקובץ ZIP למחשב.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCROLL-REVEAL SECTION 3: TIERS COMPARISON -->
+      <section class="land-section scroll-reveal">
+        <div class="land-head">
+          <span class="land-kicker mono">03 // ACCESS TIERS</span>
+          <h2 class="land-title">מסלולי שימוש באתר</h2>
+        </div>
+
+        <div class="land-tiers-grid">
+          <div class="land-tier-card scroll-reveal">
+            <span class="mono" style="font-size:11px;color:#a1a1aa;">STARTER</span>
+            <h3>FREE OPERATOR</h3>
+            <div class="tier-price mono">₪0</div>
+            <ul>
+              <li>✓ 2 סריקות חינמיות להתנסות</li>
+              <li>✓ חשיפת 50% מהממצאים והגרף</li>
+              <li>✕ הורדת קובץ ZIP / HTML / CSV נעולה</li>
+              <li>✕ 50% מהסיסמאות והקבצים מוסתרים</li>
+            </ul>
+            <button type="button" class="btn-mono-ghost" data-go-search="1" style="width:100%;justify-content:center;">התחל בחינם</button>
+          </div>
+
+          <div class="land-tier-card tier-featured scroll-reveal">
+            <span class="mono" style="font-size:11px;color:#000;background:#fff;padding:2px 8px;border-radius:4px;font-weight:800;align-self:flex-start;">FULL ACCESS</span>
+            <h3>REDSINT PREMIUM</h3>
+            <div class="tier-price mono">₪79 <small>/ חודש · או ₪249 לתמיד</small></div>
+            <ul>
+              <li>✓ סריקות ללא הגבלה (∞)</li>
+              <li>✓ חשיפת 100% מכל הממצאים, הסיסמאות והעוגיות</li>
+              <li>✓ הורדת ארכיון ZIP מסודר + HTML + CSV + PNG</li>
+              <li>✓ מנוע REDSINT DEEP ENGINE מלא ומהיר</li>
+            </ul>
+            <button type="button" class="btn-mono-primary" data-open-checkout="1" style="width:100%;justify-content:center;">שדרג ל-REDSINT PREMIUM</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCROLL-REVEAL SECTION 4: INTERACTIVE FAQ ACCORDION -->
+      <section class="land-section scroll-reveal">
+        <div class="land-head">
+          <span class="land-kicker mono">04 // FREQUENTLY ASKED QUESTIONS</span>
+          <h2 class="land-title">שאלות נפוצות</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item scroll-reveal">
+            <summary>
+              <span>מה מקבלים בחשבון החינמי לעומת REDSINT PREMIUM?</span>
+              <span class="faq-plus mono">+</span>
+            </summary>
+            <p>כל משתמש חדש מקבל 2 סריקות התנסות חינמיות עם חשיפה של 50% מהממצאים. מנוי REDSINT PREMIUM פותח סריקות ללא הגבלה, חשיפת 100% מהסיסמאות, העוגיות והקשרים, והורדת ארכיון ZIP מסודר למחשב.</p>
+          </details>
+
+          <details class="faq-item scroll-reveal">
+            <summary>
+              <span>איך מתבצע השדרוג לפרימיום והאם אפשר לפרוץ או לעקוף את המערכת?</span>
+              <span class="faq-plus mono">+</span>
+            </summary>
+            <p>המערכת מאובטחת ברמת שרת (Zero-Trust): אין שום קוד חינמי או דרך צד-לקוח לפתוח פרימיום. כל בקשת רכישה נרשמת כ-Pending ומופעלת אך ורק לאחר אימות תשלום או אישור ידני של אדמין מורשה בפאנל הניהול.</p>
+          </details>
+
+          <details class="faq-item scroll-reveal">
+            <summary>
+              <span>מה כולל קובץ ה-ZIP שיורד למחשב?</span>
+              <span class="faq-plus mono">+</span>
+            </summary>
+            <p>ארכיון ה-ZIP כולל תקציר מנהלים (00_SUMMARY.txt), קובץ מאוחד לפי פלטפורמות עם הצלבת סיסמאות משותפות, תיקייה נפרדת לכל פלטפורמה (02_BY_PLATFORM/), טבלאות CSV ל-Excel וגיבוי JSON מלא.</p>
+          </details>
+
+          <details class="faq-item scroll-reveal">
+            <summary>
+              <span>האם אפשר להתחבר ישירות עם חשבון ה-Discord שלי?</span>
+              <span class="faq-plus mono">+</span>
+            </summary>
+            <p>כן. ניתן להתחבר בלחיצה אחת דרך Discord OAuth2 הרשמי או ליצור חשבון מקומי מוצפן (PBKDF2-SHA256). פרטי החשבון וההיסטוריה נשמרים בצורה מאובטחת ומוצפנת.</p>
+          </details>
+        </div>
+      </section>
+
+      <footer class="land-footer">
+        <div class="mono" style="color:#a1a1aa;font-size:12px;">REDSINT ISRAEL // MONOCHROME CYBER INTELLIGENCE PLATFORM</div>
+        <div style="display:flex;gap:14px;font-size:12px;">
+          <button type="button" class="footer-link-btn" data-go-search="1">מנוע החיפוש</button>
+          <a href="https://discord.gg/Nzg8QSFUyd" target="_blank" rel="noopener noreferrer" class="footer-link-btn">דיסקורד רשמי</a>
+        </div>
+      </footer>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: DEDICATED SEARCH & OSINT GRAPH WORKBENCH TAB                -->
+    <!-- =================================================================== -->
+    <div id="viewSearch" class="site-view" hidden>
+      <!-- Live Search Telemetry Bar -->
+      <div class="search-telemetry-strip mono">
+        <span><i class="dot-live"></i> ENGINE: ONLINE</span>
+        <span>•</span>
+        <span>MULTI-HOP GRAPH READY</span>
+        <span>•</span>
+        <span>58.1M+ RECORDS</span>
+        <span class="st-kbd-hint">קיצור מהיר: <kbd>Ctrl</kbd>+<kbd>K</kbd></span>
+      </div>
+
+      <!-- Floating Command Search Dock -->
+      <section class="search-section search-v2 rs-anim-in">
+        <div class="tactical-search-bar search-pill-v2">
+          <div class="tactical-input-group">
+            <span class="tactical-reticle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"/><path d="M20 20l-4.35-4.35"/>
+              </svg>
+            </span>
+            <input
+              id="searchInput"
+              type="search"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              dir="auto"
+              placeholder="הזן מזהה דיסקורד (Snowflake ID), שם משתמש, אימייל או טלפון..."
+              aria-label="REDSINT SEARCH"
+            >
+            <button id="clearSearchBtn" class="clear-btn" type="button" title="נקה שדה" hidden>✕</button>
+          </div>
+
+          <button id="executeSearchBtn" class="btn-redsint-search" type="button">
+            <span class="rs-btn-main">REDSINT SEARCH</span>
+            <span class="rs-btn-cost">FREE</span>
+          </button>
+        </div>
+
+        <!-- Recent Searches Quick Chips (Auto-populated from localStorage) -->
+        <div id="recentSearchesBar" class="recent-searches-bar" hidden></div>
+      </section>
+
+      <!-- Hidden Tabs Container for compatibility -->
+      <div id="tabsBar" style="display:none;"></div>
+
+      <!-- Results Meta / Header -->
+      <div id="resultsMeta" class="results-meta" hidden>
+        <div class="results-meta-left">
+          <span class="meta-count">נמצאו <b id="resultCountNumber">0</b> תוצאות</span>
+          <span class="meta-time" id="resultTimeText">0 ms</span>
+        </div>
+        <div class="results-meta-right" id="activeFiltersDisplay"></div>
+      </div>
+
+      <!-- Results Container -->
+      <section class="results-section">
+        <!-- Cinematic Monochrome Cyber-Scan Radar Loader -->
+        <div id="resultsLoading" class="results-loading cyber-scan-loader" hidden>
+          <div class="scan-radar-core">
+            <div class="scan-radar-ring r1"></div>
+            <div class="scan-radar-ring r2"></div>
+            <div class="scan-radar-sweep"></div>
+            <div class="scan-radar-dot"></div>
+          </div>
+          <div class="scan-terminal-title mono">REDSINT DEEP ENGINE // SCANNING TARGET</div>
+          <div class="scan-steps-grid mono">
+            <div class="scan-step-pill s1"><span>01</span> QUERYING 58.1M VAULTS</div>
+            <div class="scan-step-pill s2"><span>02</span> RESOLVING DISCORD SNOWFLAKE</div>
+            <div class="scan-step-pill s3"><span>03</span> CORRELATING HOSTS &amp; REUSE</div>
+            <div class="scan-step-pill s4"><span>04</span> COMPILING LINK GRAPH</div>
+          </div>
+        </div>
+
+        <!-- Feed Box -->
+        <div id="resultsFeed" class="results-feed"></div>
+
+        <!-- Upgraded Tactical Search Command Deck -->
+        <div id="homePlaceholder" class="search-empty-card command-deck-card">
+          <div class="deck-logo-halo">
+            <span class="deck-ring"></span>
+            <img id="searchReadyLogo" src="logo.png" alt="REDSINT ISRAEL" class="server-logo-mono" style="width:62px;height:62px;border-radius:50%;" onerror="this.src='logo.svg'">
+          </div>
+          <span class="land-kicker mono" style="margin-bottom:8px;">TACTICAL WORKBENCH // READY</span>
+          <h2 class="home-title">REDSINT SEARCH // מנוע תחקור רב-שכבתי</h2>
+          <p class="home-desc">בחר סוג מזהה או הקלד ישירות למעלה כדי להפיק גרף קשרים אינטראקטיבי, פלטפורמות מקובצות וארכיון ZIP מלא.</p>
+
+          <div class="deck-modes-grid">
+            <button type="button" class="deck-mode-card" data-mode-hint="הזן Snowflake ID בן 17–20 ספרות (לדוגמה: 1252487803686617169)...">
+              <span class="dm-code mono">01 // SNOWFLAKE</span>
+              <b>מזהה דיסקורד (ID)</b>
+              <small>שליפת מחשבים, IPs, פלטפורמות, סיסמאות ועוגיות</small>
+            </button>
+            <button type="button" class="deck-mode-card" data-mode-hint="הזן שם משתמש מדויק (לדוגמה: username)...">
+              <span class="dm-code mono">02 // HANDLE</span>
+              <b>שם משתמש / כינוי</b>
+              <small>הצלבה בין 12 מאגרים, שרתים וחשבונות משויכים</small>
+            </button>
+            <button type="button" class="deck-mode-card" data-mode-hint="הזן כתובת אימייל מלאה (example@gmail.com)...">
+              <span class="dm-code mono">03 // EMAIL</span>
+              <b>כתובת אימייל</b>
+              <small>איתור דליפות, התחברויות משותפות ואימות זהות</small>
+            </button>
+            <button type="button" class="deck-mode-card" data-mode-hint="הזן מספר טלפון (05X-XXXXXXX או 9725...)...">
+              <span class="dm-code mono">04 // PHONE</span>
+              <b>מספר טלפון</b>
+              <small>הצלבת מרשם, פרופילים קשורים וכתובות מייל</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- No Results Screen -->
+        <div id="noResultsBox" class="no-results" hidden>
+          <div class="no-results-icon">⊘</div>
+          <h3>לא אותרו ממצאים עבור יעד זה</h3>
+          <p>בדוק את תקינות המזהה שהוזן (Snowflake ID בן 17-20 ספרות, שם משתמש מדויק, אימייל או טלפון).</p>
+        </div>
+
+        <!-- Infinite Scroll Trigger -->
+        <div id="scrollSentinel" class="scroll-sentinel"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Bottom Navigation removed: All navigation tabs live cleanly in the Top Header -->
+
+  <!-- Filter Modal / Bottom Sheet -->
+  <div id="filterModal" class="modal-overlay" hidden>
+    <div class="modal-card bottom-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <h3>⚙️ סינון מתקדם לפי שדות</h3>
+        <button class="btn-close-modal" id="closeFilterBtn" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label">
+          <span>שם פרטי</span>
+          <input id="filterFirstName" type="text" class="input-field" placeholder="למשל: דוד">
+        </label>
+        <label class="form-label">
+          <span>שם משפחה</span>
+          <input id="filterLastName" type="text" class="input-field" placeholder="למשל: כהן">
+        </label>
+        <label class="form-label">
+          <span>תעודת זהות (7-9 ספרות)</span>
+          <input id="filterTz" type="text" class="input-field" placeholder="למשל: 123456782" maxlength="9">
+        </label>
+        <label class="form-label">
+          <span>עיר / ישוב</span>
+          <input id="filterCity" type="text" class="input-field" placeholder="למשל: תל אביב">
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button id="applyFiltersBtn" class="btn-primary" type="button">החל סינון וחפש</button>
+        <button id="clearFiltersBtn" class="btn-secondary" type="button">נקה סינונים</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Credits & Voucher Modal -->
+  <div id="creditsModal" class="modal-overlay" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-header-icon">💎</div>
+        <h3>ניהול קרדיטים ומימוש שובר</h3>
+        <button class="btn-close-modal" id="closeCreditsBtn" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="credit-balance-box">
+          <span class="balance-title">יתרת הקרדיטים שלך לחיפוש:</span>
+          <div class="balance-big"><span id="modalCreditCount">10</span> <small>קרדיטים</small></div>
+          <p class="balance-sub">כל חיפוש עולה 2 קרדיטים בלבד. מעבר בין טאבים או צפייה באותה שאילתה אינם עולים קרדיטים נוספים!</p>
+        </div>
+
+        <div class="voucher-box">
+          <label class="form-label">
+            <span>מימוש קוד שובר (Voucher Code)</span>
+            <div class="voucher-input-group">
+              <input id="voucherCodeInput" type="text" class="input-field" placeholder="הקלד קוד שובר (למשל: FREE20)..." dir="ltr">
+              <button id="redeemVoucherBtn" class="btn-primary btn-redeem" type="button">ממש קוד</button>
+            </div>
+          </label>
+          <div id="voucherFeedback" class="feedback-msg" hidden></div>
+        </div>
+
+        <div class="promo-hint">
+          <b>💡 טיפ:</b> קוד השובר <code>FREE20</code> מעניק 20 קרדיטים מיידיים חינם! בנוסף, כל 24 שעות חשבונך מקבל אוטומטית עוד 10 קרדיטים חינם.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a href="https://discord.gg/Nzg8QSFUyd" target="_blank" rel="noopener noreferrer" class="btn-discord-action">
+          <span>פתח טיקט בדיסקורד לקבלת קרדיטים בלתי מוגבלים</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Dossier / Cross-Reference Slide-Up Drawer -->
+  <div id="crossDrawer" class="modal-overlay" hidden>
+    <div class="drawer-card">
+      <div class="drawer-header">
+        <div class="drawer-title-wrap">
+          <span class="drawer-badge">⚡ תיק מודיעין והצלבה מלאה</span>
+          <h2 id="crossTargetName" class="drawer-title">טוען נתונים...</h2>
+          <span id="crossTargetId" class="drawer-sub">ת.ז —</span>
+        </div>
+        <button class="btn-close-modal" id="closeCrossDrawerBtn" type="button">✕</button>
+      </div>
+
+      <div class="drawer-body" id="crossDrawerBody">
+        <div class="results-loading">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Honeypot Ban Screen (Full Screen Lockout) -->
+  <div id="honeypotLockout" class="honeypot-overlay" hidden style="display:none;">
+    <div class="honeypot-card">
+      <div class="honeypot-alarm">🚨</div>
+      <h1 class="honeypot-title">שגיאת אבטחה — SECURITY VIOLATION</h1>
+      <p class="honeypot-desc">החיבור נותק ונחסם על ידי מערכת ההגנה עקב זיהוי פעילות אסורה והפרת תנאי השימוש.</p>
+      <div class="honeypot-meta">
+        <span>ERROR CODE: 0xERR_SECURITY_VIOLATION</span>
+      </div>
+      <div style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button id="resetSessionBtn" class="btn-primary" type="button" style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.25);" onclick="window.rsResetSession()">
+          🔄 התחבר מחדש
+        </button>
+        <a href="https://discord.gg/Nzg8QSFUyd" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration:none;display:inline-block;">
+          פנה לתמיכה בדיסקורד
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mandatory 3D Tactical Authentication Terminal -->
+  <div id="authGateOverlay" class="auth-gate-overlay" hidden>
+    <div class="auth-3d-card">
+      <div class="auth-card-glow"></div>
+      <div class="auth-brand-head">
+        <div class="auth-skull-emblem">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+            <circle cx="9.5" cy="11" r="1.3" fill="currentColor"/><circle cx="14.5" cy="11" r="1.3" fill="currentColor"/>
+            <path d="M9.5 16h5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="mono auth-sec-tag">REDSINT ISRAEL // SECURE ACCESS</div>
+          <h2 class="auth-title">REDSINT ISRAEL</h2>
+        </div>
+      </div>
+      <p class="auth-sub">התחבר עם <b>דיסקורד</b> או באמצעות חשבון אישי. משתמש חדש מקבל <b>2 סריקות חינמיות</b> (50% חשיפת ממצאים).</p>
+
+      <div class="auth-tabs" style="grid-template-columns:repeat(3,1fr);">
+        <button type="button" class="auth-tab-btn active" data-authtab="discord">🎮 דיסקורד</button>
+        <button type="button" class="auth-tab-btn" data-authtab="login">התחברות</button>
+        <button type="button" class="auth-tab-btn" data-authtab="register">הרשמה</button>
+      </div>
+
+      <div id="authDiscordBox" class="auth-form">
+        <button type="button" id="discordOauthWebBtn" class="btn-discord-action" style="cursor:pointer;padding:13px;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:9px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+          </svg>
+          <span id="discordOauthWebTxt">התחבר עם דיסקורד (Discord OAuth2)</span>
+        </button>
+
+        <div style="text-align:center;color:#64748b;font-size:11px;margin:2px 0;">— או התחברות מהירה לפי מזהה / קוד אדמין (לנייד) —</div>
+
+        <form id="authDiscordForm" class="auth-form">
+          <label class="form-label">
+            <span>מזהה דיסקורד (Snowflake ID) או שם משתמש</span>
+            <input id="dcLoginInput" type="text" class="input-field mono" placeholder="1252487803686617169 / username" dir="ltr" required>
+          </label>
+          <label class="form-label">
+            <span>קוד גישת אדמין (אופציונלי — למנהלים בלבד)</span>
+            <input id="dcAdminKeyInput" type="password" class="input-field mono" placeholder="השאר ריק למשתמש רגיל" dir="ltr">
+          </label>
+          <div id="authDcErr" class="feedback-msg error" hidden></div>
+          <button type="submit" class="btn-secondary" style="width:100%;padding:10px;border-radius:10px;font-weight:700;cursor:pointer;">
+            התחבר ידנית עם מזהה דיסקורד
+          </button>
+        </form>
+      </div>
+
+      <form id="authLoginForm" class="auth-form" hidden>
+        <label class="form-label">
+          <span>שם משתמש או אימייל</span>
+          <input id="loginIdentifier" type="text" class="input-field mono" placeholder="operator / mail@domain.com" dir="ltr" required>
+        </label>
+        <label class="form-label">
+          <span>סיסמה</span>
+          <input id="loginPassword" type="password" class="input-field mono" placeholder="••••••••" dir="ltr" required>
+        </label>
+        <div id="authLoginErr" class="feedback-msg error" hidden></div>
+        <button type="submit" class="btn-redsint-search" style="width:100%;margin-top:4px;">
+          <span class="rs-btn-main">AUTHENTICATE // כניסה</span>
+        </button>
+      </form>
+
+      <form id="authRegisterForm" class="auth-form" hidden>
+        <label class="form-label">
+          <span>שם מפעיל (אנגלית / מספרים)</span>
+          <input id="regUsername" type="text" class="input-field mono" placeholder="ghost_op" dir="ltr" required>
+        </label>
+        <label class="form-label">
+          <span>כתובת אימייל</span>
+          <input id="regEmail" type="email" class="input-field mono" placeholder="op@proton.me" dir="ltr" required>
+        </label>
+        <label class="form-label">
+          <span>סיסמה (מינימום 6 תווים)</span>
+          <input id="regPassword" type="password" class="input-field mono" placeholder="••••••••" dir="ltr" required>
+        </label>
+        <div id="authRegErr" class="feedback-msg error" hidden></div>
+        <button type="submit" class="btn-redsint-search" style="width:100%;margin-top:4px;">
+          <span class="rs-btn-main">CREATE OPERATOR // הרשמה</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Secure Premium Checkout Modal -->
+  <div id="checkoutModal" class="modal-overlay" hidden>
+    <div class="modal-card checkout-3d-card">
+      <div class="modal-header">
+        <div class="modal-header-icon" style="background:rgba(225,29,72,.2);border-color:#e11d48;">👑</div>
+        <div>
+          <h3 style="margin:0;">REDSINT PREMIUM // שדרוג ותשלום מאובטח</h3>
+          <div class="mono" style="font-size:10.5px;color:#4ade80;margin-top:2px;">🔒 256-BIT ENCRYPTED CHECKOUT · INSTANT UNLOCK</div>
+        </div>
+        <button class="btn-close-modal" id="closeCheckoutBtn" type="button">✕</button>
+      </div>
+      <div class="modal-body" style="display:flex;flex-direction:column;gap:14px;">
+        <div id="checkoutReasonBanner" class="checkout-reason-banner">
+          פתח את כל 100% הממצאים, סריקות ללא הגבלה, והורדת דוחות מלאים (TXT / CSV / JSON / PNG).
+        </div>
+
+        <div class="plan-selector-grid">
+          <button type="button" class="plan-card active" data-plan="pro_monthly" data-price="79">
+            <span class="plan-tag mono">MONTHLY</span>
+            <b class="plan-name">PRO OPERATOR</b>
+            <div class="plan-price">₪79 <small>/ חודש</small></div>
+            <ul class="plan-perks">
+              <li>✓ 100% חשיפת סיסמאות ועוגיות</li>
+              <li>✓ סורקים ללא הגבלה (∞)</li>
+              <li>✓ הורדת TXT / CSV / JSON / PNG</li>
+            </ul>
+          </button>
+          <button type="button" class="plan-card" data-plan="elite_lifetime" data-price="249">
+            <span class="plan-tag mono" style="background:#e11d48;color:#fff;">BEST VALUE</span>
+            <b class="plan-name">ELITE LIFETIME</b>
+            <div class="plan-price">₪249 <small>/ לתמיד</small></div>
+            <ul class="plan-perks">
+              <li>✓ גישה לצמיתות לכל המאגרים</li>
+              <li>✓ מנוע Deep Recon מלא</li>
+              <li>✓ ייצוא טבלאות וגרפים מלאים</li>
+            </ul>
+          </button>
+        </div>
+
+        <div class="pay-method-tabs">
+          <button type="button" class="pay-tab active" data-paymethod="card">💳 כרטיס אשראי</button>
+          <button type="button" class="pay-tab" data-paymethod="bit">📱 Bit / PayBox</button>
+          <button type="button" class="pay-tab" data-paymethod="crypto">₿ קריפטו USDT</button>
+        </div>
+
+        <form id="checkoutCardForm" class="auth-form">
+          <label class="form-label">
+            <span>שם בעל הכרטיס</span>
+            <input id="coHolder" type="text" class="input-field" placeholder="ישראל ישראלי" required>
+          </label>
+          <label class="form-label">
+            <span>מספר כרטיס אשראי</span>
+            <input id="coCardNum" type="text" class="input-field mono" placeholder="4580 0000 0000 0000" maxlength="19" dir="ltr" required>
+          </label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <label class="form-label">
+              <span>תוקף (MM/YY)</span>
+              <input id="coExpiry" type="text" class="input-field mono" placeholder="12/28" maxlength="5" dir="ltr" required>
+            </label>
+            <label class="form-label">
+              <span>CVV</span>
+              <input id="coCvv" type="password" class="input-field mono" placeholder="123" maxlength="4" dir="ltr" required>
+            </label>
+          </div>
+          <div id="checkoutErr" class="feedback-msg error" hidden></div>
+          <button type="submit" class="btn-redsint-search" style="width:100%;">
+            <span class="rs-btn-main" id="coSubmitLabel">🔒 שלח בקשת שדרוג (₪79) לאישור אדמין</span>
+          </button>
+        </form>
+
+        <div id="checkoutAltBox" class="auth-form" hidden>
+          <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);font-size:13px;line-height:1.6;">
+            <b style="color:#fff;">העברה מאובטחת (באימות אדמין):</b><br>
+            לאחר ביצוע ההעברה לחץ לשליחת בקשת השדרוג — האדמין יאשר ויפעיל את מנוי הפרימיום בחשבונך.
+          </div>
+          <button type="button" id="coAltConfirmBtn" class="btn-redsint-search" style="width:100%;">
+            <span class="rs-btn-main">⚡ שלח בקשת שדרוג לאישור אדמין</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-box" hidden></div>
+
+  <script src="app.js?v=20261202_ui3"></script>
+</body>
+</html>
