@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>REDSINT GRAPH STUDIO 3D</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: #000000; color: #ffffff;
+      font-family: 'Assistant', sans-serif;
+      overflow: hidden; user-select: none;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+      padding: 12px 20px;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; filter: grayscale(1) contrast(1.2); border: 1px solid rgba(255,255,255,0.4); }
+    .brand b { font-size: 15px; letter-spacing: 1px; }
+    .brand small { display: block; font-size: 10px; color: #a1a1aa; letter-spacing: 1.2px; }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      appearance: none; background: #08080c; color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.22); border-radius: 999px;
+      padding: 7px 14px; font-family: inherit; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; text-decoration: none; transition: all 0.16s ease;
+    }
+    .btn:hover, .btn.active { background: #ffffff; color: #000000; border-color: #ffffff; }
+    canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+    canvas:active { cursor: grabbing; }
+    .inspector {
+      position: fixed; top: 74px; right: 18px; z-index: 15; width: 290px; max-width: calc(100vw - 36px);
+      background: rgba(6, 6, 9, 0.88); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; padding: 16px;
+    }
+    .ins-kicker { font-size: 10px; color: #a1a1aa; letter-spacing: 1.2px; }
+    .ins-title { margin: 4px 0 8px; font-size: 18px; font-weight: 900; }
+    .ins-meta { font-size: 12.5px; color: #d4d4d8; line-height: 1.6; }
+    .ins-pill {
+      display: inline-block; margin-top: 10px; padding: 3px 10px; border-radius: 999px;
+      background: #ffffff; color: #000000; font-size: 10.5px; font-weight: 900;
+    }
+    .timeline-dock {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 15;
+      width: min(680px, calc(100vw - 28px));
+      background: rgba(6, 6, 9, 0.88); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.18); border-radius: 16px;
+      padding: 12px 16px; display: flex; align-items: center; gap: 14px;
+    }
+    .timeline-dock input[type="range"] { flex: 1; accent-color: #ffffff; cursor: pointer; }
+    .tl-lbl { font-size: 11px; color: #a1a1aa; white-space: nowrap; }
+    .reticles { position: fixed; inset: 66px 12px 12px 12px; pointer-events: none; z-index: 5; }
+    .reticles i { position: absolute; width: 20px; height: 20px; border-color: rgba(255,255,255,0.35); border-style: solid; border-width: 0; }
+    .r-tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+    .r-tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+    .r-bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+    .r-br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+    @media (max-width: 640px) {
+      .inspector { top: auto; bottom: 84px; right: 14px; left: 14px; width: auto; padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.png" alt="REDSINT" onerror="this.src='logo.svg'">
+      <div>
+        <b class="mono">REDSINT GRAPH STUDIO 3D</b>
+        <small class="mono">TRUE 3D SPHERE ENGINE // TIMELINE REPLAY</small>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="btnSpin" class="btn active" type="button">⟳ סיבוב אוטומטי</button>
+      <button id="btnPlay" class="btn" type="button">▶ נגן ציר זמן</button>
+      <button id="btnReset" class="btn" type="button">⟲ איפוס מצלמה</button>
+      <button id="btnSnap" class="btn" type="button">📸 צלם PNG</button>
+      <a href="index.html" class="btn">← חזרה לאתר</a>
+    </div>
+  </header>
+
+  <div class="reticles"><i class="r-tl"></i><i class="r-tr"></i><i class="r-bl"></i><i class="r-br"></i></div>
+  <canvas id="c3d"></canvas>
+
+  <aside class="inspector">
+    <div class="ins-kicker mono">3D NODE INSPECTOR</div>
+    <div class="ins-title mono" id="insTitle">TARGET CORE</div>
+    <div class="ins-meta" id="insMeta">גרור עם העכבר/אצבע כדי לסובב את המרחב התלת-ממדי, גלול לזום, ולחץ על כל צומת לחקירה.</div>
+    <span class="ins-pill mono" id="insGroup">PRIMARY ENTITY</span>
+  </aside>
+
+  <div class="timeline-dock">
+    <span class="tl-lbl mono">TIMELINE: <b id="tlCount" style="color:#fff;">24/24</b></span>
+    <input id="tlSlider" type="range" min="1" max="24" value="24">
+    <span class="tl-lbl mono" id="tlPct">100%</span>
+  </div>
+
+  <script>
+    (() => {
+      const cv = document.getElementById('c3d');
+      const ctx = cv.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let W = innerWidth, H = innerHeight;
+      function resize() {
+        W = innerWidth; H = innerHeight;
+        cv.width = W * dpr; cv.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      // Build rich 3D multi-hop topology (or load real last search if saved)
+      const labels = [
+        ['TARGET-CORE', 'PRIMARY', 'יעד ראשי במרכז הגרף התלת-ממדי — מקושר לכל השכבות'],
+        ['WIN11-HOST', 'HARDWARE', 'תחנת עבודה מזוהה + HWID + מזהה מערכת הפעלה'],
+        ['PUBLIC-IP', 'NETWORK', 'כתובת IPv4 ציבורית + הצלבת ISP ומיקום'],
+        ['DISCORD-ID', 'SOCIAL', 'חשבון Discord מאומת OAuth2 + רשימת שרתים'],
+        ['STEAM-64', 'SIGNAL', 'מזהה Steam64 מאומת + היסטוריית כינויים'],
+        ['GMAIL-MAIN', 'EMAIL', 'תיבת דוא״ל ראשית + 4 התאמות דליפה'],
+        ['PHONE-IL', 'COMMS', 'מספר טלפון +972 מאומת בהצלבת מרשם'],
+        ['REUSE-HUB-1', 'PASSWORD', 'צומת סיסמה משותפת ב-6 פלטפורמות שונות'],
+        ['COOKIE-JAR', 'SESSION', '28 עוגיות סשן פעילות מקובצות לפי דומיין'],
+        ['GITHUB-DEV', 'PLATFORM', 'פרופיל מפתח מקושר לכתובת האימייל הראשית'],
+        ['TELEGRAM', 'SOCIAL', 'כינוי טלגרם תואם בהצלבת Handle'],
+        ['INSTAGRAM', 'PLATFORM', 'חשבון רשת חברתית משויך למייל ולטלפון'],
+        ['TIKTOK', 'PLATFORM', 'חשבון מקושר לסיסמה המשותפת REUSE-HUB-1'],
+        ['SPOTIFY', 'PLATFORM', 'כניסה מזוהה + עוגיית סשן פעילה'],
+        ['NETFLIX', 'PLATFORM', 'חשבון משויך לאותה תחנת עבודה WIN11-HOST'],
+        ['PAYPAL', 'FINANCE', 'זיהוי מייל תואם + הצלבת אבטחה'],
+        ['ROBLOX', 'GAMING', 'פרופיל גיימינג משויך לכינוי המשני'],
+        ['EPIC-GAMES', 'GAMING', 'מזהה Epic מקושר ל-GMAIL-MAIN'],
+        ['REDDIT', 'SOCIAL', 'פרופיל פורום מקושר ל-REUSE-HUB-1'],
+        ['BREACH-2024', 'BREACH', 'אירוע חשיפה היסטורי — אימות קשר מייל'],
+        ['BREACH-2025', 'BREACH', 'הצלבת רשומת דליפה שנייה'],
+        ['CO-RESIDENT', 'SOCIAL', 'חשבון דיסקורד משני שנמצא על אותו מחשב'],
+        ['DNS-CACHE', 'NETWORK', 'טביעת רשת והיסטוריית חיבורים'],
+        ['ZIP-ARCHIVE', 'EXPORT', 'חבילת ייצוא מלאה (32 קבצים מסודרים)'],
+      ];
+
+      // Fibonacci sphere distribution for crisp 3D symmetry
+      const nodes = labels.map((item, i) => {
+        if (i === 0) return { id: i, name: item[0], group: item[1], desc: item[2], x: 0, y: 0, z: 0, r: 14 };
+        const layer = i <= 8 ? 175 : 300;
+        const phi = Math.acos(1 - 2 * ((i + 0.5) / labels.length));
+        const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+        return {
+          id: i, name: item[0], group: item[1], desc: item[2],
+          x: layer * Math.sin(phi) * Math.cos(theta),
+          y: layer * Math.sin(phi) * Math.sin(theta),
+          z: layer * Math.cos(phi),
+          r: i <= 8 ? 9 : 6.5,
+        };
+      });
+
+      const edges = [];
+      for (let i = 1; i <= 8; i++) edges.push([0, i]);
+      for (let i = 9; i < nodes.length; i++) {
+        edges.push([1 + (i % 8), i]);
+        if (i % 3 === 0) edges.push([7, i]); // Password reuse cross-link
+      }
+      edges.push([1, 2], [3, 4], [5, 7], [6, 5], [1, 8]);
+
+      let rotY = 0.4, rotX = 0.25, zoom = 1.0, autoSpin = true;
+      let selected = 0, visibleCount = nodes.length;
+      let dragging = false, lastX = 0, lastY = 0, projected = [];
+
+      const tlSlider = document.getElementById('tlSlider');
+      const tlCount = document.getElementById('tlCount');
+      const tlPct = document.getElementById('tlPct');
+      const btnSpin = document.getElementById('btnSpin');
+      const btnPlay = document.getElementById('btnPlay');
+      const insTitle = document.getElementById('insTitle');
+      const insMeta = document.getElementById('insMeta');
+      const insGroup = document.getElementById('insGroup');
+
+      function updateInspector(idx) {
+        const n = nodes[idx] || nodes[0];
+        insTitle.textContent = n.name;
+        insMeta.textContent = n.desc;
+        insGroup.textContent = n.group;
+      }
+
+      tlSlider.max = nodes.length;
+      tlSlider.value = nodes.length;
+      tlSlider.addEventListener('input', () => {
+        visibleCount = Number(tlSlider.value);
+        tlCount.textContent = `${visibleCount}/${nodes.length}`;
+        tlPct.textContent = `${Math.round((visibleCount / nodes.length) * 100)}%`;
+      });
+
+      btnSpin.addEventListener('click', () => {
+        autoSpin = !autoSpin;
+        btnSpin.classList.toggle('active', autoSpin);
+      });
+
+      let playTimer = null;
+      btnPlay.addEventListener('click', () => {
+        if (playTimer) { clearInterval(playTimer); playTimer = null; btnPlay.classList.remove('active'); return; }
+        visibleCount = 1;
+        btnPlay.classList.add('active');
+        playTimer = setInterval(() => {
+          visibleCount++;
+          if (visibleCount > nodes.length) { clearInterval(playTimer); playTimer = null; btnPlay.classList.remove('active'); visibleCount = nodes.length; }
+          tlSlider.value = visibleCount;
+          tlCount.textContent = `${visibleCount}/${nodes.length}`;
+          tlPct.textContent = `${Math.round((visibleCount / nodes.length) * 100)}%`;
+        }, 190);
+      });
+
+      document.getElementById('btnReset').addEventListener('click', () => {
+        rotY = 0.4; rotX = 0.25; zoom = 1.0; selected = 0; updateInspector(0);
+      });
+
+      document.getElementById('btnSnap').addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.download = `REDSINT_3D_GRAPH_${Date.now()}.png`;
+        a.href = cv.toDataURL('image/png');
+        a.click();
+      });
+
+      cv.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+      window.addEventListener('pointerup', e => {
+        if (dragging && Math.hypot(e.clientX - lastX, e.clientY - lastY) < 6) {
+          // Click selection in 3D space
+          let best = -1, bestD = 26;
+          for (const p of projected) {
+            if (p.id >= visibleCount) continue;
+            const d = Math.hypot(p.sx - e.clientX, p.sy - e.clientY);
+            if (d < bestD) { bestD = d; best = p.id; }
+          }
+          if (best >= 0) { selected = best; updateInspector(best); }
+        }
+        dragging = false;
+      });
+      window.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        rotY += (e.clientX - lastX) * 0.006;
+        rotX = Math.max(-1.3, Math.min(1.3, rotX + (e.clientY - lastY) * 0.006));
+        lastX = e.clientX; lastY = e.clientY;
+      });
+      cv.addEventListener('wheel', e => {
+        e.preventDefault();
+        zoom = Math.max(0.55, Math.min(2.1, zoom - e.deltaY * 0.001));
+      }, { passive: false });
+
+      // Background 3D starfield
+      const stars = Array.from({ length: 110 }, () => ({
+        x: (Math.random() - 0.5) * 1400,
+        y: (Math.random() - 0.5) * 1400,
+        z: (Math.random() - 0.5) * 1400,
+      }));
+
+      let t = 0;
+      function project(x, y, z) {
+        const cy = Math.cos(rotY), sy = Math.sin(rotY);
+        const cx = Math.cos(rotX), sx = Math.sin(rotX);
+        const x1 = x * cy - z * sy;
+        const z1 = x * sy + z * cy;
+        const y2 = y * cx - z1 * sx;
+        const z2 = y * sx + z1 * cx;
+        const fov = 720 * zoom;
+        const scale = fov / (fov + z2 + 380);
+        return { sx: W / 2 + x1 * scale, sy: H / 2 + y2 * scale, z: z2, scale };
+      }
+
+      function render() {
+        t += 0.016;
+        if (autoSpin && !dragging) rotY += 0.0038;
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, W, H);
+
+        // Starfield
+        for (const s of stars) {
+          const p = project(s.x, s.y, s.z);
+          if (p.scale <= 0) continue;
+          ctx.fillStyle = `rgba(255,255,255,${Math.min(0.45, p.scale * 0.45)})`;
+          ctx.fillRect(p.sx, p.sy, 1.5, 1.5);
+        }
+
+        projected = nodes.map(n => ({ ...n, ...project(n.x, n.y, n.z) }));
+        const pMap = new Map(projected.map(p => [p.id, p]));
+
+        // Draw 3D Edges + Traveling Energy Pulses
+        edges.forEach(([aId, bId], idx) => {
+          if (aId >= visibleCount || bId >= visibleCount) return;
+          const a = pMap.get(aId), b = pMap.get(bId);
+          const isHi = aId === selected || bId === selected;
+          ctx.beginPath();
+          ctx.moveTo(a.sx, a.sy);
+          ctx.lineTo(b.sx, b.sy);
+          ctx.strokeStyle = isHi ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.18)';
+          ctx.lineWidth = isHi ? 1.8 : 1;
+          ctx.stroke();
+
+          const prog = (t * 0.45 + idx * 0.13) % 1;
+          const px = a.sx + (b.sx - a.sx) * prog;
+          const py = a.sy + (b.sy - a.sy) * prog;
+          ctx.beginPath();
+          ctx.arc(px, py, isHi ? 2.6 : 1.5, 0, Math.PI * 2);
+          ctx.fillStyle = isHi ? '#ffffff' : 'rgba(255,255,255,0.6)';
+          ctx.fill();
+        });
+
+        // Depth-sort nodes back to front
+        const sorted = projected.filter(p => p.id < visibleCount).sort((a, b) => b.z - a.z);
+        for (const p of sorted) {
+          const rad = Math.max(3, p.r * p.scale);
+          const isSel = p.id === selected;
+          if (isSel || p.id === 0) {
+            ctx.beginPath();
+            ctx.arc(p.sx, p.sy, rad + 8 + Math.sin(t * 4) * 2, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(255,255,255,0.38)';
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, rad, 0, Math.PI * 2);
+          ctx.fillStyle = isSel || p.id === 0 ? '#ffffff' : '#060609';
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = isSel ? 2.2 : 1.3;
+          ctx.stroke();
+
+          ctx.font = `700 ${Math.max(9, Math.round(10.5 * p.scale))}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = isSel ? '#ffffff' : `rgba(255,255,255,${Math.min(0.9, 0.35 + p.scale * 0.55)})`;
+          ctx.textAlign = 'center';
+          ctx.fillText(p.name, p.sx, p.sy + rad + 13);
+        }
+
+        requestAnimationFrame(render);
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>

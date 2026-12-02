@@ -4516,7 +4516,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
         localStorage.setItem('rs_api_base', qsApi.replace(/\/+$/, ''));
       }
       const defaultGhApi = window.location.hostname.endsWith('github.io')
-        ? 'https://sword-passion-guns-realm.trycloudflare.com'
+        ? 'https://packs-bodies-september-continental.trycloudflare.com'
         : '';
       const apiBase = (window.REDSINT_API_BASE || localStorage.getItem('rs_api_base') || defaultGhApi).replace(/\/+$/, '');
       if (apiBase && !window.__rsFetchPatched) {
@@ -4870,6 +4870,208 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
+
+    // 6. REDSINT MOBILE COMPANION (PWA Service Worker + Native Install Prompt)
+    let deferredPwaPrompt = null;
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+    });
+
+    // 7. REDSINT LABS Interactive Tools Modal (Vault Shield, Watchtower, PWA, Discord Bot, Desktop Pro)
+    const labsModal = $('labsToolModal');
+    const labsTitle = $('labsModalTitle');
+    const labsSub = $('labsModalSub');
+    const labsBody = $('labsModalBody');
+    const closeLabsBtn = $('closeLabsModalBtn');
+    function closeLabsModal() {
+      if (labsModal) labsModal.hidden = true;
+      document.body.style.overflow = '';
+    }
+    if (closeLabsBtn) closeLabsBtn.addEventListener('click', closeLabsModal);
+    if (labsModal) labsModal.addEventListener('click', e => { if (e.target === labsModal) closeLabsModal(); });
+
+    async function renderWatchtowerUI() {
+      if (!labsBody) return;
+      labsBody.innerHTML = `<div class="mono" style="text-align:center;padding:24px;color:#a1a1aa;">טוען יעדי Watchtower...</div>`;
+      const data = await api('/api/labs/watchtower', 'POST', { action: 'list' });
+      if (!data || !data.ok) {
+        labsBody.innerHTML = `<div style="padding:18px;text-align:center;color:#d4d4d8;">${escHtml(data?.error || 'יש להתחבר לחשבון כדי להפעיל את REDSINT WATCHTOWER.')}</div>`;
+        return;
+      }
+      const watches = data.watches || [];
+      const alerts = data.alerts || [];
+      labsBody.innerHTML = `
+        <form id="wtAddForm" class="auth-form" style="margin-bottom:16px;">
+          <label class="form-label">
+            <span>יעד לניטור 24/7 (Snowflake ID, אימייל או שם משתמש)</span>
+            <input id="wtTargetInp" type="text" class="input-field mono" placeholder="1252487803686617169 / user@mail.com" dir="ltr" required>
+          </label>
+          <label class="form-label">
+            <span>Discord Webhook להתראות אוטומטיות (אופציונלי)</span>
+            <input id="wtWebhookInp" type="url" class="input-field mono" placeholder="https://discord.com/api/webhooks/..." dir="ltr">
+          </label>
+          <button type="submit" class="btn-redsint-search" style="width:100%;"><span class="rs-btn-main">＋ הוסף יעד לניטור Watchtower</span></button>
+        </form>
+        <div class="mono" style="font-size:11px;color:#a1a1aa;margin-bottom:8px;">WATCHED TARGETS (${watches.length})</div>
+        <div style="display:flex;flex-direction:column;gap:8px;max-height:220px;overflow-y:auto;">
+          ${watches.length ? watches.map(w => `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:10px;background:#0a0a0d;border:1px solid rgba(255,255,255,.12);">
+              <div>
+                <div class="mono" style="font-weight:800;color:#fff;">${escHtml(w.target)}</div>
+                <small style="color:#a1a1aa;">ממצאים אחרונים: ${Number(w.last_count || 0)}</small>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="graph-ctl-btn" data-wt-check="${w.id}">סרוק עכשיו</button>
+                <button type="button" class="graph-ctl-btn" data-wt-del="${w.id}">✕</button>
+              </div>
+            </div>
+          `).join('') : '<div style="color:#71717a;font-size:13px;">עדיין לא נוספו יעדים לניטור.</div>'}
+        </div>
+        ${alerts.length ? `
+          <div class="mono" style="font-size:11px;color:#a1a1aa;margin:14px 0 6px;">RECENT ALERTS (${alerts.length})</div>
+          <div style="display:flex;flex-direction:column;gap:6px;max-height:130px;overflow-y:auto;font-size:12px;">
+            ${alerts.slice(0, 8).map(a => `<div style="padding:7px 10px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);color:#d4d4d8;">${escHtml(a.message)}</div>`).join('')}
+          </div>
+        ` : ''}
+      `;
+      const addForm = $('wtAddForm');
+      if (addForm) {
+        addForm.addEventListener('submit', async e => {
+          e.preventDefault();
+          const res = await api('/api/labs/watchtower', 'POST', {
+            action: 'add',
+            target: $('wtTargetInp')?.value || '',
+            webhook_url: $('wtWebhookInp')?.value || '',
+          });
+          toast(res?.message || res?.error || 'בוצע');
+          renderWatchtowerUI();
+        });
+      }
+      labsBody.querySelectorAll('[data-wt-check]').forEach(b => {
+        b.addEventListener('click', async () => {
+          b.textContent = 'סורק...';
+          const res = await api('/api/labs/watchtower', 'POST', { action: 'check', watch_id: Number(b.dataset.wtCheck) });
+          toast(res?.message || 'סריקה הושלמה');
+          renderWatchtowerUI();
+        });
+      });
+      labsBody.querySelectorAll('[data-wt-del]').forEach(b => {
+        b.addEventListener('click', async () => {
+          await api('/api/labs/watchtower', 'POST', { action: 'delete', watch_id: Number(b.dataset.wtDel) });
+          toast('היעד הוסר מהניטור');
+          renderWatchtowerUI();
+        });
+      });
+    }
+
+    $$('[data-open-lab]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const tool = btn.getAttribute('data-open-lab');
+        if (tool === 'pwa') {
+          if (deferredPwaPrompt) {
+            deferredPwaPrompt.prompt();
+            await deferredPwaPrompt.userChoice;
+            deferredPwaPrompt = null;
+            return;
+          }
+          if (labsModal && labsBody) {
+            labsTitle.textContent = 'REDSINT MOBILE COMPANION (PWA)';
+            labsSub.textContent = 'iOS & ANDROID OLED STANDALONE APP';
+            labsBody.innerHTML = `
+              <div style="display:flex;flex-direction:column;gap:12px;font-size:13.5px;line-height:1.7;color:#d4d4d8;">
+                <p style="margin:0;">האתר מוכן עם <code>manifest.json</code> ו-<code>Service Worker</code> מלאים להתקנה כאפליקציה עצמאית בטלפון:</p>
+                <div style="padding:14px;border-radius:12px;background:#0a0a0d;border:1px solid rgba(255,255,255,.14);">
+                  <b style="color:#fff;">📱 ב-iPhone (Safari):</b><br>
+                  לחץ על כפתור השיתוף <b>↑</b> למטה ← בחר <b>"הוסף למסך הבית" (Add to Home Screen)</b>.
+                </div>
+                <div style="padding:14px;border-radius:12px;background:#0a0a0d;border:1px solid rgba(255,255,255,.14);">
+                  <b style="color:#fff;">🤖 ב-Android (Chrome):</b><br>
+                  לחץ על 3 הנקודות <b>⋮</b> למעלה ← בחר <b>"התקן אפליקציה" (Install App)</b>.
+                </div>
+              </div>
+            `;
+            labsModal.hidden = false;
+            document.body.style.overflow = 'hidden';
+          }
+          return;
+        }
+        if (!labsModal || !labsBody) return;
+        labsModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+
+        if (tool === 'vault_shield') {
+          labsTitle.textContent = 'REDSINT VAULT SHIELD';
+          labsSub.textContent = 'K-ANONYMITY PASSWORD & BREACH AUDITOR';
+          labsBody.innerHTML = `
+            <form id="vsForm" class="auth-form">
+              <label class="form-label">
+                <span>הזן סיסמה לבדיקת חוזק ודליפות (פרטי לגמרי — רק 5 תווי SHA-1 נבדקים)</span>
+                <input id="vsPwInput" type="password" class="input-field mono" placeholder="הקלד סיסמה לבדיקה..." dir="ltr" required>
+              </label>
+              <button type="submit" class="btn-redsint-search" style="width:100%;"><span class="rs-btn-main">◈ בדוק חוסן ודליפות עכשיו</span></button>
+            </form>
+            <div id="vsOut" style="margin-top:16px;"></div>
+          `;
+          $('vsForm')?.addEventListener('submit', async e => {
+            e.preventDefault();
+            const out = $('vsOut');
+            if (out) out.innerHTML = '<div class="mono" style="color:#a1a1aa;">בודק אנטרופיה ודליפות k-Anonymity...</div>';
+            const res = await api('/api/labs/vault_shield', 'POST', { password: $('vsPwInput')?.value || '', check_breach: true });
+            if (!res || !res.ok) {
+              if (out) out.innerHTML = `<div style="color:#d4d4d8;">${escHtml(res?.error || 'שגיאה בבדיקה')}</div>`;
+              return;
+            }
+            if (out) {
+              out.innerHTML = `
+                <div style="padding:16px;border-radius:14px;background:#0a0a0d;border:1px solid rgba(255,255,255,.22);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                    <span class="mono" style="font-size:12px;color:#a1a1aa;">CYBER RESILIENCE SCORE</span>
+                    <span class="mono" style="background:#fff;color:#000;padding:3px 10px;border-radius:999px;font-weight:900;">${escHtml(res.grade)} · ${res.score}/100</span>
+                  </div>
+                  <div class="lab-progress-bar" style="margin-bottom:12px;"><span style="width:${res.score}%"></span></div>
+                  <div class="mono" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:11.5px;margin-bottom:12px;text-align:center;">
+                    <div style="padding:8px;border-radius:8px;background:rgba(255,255,255,.04);">אנטרופיה<br><b style="color:#fff;">${res.entropy_bits} bits</b></div>
+                    <div style="padding:8px;border-radius:8px;background:rgba(255,255,255,.04);">זמן פיצוח<br><b style="color:#fff;">${escHtml(res.crack_estimate)}</b></div>
+                    <div style="padding:8px;border-radius:8px;background:rgba(255,255,255,.04);">דליפות<br><b style="color:#fff;">${Number(res.breach_count || 0).toLocaleString()}</b></div>
+                  </div>
+                  <ul style="margin:0;padding-right:18px;font-size:13px;color:#d4d4d8;line-height:1.7;">
+                    ${(res.warnings || []).map(w => `<li>${escHtml(w)}</li>`).join('')}
+                  </ul>
+                </div>
+              `;
+            }
+          });
+        } else if (tool === 'watchtower') {
+          labsTitle.textContent = 'REDSINT WATCHTOWER';
+          labsSub.textContent = '24/7 TARGET & EXPOSURE MONITOR';
+          await renderWatchtowerUI();
+        } else if (tool === 'discord_bot') {
+          labsTitle.textContent = 'REDSINT BOT FOR DISCORD';
+          labsSub.textContent = 'SLASH COMMANDS // labs/discord_bot.py';
+          labsBody.innerHTML = `
+            <div style="display:flex;flex-direction:column;gap:12px;font-size:13.5px;color:#d4d4d8;line-height:1.7;">
+              <p style="margin:0;">הבוט בנוי ומוכן להרצה בתיקיית הפרויקט עם פקודות <code>/status</code>, <code>/shield</code> ו-<code>/watch</code>:</p>
+              <pre class="mono" dir="ltr" style="background:#0a0a0d;border:1px solid rgba(255,255,255,.16);padding:14px;border-radius:12px;font-size:12px;overflow-x:auto;color:#fff;">pip install discord.py
+set REDSINT_DISCORD_BOT_TOKEN=YOUR_BOT_TOKEN
+labs\\Start_Discord_Bot.bat</pre>
+            </div>
+          `;
+        } else if (tool === 'desktop_pro') {
+          labsTitle.textContent = 'REDSINT DESKTOP PRO v3.0';
+          labsSub.textContent = 'NATIVE WINDOWS APP // labs/desktop_pro.py';
+          labsBody.innerHTML = `
+            <div style="display:flex;flex-direction:column;gap:12px;font-size:13.5px;color:#d4d4d8;line-height:1.7;">
+              <p style="margin:0;">אפליקציית שולחן העבודה מרימה אוטומטית את המנוע המקומי ופותחת חלון Windows ייעודי ללא שורת דפדפן:</p>
+              <pre class="mono" dir="ltr" style="background:#0a0a0d;border:1px solid rgba(255,255,255,.16);padding:14px;border-radius:12px;font-size:12px;overflow-x:auto;color:#fff;">labs\\Launch_Desktop_Pro.bat</pre>
+            </div>
+          `;
+        }
+      });
+    });
   }
 
   // Boot Application
