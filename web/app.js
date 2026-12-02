@@ -4492,13 +4492,16 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
   // TACTICAL SEARCH DECK, RECENT SEARCHES, CTRL+K SHORTCUT & GH-PAGES BRIDGE
   // =========================================================================
   function initSearchDeckAndShortcuts() {
-    // 1. Optional remote backend bridge for GitHub Pages hosting (?api=https://...)
+    // 1. Automatic remote backend bridge when hosted on GitHub Pages (zero ?api= needed!)
     try {
       const qsApi = new URLSearchParams(window.location.search).get('api');
       if (qsApi && /^https?:\/\//i.test(qsApi)) {
         localStorage.setItem('rs_api_base', qsApi.replace(/\/+$/, ''));
       }
-      const apiBase = (window.REDSINT_API_BASE || localStorage.getItem('rs_api_base') || '').replace(/\/+$/, '');
+      const defaultGhApi = window.location.hostname.endsWith('github.io')
+        ? 'https://fields-left-his-fabric.trycloudflare.com'
+        : '';
+      const apiBase = (window.REDSINT_API_BASE || localStorage.getItem('rs_api_base') || defaultGhApi).replace(/\/+$/, '');
       if (apiBase && !window.__rsFetchPatched) {
         window.__rsFetchPatched = true;
         const _origFetch = window.fetch.bind(window);
