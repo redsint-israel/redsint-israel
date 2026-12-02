@@ -4604,3 +4604,287 @@ html, body {
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.09) !important;
   outline: none;
 }
+
+
+/* ========================================================================= */
+/* LIVE GRAPH SANDBOX, TELEMETRY STREAM, REDSINT LABS & GRAPH FLOW PULSES    */
+/* ========================================================================= */
+.live-preview-split {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.live-graph-demo-box {
+  position: relative;
+  border-radius: 18px;
+  background: #040406;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85);
+}
+
+.lgd-topbar {
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.025);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 10.5px;
+  color: #e4e4e7;
+  letter-spacing: 0.8px;
+}
+
+#homeGraphDemoCanvas {
+  width: 100%;
+  height: 340px;
+  display: block;
+  cursor: crosshair;
+}
+
+.live-terminal-box {
+  border-radius: 18px;
+  background: #050507;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85);
+}
+
+.ltb-head {
+  padding: 11px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.025);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.ltb-badge {
+  background: #ffffff;
+  color: #000000;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 9.5px;
+  font-weight: 900;
+}
+
+.ltb-feed {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+  direction: ltr;
+  text-align: left;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+.ltb-line {
+  animation: ltbFadeIn 0.35s ease both;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@keyframes ltbFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ltb-ts { color: #71717a; }
+.ltb-tag { color: #ffffff; font-weight: 800; }
+.ltb-msg { color: #d4d4d8; }
+
+.ltb-foot {
+  padding: 10px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: #a1a1aa;
+}
+.ltb-foot b { color: #ffffff; }
+
+/* REDSINT LABS — Upcoming Software Roadmap */
+.labs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.lab-card {
+  position: relative;
+  background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.055), #050507 65%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  will-change: transform;
+}
+.lab-card:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.9), 0 0 28px rgba(255, 255, 255, 0.08);
+}
+
+.lab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lab-badge {
+  background: #ffffff;
+  color: #000000;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 3px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.8px;
+}
+.lab-ver {
+  font-size: 10.5px;
+  color: #a1a1aa;
+  letter-spacing: 1px;
+}
+.lab-card h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 0.4px;
+}
+.lab-card p {
+  margin: 0;
+  font-size: 13px;
+  color: #a1a1aa;
+  line-height: 1.65;
+  flex: 1;
+}
+.lab-card code {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11.5px;
+}
+
+.lab-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+.lab-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #a1a1aa;
+  letter-spacing: 1px;
+}
+.lab-progress-meta b { color: #ffffff; }
+.lab-progress-bar {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.lab-progress-bar span {
+  display: block;
+  height: 100%;
+  background: #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+}
+
+.lab-notify-btn {
+  appearance: none;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.lab-notify-btn:hover,
+.lab-notify-btn.is-joined {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+/* Search Graph Focus-Neighborhood & Animated Flow Pulses */
+.cyber-graph-viewport:not(.graph-flow-off) path.edge-flow-active {
+  stroke: #ffffff !important;
+  stroke-width: 2.4 !important;
+  stroke-dasharray: 8 6 !important;
+  animation: rsEdgeFlow 0.85s linear infinite;
+}
+@keyframes rsEdgeFlow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+.graph-node-entity.is-neighbor {
+  border-color: rgba(255, 255, 255, 0.88) !important;
+  box-shadow: 0 0 22px rgba(255, 255, 255, 0.28) !important;
+}
+.cyber-graph-viewport.grid-dense {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px) !important;
+  background-size: 32px 32px !important;
+}
+
+/* Floating Monochrome Back-to-Top Button */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 95;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #ffffff;
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 20px rgba(255, 255, 255, 0.25);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.scroll-top-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.95), 0 0 28px rgba(255, 255, 255, 0.45);
+}
+
+@media (max-width: 960px) {
+  .live-preview-split { grid-template-columns: 1fr; }
+  .labs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .labs-grid { grid-template-columns: 1fr; }
+  #homeGraphDemoCanvas { height: 270px; }
+  .scroll-top-btn { bottom: 16px; left: 16px; width: 40px; height: 40px; }
+}

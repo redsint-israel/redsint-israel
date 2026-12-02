@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261202_ui4">
+  <link rel="stylesheet" href="style.css?v=20261203_mega1">
 </head>
 <body class="oled-theme">
   <!-- Top White Laser Scroll Progress Beam -->
@@ -53,6 +53,7 @@
       <nav class="top-nav-tabs" aria-label="Primary Navigation">
         <button class="top-nav-tab active" id="navHomeBtn" data-view="home" type="button">ראשי</button>
         <button class="top-nav-tab" id="navSearchBtn" data-view="search" type="button">חיפוש</button>
+        <button class="top-nav-tab" id="navLabsBtn" type="button">תוכנות בקרוב</button>
         <button class="top-nav-tab" id="navCrossBtn" type="button">הצלבות</button>
         <button class="top-nav-tab" id="navCreditsBtn" type="button">פרימיום</button>
         <a href="https://discord.gg/Nzg8QSFUyd" target="_blank" rel="noopener noreferrer" class="top-nav-tab">דיסקורד</a>
@@ -212,6 +213,39 @@
         </div>
       </section>
 
+      <!-- SCROLL-REVEAL SECTION 1.5: LIVE INTERACTIVE GRAPH SANDBOX & TELEMETRY TERMINAL -->
+      <section class="land-section scroll-reveal">
+        <div class="land-head">
+          <span class="land-kicker mono">01.5 // LIVE INTERACTIVE ENGINE PREVIEW</span>
+          <h2 class="land-title">תצוגה חיה של מנוע הגרפים והטלמטריה</h2>
+          <p class="land-sub">הזז את העכבר או הקש על הצמתים כדי לראות בזמן אמת איך REDSINT ממפה קשרים בין זהויות, מכשירים ופלטפורמות.</p>
+        </div>
+
+        <div class="live-preview-split">
+          <div class="live-graph-demo-box">
+            <div class="lgd-topbar mono">
+              <span><i class="dot-live"></i> LIVE MULTI-HOP SIMULATOR // 60FPS</span>
+              <span id="lgdHoverReadout" style="color:#a1a1aa;">HOVER NODE TO INSPECT</span>
+            </div>
+            <canvas id="homeGraphDemoCanvas" width="760" height="360"></canvas>
+            <div class="graph-hud-reticles"><i class="r-tl"></i><i class="r-tr"></i><i class="r-bl"></i><i class="r-br"></i></div>
+          </div>
+
+          <div class="live-terminal-box">
+            <div class="ltb-head mono">
+              <span>◈ REDSINT KERNEL STREAM</span>
+              <span class="ltb-badge">ENCRYPTED</span>
+            </div>
+            <div id="liveTerminalFeed" class="ltb-feed mono"></div>
+            <div class="ltb-foot mono">
+              <span>LATENCY: <b id="ltbPing">14ms</b></span>
+              <span>UPTIME: <b>99.98%</b></span>
+              <span>ZERO-TRUST: <b>ON</b></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- SCROLL-REVEAL SECTION 2: HOW IT WORKS -->
       <section class="land-section scroll-reveal">
         <div class="land-head">
@@ -274,10 +308,105 @@
         </div>
       </section>
 
-      <!-- SCROLL-REVEAL SECTION 4: INTERACTIVE FAQ ACCORDION -->
+      <!-- SCROLL-REVEAL SECTION 4: REDSINT LABS — UPCOMING SOFTWARE ROADMAP -->
+      <section id="labsRoadmapSection" class="land-section scroll-reveal">
+        <div class="land-head">
+          <span class="land-kicker mono">04 // REDSINT LABS — UPCOMING SOFTWARE</span>
+          <h2 class="land-title">תוכנות ומוצרים חדשים שנוציא בקרוב</h2>
+          <p class="land-sub">האקו-סיסטם של REDSINT ISRAEL מתרחב — הכירו את הדור הבא של כלי המודיעין, הניטור והאבטחה שנמצאים עכשיו בפיתוח פעיל.</p>
+        </div>
+
+        <div class="labs-grid">
+          <article class="lab-card scroll-reveal" data-tilt-card="1">
+            <div class="lab-top">
+              <span class="lab-badge mono">PRIVATE BETA</span>
+              <span class="lab-ver mono">v3.0 WIN</span>
+            </div>
+            <h3>REDSINT DESKTOP PRO</h3>
+            <p>אפליקציית Windows נייטיב אולטרה-מהירה עם סריקה אופליין ב-0ms, סנכרון ענן מוצפן, פאנל אדמין מובנה וייצוא תיקי חקירה בלחיצה.</p>
+            <div class="lab-progress-wrap">
+              <div class="lab-progress-meta mono"><span>PROGRESS</span><b>88%</b></div>
+              <div class="lab-progress-bar"><span style="width:88%"></span></div>
+            </div>
+            <button type="button" class="lab-notify-btn mono" data-lab-notify="desktop_pro">◈ עדכן אותי בהשקה</button>
+          </article>
+
+          <article class="lab-card scroll-reveal" data-tilt-card="1">
+            <div class="lab-top">
+              <span class="lab-badge mono">COMING SOON</span>
+              <span class="lab-ver mono">DISCORD BOT</span>
+            </div>
+            <h3>REDSINT BOT FOR DISCORD</h3>
+            <p>בוט פקודות <code>/scan</code> ו-<code>/graph</code> ישירות בתוך שרת הדיסקורד הפרטי שלך — עם הרשאות תפקידים, דוחות Embed אוטומטיים ולוגים.</p>
+            <div class="lab-progress-wrap">
+              <div class="lab-progress-meta mono"><span>PROGRESS</span><b>91%</b></div>
+              <div class="lab-progress-bar"><span style="width:91%"></span></div>
+            </div>
+            <button type="button" class="lab-notify-btn mono" data-lab-notify="discord_bot">◈ עדכן אותי בהשקה</button>
+          </article>
+
+          <article class="lab-card scroll-reveal" data-tilt-card="1">
+            <div class="lab-top">
+              <span class="lab-badge mono">IN DEVELOPMENT</span>
+              <span class="lab-ver mono">24/7 MONITOR</span>
+            </div>
+            <h3>REDSINT WATCHTOWER</h3>
+            <p>מערכת ניטור אוטומטית 24/7 שעוקבת אחרי יעדים, דומיינים ומיילים — ושולחת התראת אבטחה מיידית לדיסקורד ולמייל בשנייה שמופיע ממצא חדש.</p>
+            <div class="lab-progress-wrap">
+              <div class="lab-progress-meta mono"><span>PROGRESS</span><b>72%</b></div>
+              <div class="lab-progress-bar"><span style="width:72%"></span></div>
+            </div>
+            <button type="button" class="lab-notify-btn mono" data-lab-notify="watchtower">◈ עדכן אותי בהשקה</button>
+          </article>
+
+          <article class="lab-card scroll-reveal" data-tilt-card="1">
+            <div class="lab-top">
+              <span class="lab-badge mono">ALPHA ENGINE</span>
+              <span class="lab-ver mono">3D WEBGL</span>
+            </div>
+            <h3>REDSINT GRAPH STUDIO 3D</h3>
+            <p>מנוע גרפים תלת-ממדי בזמן אמת לחקירת אשכולות ענק (1,000+ ישויות), ציר זמן אינטראקטיבי (Timeline) והקלטת וידאו של מסלולי קשר.</p>
+            <div class="lab-progress-wrap">
+              <div class="lab-progress-meta mono"><span>PROGRESS</span><b>64%</b></div>
+              <div class="lab-progress-bar"><span style="width:64%"></span></div>
+            </div>
+            <button type="button" class="lab-notify-btn mono" data-lab-notify="graph_3d">◈ עדכן אותי בהשקה</button>
+          </article>
+
+          <article class="lab-card scroll-reveal" data-tilt-card="1">
+            <div class="lab-top">
+              <span class="lab-badge mono">Q2 2026</span>
+              <span class="lab-ver mono">iOS / ANDROID</span>
+            </div>
+            <h3>REDSINT MOBILE COMPANION</h3>
+            <p>אפליקציית מובייל OLED ייעודית עם התחברות ביומטרית (FaceID), התראות Push על כניסות חשודות וסריקה מהירה מהטלפון בשניות.</p>
+            <div class="lab-progress-wrap">
+              <div class="lab-progress-meta mono"><span>PROGRESS</span><b>55%</b></div>
+              <div class="lab-progress-bar"><span style="width:55%"></span></div>
+            </div>
+            <button type="button" class="lab-notify-btn mono" data-lab-notify="mobile_app">◈ עדכן אותי בהשקה</button>
+          </article>
+
+          <article class="lab-card scroll-reveal" data-tilt-card="1">
+            <div class="lab-top">
+              <span class="lab-badge mono">RESEARCH LAB</span>
+              <span class="lab-ver mono">DEFENSE</span>
+            </div>
+            <h3>REDSINT VAULT SHIELD</h3>
+            <p>חומת מגן אישית שבודקת את החשבונות שלך מול דליפות עולמיות, מזהה סיסמאות ממוחזרות ומנפיקה ציון חוסן סייבר בזמן אמת.</p>
+            <div class="lab-progress-wrap">
+              <div class="lab-progress-meta mono"><span>PROGRESS</span><b>48%</b></div>
+              <div class="lab-progress-bar"><span style="width:48%"></span></div>
+            </div>
+            <button type="button" class="lab-notify-btn mono" data-lab-notify="vault_shield">◈ עדכן אותי בהשקה</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- SCROLL-REVEAL SECTION 5: INTERACTIVE FAQ ACCORDION -->
       <section class="land-section scroll-reveal">
         <div class="land-head">
-          <span class="land-kicker mono">04 // FREQUENTLY ASKED QUESTIONS</span>
+          <span class="land-kicker mono">05 // FREQUENTLY ASKED QUESTIONS</span>
           <h2 class="land-title">שאלות נפוצות</h2>
         </div>
 
@@ -720,9 +849,12 @@
     </div>
   </div>
 
+  <!-- Floating Monochrome Back-to-Top Button -->
+  <button id="scrollTopBtn" class="scroll-top-btn mono" type="button" title="חזרה למעלה" hidden>↑</button>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast-box" hidden></div>
 
-  <script src="app.js?v=20261203_gh1"></script>
+  <script src="app.js?v=20261203_mega1"></script>
 </body>
 </html>

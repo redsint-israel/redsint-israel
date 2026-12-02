@@ -1542,6 +1542,8 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
           <button type="button" class="graph-layout-btn" data-glayout="orbital">רדאר מעגלי</button>
           <button type="button" class="graph-layout-btn" data-glayout="cluster">אשכולות (Clusters)</button>
           <button type="button" class="graph-layout-btn active" data-gcross="1" title="הצג קשרי הצלבת סיסמאות משותפות בין פלטפורמות">הצלבות (${crossLinksCount})</button>
+          <button type="button" class="graph-layout-btn active" data-gflow="1" title="הפעל/כבה אנימציית זרימת נתונים על קווי הקשר">⚡ זרימת נתונים</button>
+          <button type="button" class="graph-layout-btn" data-ggrid="1" title="החלף בין רשת טקטית לנקודות מונוכרום">⊞ מטריצה</button>
         </div>
 
         <div class="graph-filter-bar">
@@ -2310,7 +2312,9 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
         if (ed.to === selectedNodeId) connectedIds.add(ed.from);
 
         svgEl.querySelectorAll(`path[data-edge-idx="${idx}"]`).forEach(p => {
-          p.classList.toggle('active', selectedNodeId !== 'root' && isConn);
+          const activeConn = selectedNodeId !== 'root' && isConn;
+          p.classList.toggle('active', activeConn);
+          p.classList.toggle('edge-flow-active', activeConn);
           p.classList.toggle('dimmed', selectedNodeId !== 'root' && !isConn);
         });
       });
@@ -2319,6 +2323,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
       domNodeEls.forEach((elNode, id) => {
         const n = nodeMap.get(id);
         elNode.classList.toggle('selected', id === selectedNodeId);
+        elNode.classList.toggle('is-neighbor', selectedNodeId !== 'root' && id !== selectedNodeId && connectedIds.has(id));
         elNode.classList.toggle('dimmed', selectedNodeId !== 'root' && !connectedIds.has(id));
         elNode.classList.toggle('search-hit', Boolean(sq && n && n.searchBlob.includes(sq)));
       });
@@ -2516,6 +2521,18 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
         showCrossLinks = !showCrossLinks;
         crossBtn.classList.toggle('active', showCrossLinks);
         rebuildGraphStage();
+        return;
+      }
+      const flowBtn = e.target.closest('[data-gflow]');
+      if (flowBtn) {
+        const on = flowBtn.classList.toggle('active');
+        viewport.classList.toggle('graph-flow-off', !on);
+        return;
+      }
+      const gridBtn = e.target.closest('[data-ggrid]');
+      if (gridBtn) {
+        const on = gridBtn.classList.toggle('active');
+        viewport.classList.toggle('grid-dense', on);
         return;
       }
       const chip = e.target.closest('[data-gf]');
@@ -4593,6 +4610,268 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
     });
   }
 
+  // =========================================================================
+  // LIVE HOME GRAPH SIMULATOR, TELEMETRY STREAM, REDSINT LABS & MICRO-FX
+  // =========================================================================
+  function initHomeGraphDemo() {
+    const cv = $('homeGraphDemoCanvas');
+    if (!cv || !cv.getContext) return;
+    const ctx = cv.getContext('2d');
+    const readout = $('lgdHoverReadout');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let W = 760, H = 360;
+
+    function resize() {
+      const rect = cv.getBoundingClientRect();
+      W = Math.max(320, Math.round(rect.width || 760));
+      H = Math.max(260, Math.round(rect.height || 360));
+      cv.width = W * dpr;
+      cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const defs = [
+      { id: 'TARGET', rx: 0.50, ry: 0.50, r: 11, meta: 'PRIMARY SNOWFLAKE // 100% MATCH' },
+      { id: 'PC-HOST', rx: 0.28, ry: 0.28, r: 7, meta: 'WIN11 WORKSTATION // HWID LINKED' },
+      { id: 'IP-NODE', rx: 0.20, ry: 0.58, r: 7, meta: 'PUBLIC IPV4 // ISP CORRELATED' },
+      { id: 'DISCORD', rx: 0.72, ry: 0.26, r: 8, meta: 'OAUTH2 VERIFIED // 14 SERVERS' },
+      { id: 'STEAM', rx: 0.80, ry: 0.52, r: 7, meta: 'VERIFIED SIGNAL // 64-BIT ID' },
+      { id: 'GMAIL', rx: 0.66, ry: 0.78, r: 7, meta: 'EMAIL IDENTITY // 4 BREACHES' },
+      { id: 'REUSE-HUB', rx: 0.36, ry: 0.80, r: 8, meta: 'SHARED PASSWORD // 6 PLATFORMS' },
+      { id: 'COOKIES', rx: 0.14, ry: 0.34, r: 6, meta: 'ACTIVE SESSIONS // 28 TOKENS' },
+      { id: 'GITHUB', rx: 0.88, ry: 0.30, r: 6, meta: 'DEV ACCOUNT // EMAIL MATCH' },
+      { id: 'PHONE', rx: 0.50, ry: 0.18, r: 7, meta: 'REGISTRY LINK // +972 VERIFIED' },
+      { id: 'TELEGRAM', rx: 0.86, ry: 0.76, r: 6, meta: 'HANDLE MATCH // CROSS-REF' },
+      { id: 'ZIP-VAULT', rx: 0.16, ry: 0.80, r: 6, meta: '32-FILE ORGANIZED ARCHIVE' },
+    ];
+    const links = [
+      [0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,9],
+      [1,7],[1,2],[2,11],[3,8],[3,9],[4,8],[4,10],[5,6],[5,10],[6,11],[6,2]
+    ];
+    const nodes = defs.map((d, i) => ({
+      ...d,
+      phase: i * 0.73,
+      ox: 0, oy: 0,
+      x: d.rx * W, y: d.ry * H,
+    }));
+    const mouse = { x: -999, y: -999, active: false };
+    cv.addEventListener('pointermove', e => {
+      const r = cv.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+      mouse.active = true;
+    });
+    cv.addEventListener('pointerleave', () => {
+      mouse.active = false;
+      if (readout) readout.textContent = 'HOVER NODE TO INSPECT';
+    });
+
+    let t = 0;
+    function frame() {
+      const homeView = $('viewHome');
+      if (homeView && homeView.hidden) {
+        requestAnimationFrame(frame);
+        return;
+      }
+      t += 0.016;
+      ctx.clearRect(0, 0, W, H);
+
+      // Subtle monochrome dot matrix background
+      ctx.fillStyle = 'rgba(255,255,255,0.09)';
+      for (let gx = 20; gx < W; gx += 28) {
+        for (let gy = 20; gy < H; gy += 28) {
+          ctx.fillRect(gx, gy, 1.2, 1.2);
+        }
+      }
+
+      // Update node positions with smooth orbital drift + mouse magnetism
+      let hovered = -1;
+      nodes.forEach((n, idx) => {
+        const bx = n.rx * W + Math.cos(t * 0.8 + n.phase) * (idx === 0 ? 4 : 11);
+        const by = n.ry * H + Math.sin(t * 0.95 + n.phase) * (idx === 0 ? 4 : 9);
+        if (mouse.active) {
+          const dx = mouse.x - bx;
+          const dy = mouse.y - by;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 130 && dist > 1) {
+            const pull = (1 - dist / 130) * 14;
+            n.ox += ((dx / dist) * pull - n.ox) * 0.12;
+            n.oy += ((dy / dist) * pull - n.oy) * 0.12;
+          } else {
+            n.ox *= 0.9;
+            n.oy *= 0.9;
+          }
+          if (dist < 24) hovered = idx;
+        } else {
+          n.ox *= 0.9;
+          n.oy *= 0.9;
+        }
+        n.x = bx + n.ox;
+        n.y = by + n.oy;
+      });
+
+      if (readout && hovered >= 0) {
+        readout.textContent = `${nodes[hovered].id} // ${nodes[hovered].meta}`;
+      }
+
+      // Draw connecting vectors + traveling white data packets
+      links.forEach(([aIdx, bIdx], lIdx) => {
+        const a = nodes[aIdx], b = nodes[bIdx];
+        const isHi = hovered === aIdx || hovered === bIdx;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.strokeStyle = isHi ? 'rgba(255,255,255,0.78)' : 'rgba(255,255,255,0.18)';
+        ctx.lineWidth = isHi ? 1.8 : 1;
+        ctx.stroke();
+
+        // Traveling energy pulse dot
+        const prog = (t * 0.42 + lIdx * 0.19) % 1;
+        const px = a.x + (b.x - a.x) * prog;
+        const py = a.y + (b.y - a.y) * prog;
+        ctx.beginPath();
+        ctx.arc(px, py, isHi ? 2.6 : 1.7, 0, Math.PI * 2);
+        ctx.fillStyle = isHi ? '#ffffff' : 'rgba(255,255,255,0.65)';
+        ctx.fill();
+      });
+
+      // Draw nodes + labels
+      nodes.forEach((n, idx) => {
+        const isHi = hovered === idx || idx === 0;
+        if (isHi) {
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r + 7 + Math.sin(t * 4) * 2, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(255,255,255,0.32)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = idx === 0 || hovered === idx ? '#ffffff' : '#0a0a0d';
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = idx === 0 ? 2 : 1.4;
+        ctx.stroke();
+
+        ctx.font = '700 10px "JetBrains Mono", monospace';
+        ctx.fillStyle = isHi ? '#ffffff' : 'rgba(255,255,255,0.72)';
+        ctx.textAlign = 'center';
+        ctx.fillText(n.id, n.x, n.y + n.r + 14);
+      });
+
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function initLiveTelemetryTerminal() {
+    const feed = $('liveTerminalFeed');
+    const pingEl = $('ltbPing');
+    if (!feed) return;
+    const events = [
+      ['SYNC', '58,188,369 records verified across 12 SQLite vaults'],
+      ['AUTH', 'Zero-Trust IP & device fingerprint guard active'],
+      ['GRAPH', 'Multi-hop layout engine calibrated (2200x1400 · 60FPS)'],
+      ['OAUTH', 'Discord OAuth2 one-time state nonce protection ON'],
+      ['CRYPTO', 'PBKDF2-HMAC-SHA256 120k iterations verified'],
+      ['EXPORT', 'ZIP archive builder ready (32-file platform tree)'],
+      ['LABS', 'REDSINT Desktop Pro v3.0 & Watchtower syncing'],
+      ['SHIELD', 'CORS allowlist + HSTS + 1MB payload cap enforced'],
+    ];
+    let idx = 0;
+    function pushLine() {
+      const [tag, msg] = events[idx % events.length];
+      idx++;
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8);
+      const line = document.createElement('div');
+      line.className = 'ltb-line';
+      line.innerHTML = `<span class="ltb-ts">${ts}</span> <span class="ltb-tag">[${tag}]</span> <span class="ltb-msg">${msg}</span>`;
+      feed.appendChild(line);
+      while (feed.children.length > 7) feed.removeChild(feed.firstChild);
+      if (pingEl) pingEl.textContent = `${11 + Math.floor(Math.random() * 8)}ms`;
+    }
+    for (let i = 0; i < 5; i++) pushLine();
+    setInterval(pushLine, 2400);
+  }
+
+  function initLabsAndMicroAnimations() {
+    // 1. Top Nav "תוכנות בקרוב" smooth scroll
+    const navLabs = $('navLabsBtn');
+    if (navLabs) {
+      navLabs.addEventListener('click', () => {
+        const homeBtn = $('navHomeBtn');
+        if (homeBtn) homeBtn.click();
+        setTimeout(() => {
+          const sec = $('labsRoadmapSection');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      });
+    }
+
+    // 2. REDSINT LABS interactive waitlist buttons (persisted in localStorage)
+    const WL_KEY = 'rs_labs_waitlist_v1';
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem(WL_KEY) || '[]'); } catch (_) { saved = []; }
+    if (!Array.isArray(saved)) saved = [];
+    $$('[data-lab-notify]').forEach(btn => {
+      const id = btn.getAttribute('data-lab-notify');
+      const applyState = on => {
+        btn.classList.toggle('is-joined', on);
+        btn.textContent = on ? '✓ נרשמת לעדכון השקה' : '◈ עדכן אותי בהשקה';
+      };
+      applyState(saved.includes(id));
+      btn.addEventListener('click', () => {
+        const has = saved.includes(id);
+        saved = has ? saved.filter(x => x !== id) : [...saved, id];
+        try { localStorage.setItem(WL_KEY, JSON.stringify(saved)); } catch (_) {}
+        applyState(!has);
+        toast(!has ? 'נרשמת בהצלחה לרשימת ההשקה של REDSINT LABS!' : 'הוסרת מרשימת העדכונים למוצר זה');
+      });
+    });
+
+    // 3. Subtle 3D Micro-Tilt on REDSINT LABS cards (desktop pointer)
+    if (window.matchMedia('(pointer: fine)').matches) {
+      $$('[data-tilt-card="1"]').forEach(card => {
+        card.addEventListener('pointermove', e => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `perspective(900px) rotateY(${(px * 7).toFixed(2)}deg) rotateX(${(-py * 7).toFixed(2)}deg) translateY(-4px)`;
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.transform = '';
+        });
+      });
+
+      // 4. Magnetic Pull on Hero CTA buttons
+      $$('.hero-cta-row .btn-mono-primary, .hero-cta-row .btn-mono-ghost').forEach(btn => {
+        btn.addEventListener('pointermove', e => {
+          const r = btn.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) * 0.14;
+          const dy = (e.clientY - (r.top + r.height / 2)) * 0.18;
+          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        });
+        btn.addEventListener('pointerleave', () => {
+          btn.style.transform = '';
+        });
+      });
+    }
+
+    // 5. Floating Back-to-Top Button
+    const topBtn = $('scrollTopBtn');
+    if (topBtn) {
+      window.addEventListener('scroll', () => {
+        topBtn.hidden = window.scrollY < 420;
+      }, { passive: true });
+      topBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  }
+
   // Boot Application
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
@@ -4600,6 +4879,9 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
       initOrbitalLogoShowcase();
       initSiteViewsAndScroll();
       initSearchDeckAndShortcuts();
+      initHomeGraphDemo();
+      initLiveTelemetryTerminal();
+      initLabsAndMicroAnimations();
       initAuthAndCheckout();
       initEvents();
       bootSession();
@@ -4609,6 +4891,9 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
     initOrbitalLogoShowcase();
     initSiteViewsAndScroll();
     initSearchDeckAndShortcuts();
+    initHomeGraphDemo();
+    initLiveTelemetryTerminal();
+    initLabsAndMicroAnimations();
     initAuthAndCheckout();
     initEvents();
     bootSession();
