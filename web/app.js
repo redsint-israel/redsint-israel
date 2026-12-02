@@ -4155,32 +4155,49 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
     let dcPollTimer = null;
     if (dcOauthBtn) {
       dcOauthBtn.addEventListener('click', async () => {
-        if (dcErr) dcErr.hidden = true;
+        clearInterval(dcPollTimer);
+        if (dcErr) { dcErr.hidden = true; dcErr.innerHTML = ''; }
         if (dcOauthTxt) dcOauthTxt.textContent = 'ממתין לאישור בדיסקורד...';
+        // Open popup synchronously inside user gesture so browsers never block it!
+        let popup = null;
+        try { popup = window.open('about:blank', 'rs_discord_oauth', 'width=520,height=740'); } catch (_) {}
         const r = await api('/api/auth/discord/start', 'POST', {});
         if (!r || !r.ok || !r.auth_url) {
+          if (popup && !popup.closed) try { popup.close(); } catch (_) {}
           if (dcOauthTxt) dcOauthTxt.textContent = 'התחבר עם דיסקורד (Discord OAuth2)';
           if (dcErr) { dcErr.textContent = r?.error || 'שגיאה בפתיחת דיסקורד'; dcErr.hidden = false; }
           return;
         }
-        window.open(r.auth_url, '_blank', 'width=520,height=740');
-        clearInterval(dcPollTimer);
+        if (popup && !popup.closed) {
+          popup.location.href = r.auth_url;
+        } else {
+          // Popup blocked (e.g., strict mobile browser) -> show direct clickable link immediately
+          if (dcErr) {
+            dcErr.innerHTML = `הדפדפן חסם חלון קופץ. <a href="${escHtml(r.auth_url)}" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;font-weight:800;">לחץ כאן לפתיחת אישור דיסקורד ↗</a>`;
+            dcErr.hidden = false;
+          }
+        }
         let tries = 0;
         dcPollTimer = setInterval(async () => {
           tries++;
-          if (tries > 120) {
+          if (tries > 40) {
             clearInterval(dcPollTimer);
             if (dcOauthTxt) dcOauthTxt.textContent = 'התחבר עם דיסקורד (Discord OAuth2)';
+            if (dcErr) {
+              dcErr.innerHTML = `פג זמן ההמתנה לאישור דיסקורד (שים לב: OAuth לוקאלי דורש פתיחה במחשב שבו רץ השרת, או התחברות דרך טאב "התחברות"). <a href="${escHtml(r.auth_url)}" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;">נסה שוב ↗</a>`;
+              dcErr.hidden = false;
+            }
             return;
           }
           const st = await api('/api/auth/discord/status', 'GET');
           if (st && st.connected && st.user) {
             clearInterval(dcPollTimer);
+            if (popup && !popup.closed) try { popup.close(); } catch (_) {}
             State.authToken = st.auth_token || '';
             localStorage.setItem('rs_auth_token', State.authToken);
             updateAuthUI(st.user);
             if (dcOauthTxt) dcOauthTxt.textContent = 'התחבר עם דיסקורד (Discord OAuth2)';
-            toast(`🎮 התחברת בהצלחה כדיסקורד: ${st.user.username}!`, 3500);
+            toast(`התחברת בהצלחה כדיסקורד: ${st.user.username}!`, 3500);
           } else if (st && st.error) {
             clearInterval(dcPollTimer);
             if (dcOauthTxt) dcOauthTxt.textContent = 'התחבר עם דיסקורד (Discord OAuth2)';
