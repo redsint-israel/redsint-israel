@@ -4189,7 +4189,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
             }
             return;
           }
-          const st = await api('/api/auth/discord/status', 'GET');
+          const st = await api('/api/auth/discord/status?state=' + encodeURIComponent(r.state || ''), 'GET');
           if (st && st.connected && st.user) {
             clearInterval(dcPollTimer);
             if (popup && !popup.closed) try { popup.close(); } catch (_) {}
@@ -4499,7 +4499,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
         localStorage.setItem('rs_api_base', qsApi.replace(/\/+$/, ''));
       }
       const defaultGhApi = window.location.hostname.endsWith('github.io')
-        ? 'https://unified-glory-prefix-los.trycloudflare.com'
+        ? 'https://sword-passion-guns-realm.trycloudflare.com'
         : '';
       const apiBase = (window.REDSINT_API_BASE || localStorage.getItem('rs_api_base') || defaultGhApi).replace(/\/+$/, '');
       if (apiBase && !window.__rsFetchPatched) {
