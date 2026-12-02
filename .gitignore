@@ -1,5 +1,7 @@
 # REDSINT ISRAEL — Strict Security .gitignore
 # NEVER commit private databases, user credentials, or API secrets!
+products/
+labs/
 databases/
 data/
 *.db
