@@ -4516,7 +4516,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
         localStorage.setItem('rs_api_base', qsApi.replace(/\/+$/, ''));
       }
       const defaultGhApi = window.location.hostname.endsWith('github.io')
-        ? 'https://outer-switches-faces-qty.trycloudflare.com'
+        ? 'https://delivery-casino-stop-lopez.trycloudflare.com'
         : '';
       const apiBase = (window.REDSINT_API_BASE || localStorage.getItem('rs_api_base') || defaultGhApi).replace(/\/+$/, '');
       if (apiBase && !window.__rsFetchPatched) {
@@ -5324,6 +5324,34 @@ labs\\Start_Discord_Bot.bat</pre>
       } else if (e.key === 'Escape' && cmdModal && !cmdModal.hidden) {
         closeCmd();
       }
+    });
+
+    // 11. LEGAL TERMS, PRIVACY & OPT-OUT MODAL
+    const legalModal = $('legalModal');
+    const closeLegalBtn = $('closeLegalModalBtn');
+    function openLegal(tab = 'terms') {
+      if (!legalModal) return;
+      legalModal.hidden = false;
+      $$('[data-legaltab]').forEach(b => b.classList.toggle('active', b.dataset.legaltab === tab));
+      $$('.legal-tab-pane').forEach(p => { p.hidden = p.id !== 'lt-' + tab; });
+    }
+    $$('[data-open-legal]').forEach(b => b.addEventListener('click', e => {
+      e.preventDefault();
+      openLegal(b.dataset.openLegal || 'terms');
+    }));
+    $$('[data-legaltab]').forEach(b => b.addEventListener('click', () => openLegal(b.dataset.legaltab)));
+    closeLegalBtn?.addEventListener('click', () => { if (legalModal) legalModal.hidden = true; });
+    legalModal?.addEventListener('click', e => { if (e.target === legalModal) legalModal.hidden = true; });
+    $('legalOptOutForm')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const out = $('optOutMsg');
+      const r = await api('/api/legal/optout', 'POST', {
+        identifier: $('optIdent')?.value || '',
+        email: $('optEmail')?.value || '',
+        reason: $('optReason')?.value || '',
+      });
+      if (out) out.textContent = r?.message || r?.error || 'הבקשה נשלחה.';
+      if (r?.ok) { $('optIdent').value = ''; $('optReason').value = ''; }
     });
   }
 

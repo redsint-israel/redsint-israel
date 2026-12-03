@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261203_uxmax1">
+  <link rel="stylesheet" href="style.css?v=20261203_legal1">
 </head>
 <body class="oled-theme">
   <!-- 60fps GPU Monochrome Cursor Aura -->
@@ -450,11 +450,22 @@
         </div>
       </section>
 
-      <footer class="land-footer">
-        <div class="mono" style="color:#a1a1aa;font-size:12px;">REDSINT ISRAEL // MONOCHROME CYBER INTELLIGENCE PLATFORM</div>
-        <div style="display:flex;gap:14px;font-size:12px;">
-          <button type="button" class="footer-link-btn" data-go-search="1">מנוע החיפוש</button>
-          <a href="https://discord.gg/Nzg8QSFUyd" target="_blank" rel="noopener noreferrer" class="footer-link-btn">דיסקורד רשמי</a>
+      <footer class="land-footer legal-footer-wrap">
+        <div class="legal-disclaimer-box">
+          <div class="mono" style="font-size:10.5px;color:#ffffff;letter-spacing:1.2px;margin-bottom:5px;">⚖ LEGAL NOTICE &amp; AUTHORIZED-USE POLICY</div>
+          <p style="margin:0;font-size:12px;color:#a1a1aa;line-height:1.65;">
+            הפלטפורמה מיועדת <b>למחקר אבטחת מידע, ביקורת הגנתית (Defensive Auditing) ושימוש חוקי ומורשה בלבד</b>. השימוש באתר כפוף במלואו לתנאי השימוש ולחוקי המדינה (לרבות חוק הגנת הפרטיות). המשתמש נושא באחריות המשפטית הבלעדית לכל שאילתה או פעולה שיבצע; מפעילי האתר אינם אחראים לכל שימוש לרעה או נזק ישיר/עקיף.
+          </p>
+        </div>
+        <div class="legal-footer-row">
+          <div class="mono" style="color:#a1a1aa;font-size:12px;">REDSINT ISRAEL // MONOCHROME CYBER INTELLIGENCE PLATFORM</div>
+          <div style="display:flex;gap:14px;font-size:12px;flex-wrap:wrap;">
+            <button type="button" class="footer-link-btn" data-open-legal="terms">תנאי שימוש והגבלת אחריות</button>
+            <button type="button" class="footer-link-btn" data-open-legal="privacy">מדיניות פרטיות</button>
+            <button type="button" class="footer-link-btn" data-open-legal="optout">בקשת הסרת מידע (Opt-Out)</button>
+            <button type="button" class="footer-link-btn" data-go-search="1">מנוע החיפוש</button>
+            <a href="https://discord.gg/Nzg8QSFUyd" target="_blank" rel="noopener noreferrer" class="footer-link-btn">דיסקורד רשמי</a>
+          </div>
         </div>
       </footer>
     </div>
@@ -852,6 +863,10 @@
           <span>סיסמה (מינימום 6 תווים)</span>
           <input id="regPassword" type="password" class="input-field mono" placeholder="••••••••" dir="ltr" required>
         </label>
+        <label class="legal-consent-row">
+          <input id="regLegalAgree" type="checkbox" required>
+          <span>אני מאשר את <button type="button" class="footer-link-btn" data-open-legal="terms" style="text-decoration:underline;">תנאי השימוש וכתב הוויתור</button> ומתחייב לשימוש חוקי, הגנתי ומורשה בלבד באחריותי הבלעדית.</span>
+        </label>
         <div id="authRegErr" class="feedback-msg error" hidden></div>
         <button type="submit" class="btn-redsint-search" style="width:100%;margin-top:4px;">
           <span class="rs-btn-main">CREATE OPERATOR // הרשמה</span>
@@ -958,6 +973,46 @@
     </div>
   </div>
 
+  <!-- Legal Terms, Privacy Policy & Data Opt-Out Modal -->
+  <div id="legalModal" class="modal-overlay" hidden>
+    <div class="modal-card" style="max-width:680px;">
+      <div class="modal-header">
+        <div class="modal-header-icon" style="background:#0a0a0d;border-color:rgba(255,255,255,.4);color:#fff;">⚖</div>
+        <div>
+          <h3 style="margin:0;">תנאי שימוש, מדיניות פרטיות והסרת מידע</h3>
+          <small class="mono" style="color:#a1a1aa;">REDSINT ISRAEL // LEGAL &amp; COMPLIANCE</small>
+        </div>
+        <button id="closeLegalModalBtn" class="modal-close" type="button" title="סגור">✕</button>
+      </div>
+      <div class="pro-subtabs" style="margin:14px 0 12px;justify-content:flex-start;">
+        <button type="button" class="pro-subtab active" data-legaltab="terms">תנאי שימוש וויתור אחריות</button>
+        <button type="button" class="pro-subtab" data-legaltab="privacy">מדיניות פרטיות</button>
+        <button type="button" class="pro-subtab" data-legaltab="optout">בקשת הסרת מידע (Opt-Out)</button>
+      </div>
+      <div id="lt-terms" class="legal-tab-pane">
+        <p><b>1. מטרת השירות ושימוש מותר בלבד:</b> פלטפורמת REDSINT ISRAEL מיועדת למטרות מחקר אבטחת מידע, הערכת סיכונים הגנתית, הגנה עצמית על חשבונות אישיים ושימוש חוקי ומורשה בלבד. חל איסור מוחלט להשתמש במערכת להטרדה, סחיטה, פגיעה בפרטיות או כל פעולה המנוגדת לדין.</p>
+        <p><b>2. אחריות בלעדית של המשתמש:</b> כל משתמש מצהיר ומתחייב כי יש לו הרשאה חוקית לכל בדיקה שהוא מבצע, וכי הוא נושא במלוא האחריות האזרחית והפלילית לכל פעולה בחשבונו. כל הפעולות מתועדות ביומן אבטחה (Audit Log).</p>
+        <p><b>3. הגבלת אחריות ("AS-IS"):</b> השירות מסופק כמות שהוא ("AS-IS") ללא אחריות לדיוק, שלמות או זמינות. מפעילי האתר לא יישאו באחריות לכל נזק ישיר, עקיף, תוצאתי או משפטי הנובע משימוש במערכת או בהסתמכות על תוצאותיה.</p>
+        <p><b>4. זכות חסימה ושיתוף פעולה:</b> הנהלת האתר שומרת לעצמה את הזכות לחסום מיידית כל משתמש המפר תנאים אלה, ולשתף פעולה עם רשויות אכיפת החוק בכפוף לצו שיפוטי תקף.</p>
+      </div>
+      <div id="lt-privacy" class="legal-tab-pane" hidden>
+        <p><b>1. איסוף מידע טכני ואבטחה:</b> לצורך הגנת Zero-Trust ומניעת פריצות, המערכת שומרת כתובות IP, טביעת דפדפן, ולוגים של כניסות ופעולות. סיסמאות משתמשים נשמרות אך ורק כ-Hash מוצפן (PBKDF2-HMAC-SHA256).</p>
+        <p><b>2. אי-מכירת מידע:</b> פרטי החשבון שלך אינם נמכרים ואינם מועברים לצדדים שלישיים לצורכי שיווק.</p>
+        <p><b>3. זכות עיון והסרה:</b> כל אדם רשאי להגיש בקשה להסרת מידע הקשור אליו דרך טאב "בקשת הסרת מידע (Opt-Out)" כאן בחלון.</p>
+      </div>
+      <div id="lt-optout" class="legal-tab-pane" hidden>
+        <p style="margin-top:0;">מעוניין לבקש בדיקה או הסרה של מזהה/פרט הקשור אליך? מלא את הטופס והבקשה תועבר ישירות ליומן הציות של האדמין:</p>
+        <form id="legalOptOutForm" class="auth-form">
+          <input id="optIdent" type="text" class="input-field mono" dir="ltr" placeholder="מזהה / אימייל / טלפון להסרה" required>
+          <input id="optEmail" type="email" class="input-field mono" dir="ltr" placeholder="האימייל שלך לקבלת אישור טיפול" required>
+          <input id="optReason" type="text" class="input-field" placeholder="הערה / פירוט (אופציונלי)">
+          <button type="submit" class="btn-mono-primary" style="width:100%;justify-content:center;">שלח בקשת הסרת מידע</button>
+        </form>
+        <div id="optOutMsg" class="mono" style="margin-top:10px;font-size:12px;color:#fff;"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating Raycast/Linear-Style Monochrome Command Palette (Ctrl+K) -->
   <div id="cmdPaletteModal" class="cmd-overlay" hidden>
     <div class="cmd-card">
@@ -1001,6 +1056,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast-box" hidden></div>
 
-  <script src="app.js?v=20261203_uxmax1"></script>
+  <script src="app.js?v=20261203_legal1"></script>
 </body>
 </html>

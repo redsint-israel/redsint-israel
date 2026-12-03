@@ -5391,3 +5391,49 @@ html, body {
 @media (max-width: 640px) {
   .pill-kbd { display: none !important; }
 }
+
+
+/* ========================================================================= */
+/* LEGAL DISCLAIMER FOOTER, CONSENT CHECKBOX & COMPLIANCE MODAL              */
+/* ========================================================================= */
+.legal-footer-wrap {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 16px !important;
+}
+.legal-disclaimer-box {
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.legal-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.legal-consent-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 12px;
+  color: #d4d4d8;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.legal-consent-row input {
+  margin-top: 3px;
+  accent-color: #ffffff;
+  flex-shrink: 0;
+}
+.legal-tab-pane {
+  font-size: 13.5px;
+  color: #d4d4d8;
+  line-height: 1.75;
+  max-height: 55dvh;
+  overflow-y: auto;
+}
+.legal-tab-pane b { color: #ffffff; }
+.legal-tab-pane[hidden] { display: none !important; }

@@ -1,11 +1,7 @@
-// REDSINT MOBILE COMPANION — Lightweight PWA Service Worker
-const CACHE_NAME = 'redsint-pwa-v1';
-const SHELL_ASSETS = ['./', './index.html', './graph3d.html', './logo.png', './manifest.json'];
+// REDSINT MOBILE COMPANION — Network-First PWA Service Worker (v2 — Always Fresh UI!)
+const CACHE_NAME = 'redsint-pwa-v2';
 
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL_ASSETS)).catch(() => {})
-  );
+self.addEventListener('install', () => {
   self.skipWaiting();
 });
 
@@ -20,6 +16,6 @@ self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || req.url.includes('/api/')) return;
   event.respondWith(
-    fetch(req).catch(() => caches.match(req))
+    fetch(req, { cache: 'no-store' }).catch(() => caches.match(req))
   );
 });
