@@ -188,7 +188,12 @@
     const btn = e.target.closest('[data-open-checkout]');
     if (btn) {
       e.preventDefault();
-      openCheckoutModal('שדרג ל-REDSINT PREMIUM כדי לפתוח את כל 100% הממצאים הנעולים, להוריד דוחות מלאים ולקבל סריקות ללא הגבלה.');
+      const targetPlan = btn.dataset.selectPlan;
+      if (targetPlan) {
+        const planCard = document.querySelector(`[data-plan="${targetPlan}"]`);
+        if (planCard) planCard.click();
+      }
+      openCheckoutModal('שדרג ל-REDSINT PREMIUM בצורה מאובטחת דרך PayPal / כרטיס אשראי לפתיחה מיידית.');
     }
   });
 
@@ -5607,6 +5612,42 @@ labs\\Start_Discord_Bot.bat</pre>
         }, 160);
       });
     });
+
+    // 4. v8 Search Console Scope Selector Pills
+    const mainSearchInput = $('searchInput');
+    $$('#v8SearchScopeBar .v8-scope-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        $$('#v8SearchScopeBar .v8-scope-pill').forEach(p => p.classList.toggle('active', p === pill));
+        if (mainSearchInput) {
+          if (pill.dataset.scopePh) mainSearchInput.placeholder = pill.dataset.scopePh;
+          mainSearchInput.focus();
+        }
+      });
+    });
+
+    // 5. v8 Floating Glass Bottom Command Dock
+    const dockBtns = $$('#v8QuickDock .v8-dock-btn[data-dock-target]');
+    const syncDockActive = key => {
+      dockBtns.forEach(b => {
+        const t = b.dataset.dockTarget;
+        if (t === 'home' || t === 'search' || t === 'pro') {
+          b.classList.toggle('active', t === key);
+        }
+      });
+    };
+    dockBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.dockTarget;
+        if (t === 'home') { $('navHomeBtn')?.click(); syncDockActive('home'); }
+        else if (t === 'search') { $('navSearchBtn')?.click(); syncDockActive('search'); setTimeout(() => $('searchInput')?.focus(), 80); }
+        else if (t === 'pro') { $('navProToolsBtn')?.click(); syncDockActive('pro'); }
+        else if (t === 'checkout') { openCheckoutModal('שדרג ל-REDSINT PREMIUM דרך PayPal / כרטיס אשראי לפתיחה מיידית.'); }
+        else if (t === 'cmd') { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true })); }
+      });
+    });
+    $('navHomeBtn')?.addEventListener('click', () => syncDockActive('home'));
+    $('navSearchBtn')?.addEventListener('click', () => syncDockActive('search'));
+    $('navProToolsBtn')?.addEventListener('click', () => syncDockActive('pro'));
   }
 
   // Boot Application

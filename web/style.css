@@ -6155,3 +6155,309 @@ html, body {
     padding: 18px 16px;
   }
 }
+
+
+/* ========================================================================= */
+/* REDSINT OS v8.0 — STUDIO HALO, SPARKLINES, 3-TIER PRICING & BOTTOM DOCK   */
+/* Pure Black (#000) & White (#FFF) Monochrome Luxury · 60FPS GPU            */
+/* ========================================================================= */
+
+.hero-v8-section {
+  position: relative;
+}
+
+/* Architectural Studio Top-Light Halo + Subtle Dot Grid Mask */
+.v8-hero-halo {
+  position: absolute;
+  top: -70px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1120px, 100%);
+  height: 460px;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 58% 48% at 50% 0%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03) 45%, transparent 72%),
+    radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+  mask-image: radial-gradient(ellipse 75% 80% at 50% 10%, #000 10%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 10%, #000 10%, transparent 75%);
+}
+
+.hero-v8-section > .hero-v6-grid {
+  position: relative;
+  z-index: 1;
+}
+
+/* Live SVG Sparklines inside Hero KPI Cards */
+.hv8-kpi {
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+.hv8-kpi:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.05);
+}
+.hv8-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.hv8-spark path {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  animation: v8SparkDraw 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.45));
+}
+@keyframes v8SparkDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Section Divider with Centered Diamond */
+.v8-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 34px;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 12px;
+}
+.v8-divider::before,
+.v8-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  max-width: 280px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+}
+
+/* 3-Column Monochrome Pricing Grid */
+.v8-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.v8-tier {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 22px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(14, 14, 18, 0.9), rgba(5, 5, 7, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
+}
+
+.v8-tier:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.36);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.85);
+}
+
+.v8-tier-pro {
+  border-color: rgba(255, 255, 255, 0.65) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(8, 8, 10, 0.98)) !important;
+  box-shadow: 0 24px 68px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(255, 255, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.v8-tier-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.v8-tier-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #d4d4d8;
+}
+
+.v8-badge-inv {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.v8-badge-outline {
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+}
+
+.v8-tier .dim-li {
+  color: #71717a !important;
+}
+
+.v8-elite-btn:hover {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+}
+
+.v8-trust-strip {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 11.5px;
+  color: #a1a1aa;
+  letter-spacing: 0.6px;
+}
+
+/* Footer Live Operational Status Pill */
+.v8-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+/* Search Console Scope Pills */
+.v8-scope-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.v8-scope-pill {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #a1a1aa;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+}
+
+.v8-scope-pill:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.v8-scope-pill.active {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.24);
+}
+
+/* Floating Glass Bottom Command Dock */
+.v8-quick-dock {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom, 16px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 880;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(8, 8, 10, 0.84);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.v8-dock-btn {
+  appearance: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #a1a1aa;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.v8-dock-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.v8-dock-btn.active {
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.28);
+}
+
+.v8-dock-cta {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+.v8-dock-cta:hover {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.v8-dock-sep {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.16);
+  margin: 0 3px;
+}
+
+.v8-dock-ic {
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* Give bottom breathing room so dock never covers footer links */
+.land-footer {
+  padding-bottom: 92px !important;
+}
+
+@media (max-width: 960px) {
+  .v8-pricing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .v8-quick-dock {
+    padding: 5px 6px;
+    gap: 2px;
+    max-width: calc(100vw - 20px);
+  }
+  .v8-dock-btn {
+    padding: 7px 10px;
+    font-size: 11.5px;
+  }
+  .v8-dock-btn .v8-dock-ic {
+    display: none;
+  }
+}

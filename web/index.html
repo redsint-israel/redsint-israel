@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261203_v7">
+  <link rel="stylesheet" href="style.css?v=20261203_v8">
 </head>
 <body class="oled-theme">
   <!-- 60fps GPU Monochrome Cursor Aura -->
@@ -89,15 +89,16 @@
     <!-- =================================================================== -->
     <div id="viewHome" class="site-view">
       <!-- =============================================================== -->
-      <!-- HERO v6.0: EDITORIAL SPLIT-HERO + INSTANT SEARCH + 3D STAGE     -->
+      <!-- HERO v8.0: MONUMENTAL REDSINT + STUDIO HALO + 3D STAGE          -->
       <!-- =============================================================== -->
-      <section class="hero-v6-section">
+      <section class="hero-v6-section hero-v8-section">
+        <div class="v8-hero-halo" aria-hidden="true"></div>
         <div class="hero-v6-grid">
           <!-- Right Column: Editorial Headline, Instant Search & Live KPIs -->
           <div class="hero-v6-copy">
             <div class="hero-v6-pill mono">
               <span class="dot-live"></span>
-              <span>REDSINT OS v7.0 // ZERO-TRUST INTELLIGENCE</span>
+              <span>REDSINT OS v8.0 // ZERO-TRUST INTELLIGENCE</span>
             </div>
 
             <h1 class="hero-v6-title hero-v7-wordmark" dir="ltr">
@@ -138,18 +139,33 @@
               </a>
             </div>
 
-            <!-- 3 Crisp Monochrome KPI Tiles -->
+            <!-- 3 Crisp Monochrome KPI Tiles with Live SVG Sparklines -->
             <div class="hero-v6-kpis">
-              <div class="hv6-kpi">
-                <span class="hv6-kpi-val mono" id="statRecordsBig">58.1M</span>
+              <div class="hv6-kpi hv8-kpi">
+                <div class="hv8-kpi-top">
+                  <span class="hv6-kpi-val mono" id="statRecordsBig">58.1M</span>
+                  <svg class="hv8-spark" viewBox="0 0 64 20" width="54" height="18" fill="none" aria-hidden="true">
+                    <path d="M2 16 L14 14 L24 15 L36 9 L48 11 L62 3" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
                 <span class="hv6-kpi-lbl">רשומות מאונדקסות · <b id="statDbCount">12</b> מאגרים</span>
               </div>
-              <div class="hv6-kpi">
-                <span class="hv6-kpi-val mono" id="statRegUsers">—</span>
+              <div class="hv6-kpi hv8-kpi">
+                <div class="hv8-kpi-top">
+                  <span class="hv6-kpi-val mono" id="statRegUsers">—</span>
+                  <svg class="hv8-spark" viewBox="0 0 64 20" width="54" height="18" fill="none" aria-hidden="true">
+                    <path d="M2 17 L16 15 L28 11 L40 12 L52 6 L62 4" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
                 <span class="hv6-kpi-lbl">מפעילים רשומים באתר</span>
               </div>
-              <div class="hv6-kpi">
-                <span class="hv6-kpi-val mono" id="statTotalScans">—</span>
+              <div class="hv6-kpi hv8-kpi">
+                <div class="hv8-kpi-top">
+                  <span class="hv6-kpi-val mono" id="statTotalScans">—</span>
+                  <svg class="hv8-spark" viewBox="0 0 64 20" width="54" height="18" fill="none" aria-hidden="true">
+                    <path d="M2 15 L12 12 L22 14 L34 7 L46 9 L62 2" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
                 <span class="hv6-kpi-lbl">סריקות עומק בזמן אמת</span>
               </div>
             </div>
@@ -421,39 +437,71 @@
         </div>
       </section>
 
-      <!-- SCROLL-REVEAL SECTION 3: TIERS COMPARISON -->
+      <!-- SCROLL-REVEAL SECTION 3: v8 3-TIER MONOCHROME PRICING SHOWCASE -->
       <section class="land-section scroll-reveal">
+        <div class="v8-divider" aria-hidden="true"><span>◈</span></div>
         <div class="land-head">
-          <span class="land-kicker mono">03 // ACCESS TIERS</span>
+          <span class="land-kicker mono">03 // ACCESS TIERS · INSTANT PAYPAL LIVE</span>
           <h2 class="land-title">מסלולי שימוש באתר</h2>
+          <p class="land-sub">תשלום מאובטח דרך PayPal (כולל כרטיסי אשראי ישראליים) — המנוי וה-AI Tokens נפתחים אוטומטית בשנייה.</p>
         </div>
 
-        <div class="land-tiers-grid">
-          <div class="land-tier-card scroll-reveal">
-            <span class="mono" style="font-size:11px;color:#a1a1aa;">STARTER</span>
+        <div class="v8-pricing-grid">
+          <div class="land-tier-card v8-tier scroll-reveal">
+            <div class="v8-tier-head">
+              <span class="mono v8-tier-badge">STARTER</span>
+              <span class="mono" style="font-size:10.5px;color:#71717a;">NO CARD</span>
+            </div>
             <h3>FREE OPERATOR</h3>
-            <div class="tier-price mono">₪0</div>
+            <div class="tier-price mono">₪0 <small>/ התנסות</small></div>
             <ul>
               <li>✓ 2 סריקות חינמיות להתנסות</li>
               <li>✓ חשיפת 50% מהממצאים והגרף</li>
-              <li>✕ הורדת קובץ ZIP / HTML / CSV נעולה</li>
-              <li>✕ 50% מהסיסמאות והקבצים מוסתרים</li>
+              <li class="dim-li">✕ הורדת ZIP / HTML / CSV נעולה</li>
+              <li class="dim-li">✕ כלי PRO &amp; REDSINT CODE AI נעולים</li>
             </ul>
-            <button type="button" class="btn-mono-ghost" data-go-search="1" style="width:100%;justify-content:center;">התחל בחינם</button>
+            <button type="button" class="btn-mono-ghost" data-go-search="1" style="width:100%;justify-content:center;margin-top:auto;">התחל בחינם</button>
           </div>
 
-          <div class="land-tier-card tier-featured scroll-reveal">
-            <span class="mono" style="font-size:11px;color:#000;background:#fff;padding:2px 8px;border-radius:4px;font-weight:800;align-self:flex-start;">FULL ACCESS</span>
-            <h3>REDSINT PREMIUM</h3>
-            <div class="tier-price mono">₪79 <small>/ חודש · או ₪249 לתמיד</small></div>
+          <div class="land-tier-card tier-featured v8-tier v8-tier-pro scroll-reveal">
+            <div class="v8-tier-head">
+              <span class="mono v8-tier-badge v8-badge-inv">MOST POPULAR</span>
+              <span class="mono" style="font-size:10.5px;color:#d4d4d8;">MONTHLY</span>
+            </div>
+            <h3>PRO OPERATOR</h3>
+            <div class="tier-price mono">₪79 <small>/ חודש</small></div>
             <ul>
-              <li>✓ סריקות ללא הגבלה (∞)</li>
+              <li>✓ סריקות עומק ללא הגבלה (∞)</li>
               <li>✓ חשיפת 100% מכל הממצאים, הסיסמאות והעוגיות</li>
-              <li>✓ הורדת ארכיון ZIP מסודר + HTML + CSV + PNG</li>
-              <li>✓ מנוע REDSINT DEEP ENGINE מלא ומהיר</li>
+              <li>✓ <b>50,000 AI Tokens</b> ב-REDSINT CODE AI + כלי OSINT</li>
+              <li>✓ הורדת ארכיון ZIP מסודר (32 קבצים) + PNG + CSV</li>
             </ul>
-            <button type="button" class="btn-mono-primary" data-open-checkout="1" style="width:100%;justify-content:center;">שדרג ל-REDSINT PREMIUM</button>
+            <button type="button" class="btn-mono-primary" data-open-checkout="1" data-select-plan="pro_monthly" style="width:100%;justify-content:center;margin-top:auto;">שדרג ל-PRO (₪79) ↵</button>
           </div>
+
+          <div class="land-tier-card v8-tier v8-tier-elite scroll-reveal">
+            <div class="v8-tier-head">
+              <span class="mono v8-tier-badge v8-badge-outline">LIFETIME</span>
+              <span class="mono" style="font-size:10.5px;color:#d4d4d8;">BEST VALUE</span>
+            </div>
+            <h3>ELITE LIFETIME</h3>
+            <div class="tier-price mono">₪249 <small>/ תשלום חד-פעמי</small></div>
+            <ul>
+              <li>✓ גישה לצמיתות לכל המאגרים והעדכונים</li>
+              <li>✓ <b>250,000 AI Tokens</b> ב-REDSINT CODE AI</li>
+              <li>✓ כל כלי ה-PRO, Deep Recon וייצוא ZIP מלא</li>
+              <li>✓ תמיכה בעדיפות עליונה + גישה מוקדמת ל-LABS</li>
+            </ul>
+            <button type="button" class="btn-mono-ghost v8-elite-btn" data-open-checkout="1" data-select-plan="elite_lifetime" style="width:100%;justify-content:center;margin-top:auto;">קנה לתמיד (₪249) ↵</button>
+          </div>
+        </div>
+
+        <div class="v8-trust-strip mono">
+          <span>🔒 PAYPAL LIVE VERIFIED</span>
+          <span>•</span>
+          <span>💳 כרטיסי אשראי ישראליים</span>
+          <span>•</span>
+          <span>⚡ פתיחת PRO אוטומטית מיידית</span>
         </div>
       </section>
 
@@ -602,7 +650,10 @@
           </p>
         </div>
         <div class="legal-footer-row">
-          <div class="mono" style="color:#a1a1aa;font-size:12px;">REDSINT ISRAEL // MONOCHROME CYBER INTELLIGENCE PLATFORM</div>
+          <div class="mono" style="color:#a1a1aa;font-size:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span>REDSINT ISRAEL // MONOCHROME CYBER INTELLIGENCE PLATFORM</span>
+            <span class="v8-status-pill"><i class="dot-live"></i> ALL SYSTEMS OPERATIONAL · 99.98%</span>
+          </div>
           <div style="display:flex;gap:14px;font-size:12px;flex-wrap:wrap;">
             <button type="button" class="footer-link-btn" data-open-legal="terms">תנאי שימוש והגבלת אחריות</button>
             <button type="button" class="footer-link-btn" data-open-legal="privacy">מדיניות פרטיות</button>
@@ -630,7 +681,7 @@
 
       <!-- Floating Command Search Dock -->
       <section class="search-section search-v2 rs-anim-in">
-        <div class="tactical-search-bar search-pill-v2">
+        <div class="tactical-search-bar search-pill-v2 hero-v7-beam">
           <div class="tactical-input-group">
             <span class="tactical-reticle" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2">
@@ -654,6 +705,15 @@
             <span class="rs-btn-main">REDSINT SEARCH</span>
             <span class="rs-btn-cost">FREE</span>
           </button>
+        </div>
+
+        <!-- v8 Search Scope Selector Pills -->
+        <div class="v8-scope-bar mono" id="v8SearchScopeBar">
+          <button type="button" class="v8-scope-pill active" data-scope-ph="הזן מזהה דיסקורד (DISCORD ID), שם משתמש, אימייל או טלפון...">◈ הכל (מאוחד)</button>
+          <button type="button" class="v8-scope-pill" data-scope-ph="הזן DISCORD ID (17–19 ספרות)...">DISCORD ID</button>
+          <button type="button" class="v8-scope-pill" data-scope-ph="הזן כתובת אימייל מלאה...">@ EMAIL</button>
+          <button type="button" class="v8-scope-pill" data-scope-ph="הזן שם משתמש ברשתות חברתיות..."># USERNAME</button>
+          <button type="button" class="v8-scope-pill" data-scope-ph="הזן מספר טלפון ישראלי (05X)...">☎ PHONE</button>
         </div>
 
         <!-- Recent Searches Quick Chips (Auto-populated from localStorage) -->
@@ -1187,9 +1247,33 @@
   <!-- Floating Monochrome Back-to-Top Button -->
   <button id="scrollTopBtn" class="scroll-top-btn mono" type="button" title="חזרה למעלה" hidden>↑</button>
 
+  <!-- v8 Floating Glass Bottom Command Dock -->
+  <nav id="v8QuickDock" class="v8-quick-dock" aria-label="ניווט מהיר">
+    <button type="button" class="v8-dock-btn active" data-dock-target="home" title="עמוד הבית">
+      <span class="v8-dock-ic">◈</span>
+      <span class="v8-dock-lbl">ראשי</span>
+    </button>
+    <button type="button" class="v8-dock-btn" data-dock-target="search" title="מסוף חיפוש">
+      <span class="v8-dock-ic">⌕</span>
+      <span class="v8-dock-lbl">חיפוש</span>
+    </button>
+    <button type="button" class="v8-dock-btn" data-dock-target="pro" title="כלי PRO &amp; AI">
+      <span class="v8-dock-ic">⚡</span>
+      <span class="v8-dock-lbl">PRO AI</span>
+    </button>
+    <span class="v8-dock-sep" aria-hidden="true"></span>
+    <button type="button" class="v8-dock-btn v8-dock-cta" data-dock-target="checkout" title="שדרוג ל-PRO">
+      <span class="v8-dock-ic">✦</span>
+      <span class="v8-dock-lbl">שדרוג</span>
+    </button>
+    <button type="button" class="v8-dock-btn mono" data-dock-target="cmd" title="Command Palette (Ctrl+K)">
+      <span class="v8-dock-lbl">⌘K</span>
+    </button>
+  </nav>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast-box" hidden></div>
 
-  <script src="app.js?v=20261203_v7"></script>
+  <script src="app.js?v=20261203_v8"></script>
 </body>
 </html>
