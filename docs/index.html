@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261203_v6">
+  <link rel="stylesheet" href="style.css?v=20261203_v7">
 </head>
 <body class="oled-theme">
   <!-- 60fps GPU Monochrome Cursor Aura -->
@@ -97,24 +97,33 @@
           <div class="hero-v6-copy">
             <div class="hero-v6-pill mono">
               <span class="dot-live"></span>
-              <span>REDSINT OS v6.0 // ZERO-TRUST INTELLIGENCE</span>
+              <span>REDSINT OS v7.0 // ZERO-TRUST INTELLIGENCE</span>
             </div>
 
-            <h1 class="hero-v6-title">
-              מודיעין סייבר.<br>
-              <span class="hero-v6-dim">בדיוק כירורגי.</span>
+            <h1 class="hero-v6-title hero-v7-wordmark" dir="ltr">
+              <span class="hero-v7-brand">REDSINT</span>
+              <span class="hero-v7-subline mono">ISRAEL // OSINT COMMAND OS</span>
             </h1>
 
             <p class="hero-v6-desc">
               פלטפורמת חקירה רב-שכבתית המאחדת <b>58.1 מיליון רשומות</b>, גרף קשרים אינטראקטיבי 2200×1400, הצלבת פלטפורמות, כלי PRO &amp; AI וייצוא ZIP מלא למחשב — בממשק OLED שחור-לבן מהיר במיוחד.
             </p>
 
-            <!-- Instant Hero Quick-Search Bar -->
-            <form id="heroQuickSearchForm" class="hero-v6-search">
+            <!-- Instant Hero Quick-Search Bar (v7 Beam Border) -->
+            <form id="heroQuickSearchForm" class="hero-v6-search hero-v7-beam">
               <span class="mono" style="color:#a1a1aa;font-size:15px;">⌕</span>
               <input id="heroQuickSearchInput" type="search" dir="auto" autocomplete="off" placeholder="הזן DISCORD ID, אימייל, שם משתמש או טלפון והקש Enter...">
               <button type="submit" class="btn-mono-primary" style="padding:10px 22px;font-size:13.5px;">REDSINT SEARCH ↵</button>
             </form>
+
+            <!-- v7 Interactive Quick-Filter Mode Chips -->
+            <div class="hero-v7-chips mono">
+              <button type="button" class="hv7-chip" data-hq-hint="DISCORD ID (למשל 1541925406477783164)">◈ DISCORD ID</button>
+              <button type="button" class="hv7-chip" data-hq-hint="כתובת אימייל (name@domain.com)">@ EMAIL</button>
+              <button type="button" class="hv7-chip" data-hq-hint="שם משתמש ברשתות החברתיות"># USERNAME</button>
+              <button type="button" class="hv7-chip" data-hq-hint="טלפון ישראלי (05X-XXXXXXX)">☎ PHONE</button>
+              <button type="button" class="hv7-chip hv7-chip-cmd" id="hv7CmdChip">⌘K פקודות</button>
+            </div>
 
             <!-- Action CTAs -->
             <div class="hero-v6-ctas">
@@ -276,11 +285,80 @@
           <article class="bento-card bento-span-4 scroll-reveal">
             <div class="bento-top mono"><span>05 // PRO &amp; AI STUDIO</span><span class="bento-tag">TOKEN METER</span></div>
             <h3>REDSINT CODE AI וכלי OSINT</h3>
-            <p>מנוע קוד עם מדידת טוקנים כמו Claude, סורק 12 פלטפורמות, GeoIP/SSL ומפענח Snowflake.</p>
+            <p>מנוע קוד עם מדידת טוקנים כמו Claude, סורק 12 פלטפורמות, GeoIP/SSL ומפענח DISCORD ID.</p>
             <div class="bento-pills mono">
               <span>CODE AI</span><span>SSL RECON</span><span>USER SCAN</span><span>IOC</span>
             </div>
           </article>
+        </div>
+      </section>
+
+      <!-- SCROLL-REVEAL SECTION 1.25: v7 INTERACTIVE COMMAND SUITE SHOWCASE -->
+      <section class="land-section scroll-reveal">
+        <div class="land-head">
+          <span class="land-kicker mono">01.2 // INTERACTIVE COMMAND SUITE</span>
+          <h2 class="land-title">שליטה מלאה בכל מודול בזמן אמת</h2>
+          <p class="land-sub">בחר מודול מהתפריט כדי לראות איך REDSINT מרכז תחקור, גרפים, AI ואבטחת Zero-Trust בחלון אחד.</p>
+        </div>
+
+        <div class="v7-suite-shell">
+          <div class="v7-suite-tabs" role="tablist">
+            <button type="button" class="v7-suite-tab active" data-suite-tab="search">
+              <span class="mono v7-st-num">01</span>
+              <div class="v7-st-text">
+                <b>REDSINT Deep Search</b>
+                <small>סריקת 12 מאגרים + הצלבה מיידית</small>
+              </div>
+              <span class="v7-st-arrow mono">←</span>
+            </button>
+            <button type="button" class="v7-suite-tab" data-suite-tab="graph">
+              <span class="mono v7-st-num">02</span>
+              <div class="v7-st-text">
+                <b>Multi-Hop Graph 2200×1400</b>
+                <small>מיפוי צמתים, Focus Neighborhood וייצוא PNG</small>
+              </div>
+              <span class="v7-st-arrow mono">←</span>
+            </button>
+            <button type="button" class="v7-suite-tab" data-suite-tab="ai">
+              <span class="mono v7-st-num">03</span>
+              <div class="v7-st-text">
+                <b>REDSINT CODE AI (Token Meter)</b>
+                <small>מנוע קוד ומחקר עם מדידת טוקנים בזמן אמת</small>
+              </div>
+              <span class="v7-st-arrow mono">←</span>
+            </button>
+            <button type="button" class="v7-suite-tab" data-suite-tab="shield">
+              <span class="mono v7-st-num">04</span>
+              <div class="v7-st-text">
+                <b>Zero-Trust &amp; PayPal Live</b>
+                <small>Discord OAuth2, IP-Guard ותשלום אוטומטי מאובטח</small>
+              </div>
+              <span class="v7-st-arrow mono">←</span>
+            </button>
+          </div>
+
+          <div class="v7-suite-window">
+            <div class="v7-win-chrome mono" dir="ltr">
+              <div class="v7-win-dots"><i></i><i></i><i></i></div>
+              <span id="v7WinTitle">redsint://core/deep-search.sh</span>
+              <span class="v7-win-badge">LIVE · 60FPS</span>
+            </div>
+            <div class="v7-win-body" id="v7SuitePanel">
+              <div class="v7-win-kicker mono" id="v7WinKicker">MODULE 01 // 58.1M INDEXED RECORDS</div>
+              <h3 id="v7WinHeading">מנוע חיפוש מאוחד ל-12 מאגרים במקביל</h3>
+              <p id="v7WinDesc">הזן DISCORD ID, אימייל, טלפון או שם משתמש וקבל תוך שניות תיק מודיעין מלא הכולל פלטפורמות מקובצות, זיהוי מיחזור סיסמאות, וייצוא ZIP מסודר למחשב.</p>
+              <div class="v7-win-code mono" dir="ltr" id="v7WinCode">
+                <div><span class="dim">$</span> redsint scan --target "DISCORD_ID" --depth multi-hop</div>
+                <div><span class="dim">[0.14s]</span> Indexed 12 local engines · 58,188,369 records ready</div>
+                <div><span class="dim">[0.29s]</span> Correlated platforms, IP nodes &amp; reuse clusters</div>
+                <div><span class="bright">✓ READY</span> Exportable as ZIP (32 files) / CSV / JSON / PNG</div>
+              </div>
+              <div class="v7-win-actions">
+                <button type="button" class="btn-mono-primary" id="v7WinCta">פתח מודול עכשיו ↵</button>
+                <span class="mono" style="font-size:11px;color:#a1a1aa;" id="v7WinMeta">LATENCY 14ms · ENCRYPTED TLS 1.3</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -607,7 +685,7 @@
           <div class="scan-terminal-title mono">REDSINT DEEP ENGINE // SCANNING TARGET</div>
           <div class="scan-steps-grid mono">
             <div class="scan-step-pill s1"><span>01</span> QUERYING 58.1M VAULTS</div>
-            <div class="scan-step-pill s2"><span>02</span> RESOLVING DISCORD SNOWFLAKE</div>
+            <div class="scan-step-pill s2"><span>02</span> RESOLVING DISCORD ID</div>
             <div class="scan-step-pill s3"><span>03</span> CORRELATING HOSTS &amp; REUSE</div>
             <div class="scan-step-pill s4"><span>04</span> COMPILING LINK GRAPH</div>
           </div>
@@ -1112,6 +1190,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast-box" hidden></div>
 
-  <script src="app.js?v=20261203_v6"></script>
+  <script src="app.js?v=20261203_v7"></script>
 </body>
 </html>
