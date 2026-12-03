@@ -188,12 +188,7 @@
     const btn = e.target.closest('[data-open-checkout]');
     if (btn) {
       e.preventDefault();
-      const targetPlan = btn.dataset.selectPlan;
-      if (targetPlan) {
-        const planCard = document.querySelector(`[data-plan="${targetPlan}"]`);
-        if (planCard) planCard.click();
-      }
-      openCheckoutModal('שדרג ל-REDSINT PREMIUM בצורה מאובטחת דרך PayPal / כרטיס אשראי לפתיחה מיידית.');
+      openCheckoutModal('שדרג ל-REDSINT PREMIUM כדי לפתוח את כל 100% הממצאים הנעולים, להוריד דוחות מלאים ולקבל סריקות ללא הגבלה.');
     }
   });
 
@@ -5467,189 +5462,6 @@ labs\\Start_Discord_Bot.bat</pre>
     });
   }
 
-  // =========================================================================
-  // 16. REDSINT OS v7.0 INTERACTIVE UPGRADES (3D TILT, CHIPS & SUITE SWITCHER)
-  // =========================================================================
-  function initV7Enhancements() {
-    // 1. Quick-Mode Chips below Hero Search
-    const hqInput = $('heroQuickSearchInput');
-    $$('[data-hq-hint]').forEach(chip => {
-      chip.addEventListener('click', () => {
-        if (!hqInput) return;
-        hqInput.placeholder = `הזן ${chip.dataset.hqHint} והקש Enter...`;
-        hqInput.focus();
-        hqInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-    });
-    const cmdChip = $('hv7CmdChip');
-    if (cmdChip) {
-      cmdChip.addEventListener('click', () => {
-        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
-      });
-    }
-
-    // 2. Smooth 60FPS 3D Holographic Tilt on Orbital Stage Card (Desktop pointer only)
-    const stageCard = document.querySelector('.hero-v6-stage-card');
-    if (stageCard && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
-      let rafId = 0;
-      stageCard.addEventListener('mousemove', e => {
-        if (rafId) return;
-        rafId = requestAnimationFrame(() => {
-          rafId = 0;
-          const r = stageCard.getBoundingClientRect();
-          const px = (e.clientX - r.left) / r.width;
-          const py = (e.clientY - r.top) / r.height;
-          const rotY = (px - 0.5) * 9;
-          const rotX = (0.5 - py) * 9;
-          stageCard.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
-          stageCard.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
-          stageCard.style.transform = `perspective(1200px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-        });
-      });
-      stageCard.addEventListener('mouseleave', () => {
-        stageCard.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
-      });
-    }
-
-    // 3. Interactive Command Suite 4-Tab Switcher
-    const suiteData = {
-      search: {
-        title: 'redsint://core/deep-search.sh',
-        kicker: 'MODULE 01 // 58.1M INDEXED RECORDS',
-        heading: 'מנוע חיפוש מאוחד ל-12 מאגרים במקביל',
-        desc: 'הזן DISCORD ID, אימייל, טלפון או שם משתמש וקבל תוך שניות תיק מודיעין מלא הכולל פלטפורמות מקובצות, זיהוי מיחזור סיסמאות וייצוא ZIP מסודר למחשב.',
-        lines: [
-          '<span class="dim">$</span> redsint scan --target "DISCORD_ID" --depth multi-hop',
-          '<span class="dim">[0.14s]</span> Indexed 12 local engines · 58,188,369 records ready',
-          '<span class="dim">[0.29s]</span> Correlated platforms, IP nodes &amp; reuse clusters',
-          '<span class="bright">✓ READY</span> Exportable as ZIP (32 files) / CSV / JSON / PNG',
-        ],
-        ctaLabel: 'פתח מסוף חיפוש עכשיו ↵',
-        meta: 'LATENCY 14ms · ENCRYPTED TLS 1.3',
-        action: () => $('navSearchBtn')?.click(),
-      },
-      graph: {
-        title: 'redsint://viz/graph-2200x1400.canvas',
-        kicker: 'MODULE 02 // MULTI-HOP LINK ANALYSIS',
-        heading: 'גרף קשרים אינטראקטיבי עם Focus Neighborhood',
-        desc: 'ויזואליזציה של כל הצמתים הקשורים ליעד (מכשירים, IP, פלטפורמות, סיסמאות משותפות) עם 4 תצורות פריסה, זום חלק וייצוא לתמונת PNG בחדות גבוהה.',
-        lines: [
-          '<span class="dim">$</span> redsint graph --canvas 2200x1400 --fps 60',
-          '<span class="dim">[NODE]</span> Central Target → 14 Platforms · 6 Hosts · 3 Shared Hashes',
-          '<span class="dim">[MODE]</span> Focus Neighborhood ON · Animated Packet Streams',
-          '<span class="bright">✓ EXPORT</span> High-DPI PNG Snapshot &amp; Interactive Zoom',
-        ],
-        ctaLabel: 'עבור לחיפוש וגרף קשרים ↵',
-        meta: 'GPU CANVAS · 2200×1400 ULTRA-HD',
-        action: () => $('navSearchBtn')?.click(),
-      },
-      ai: {
-        title: 'redsint://pro/code-ai.tokens',
-        kicker: 'MODULE 03 // CLAUDE-STYLE TOKEN METERING',
-        heading: 'REDSINT CODE AI וכלי OSINT מקצועיים',
-        desc: 'חבילת כלים בלעדית למנויי PRO: מנוע Code AI עם מדידת input/output tokens, בדיקת IP/SSL בזמן אמת, סורק שמות משתמש ב-12 פלטפורמות ומפענח DISCORD ID.',
-        lines: [
-          '<span class="dim">$</span> redsint ai --model redsint-architect --meter tokens',
-          '<span class="dim">[TOKENS]</span> Input: 412 · Output: 1,180 · Remaining: 48,408',
-          '<span class="dim">[TOOLS]</span> Net Recon (SSL/GeoIP) · 12-Site Scanner · IOC Decoder',
-          '<span class="bright">✓ PRO</span> Unlocked instantly via PayPal Live Checkout',
-        ],
-        ctaLabel: 'פתח כלי PRO & AI ↵',
-        meta: '50K–250K AI TOKENS · LIVE RECON',
-        action: () => $('navProToolsBtn')?.click(),
-      },
-      shield: {
-        title: 'redsint://sec/zero-trust-guard.sys',
-        kicker: 'MODULE 04 // HARDENED INFRASTRUCTURE',
-        heading: 'Zero-Trust, IP-Guard ותשלום PayPal מאובטח',
-        desc: 'התחברות מאובטחת ב-Discord OAuth2 עם Nonce חד-פעמי, זיהוי כניסות מ-IP חדש עם אישור במייל, ותשלום רשמי דרך PayPal Live (אשראי ישראלי / PayPal) עם פתיחת PRO אוטומטית.',
-        lines: [
-          '<span class="dim">$</span> redsint security --audit zero-trust',
-          '<span class="dim">[AUTH]</span> Discord OAuth2 Nonce + PBKDF2-SHA256 (120K rounds)',
-          '<span class="dim">[GUARD]</span> Device/IP Anomaly Email Verification ACTIVE',
-          '<span class="bright">✓ PAYPAL</span> Live Orders API v2 · Server-Side Capture Verified',
-        ],
-        ctaLabel: 'פתח שדרוג PayPal מאובטח ↵',
-        meta: 'HSTS · ZERO-TRUST · PAYPAL LIVE',
-        action: () => openCheckoutModal('שדרג ל-REDSINT PREMIUM בצורה מאובטחת דרך PayPal / כרטיס אשראי לפתיחה מיידית.'),
-      },
-    };
-
-    const panel = $('v7SuitePanel');
-    const winTitle = $('v7WinTitle');
-    const winKicker = $('v7WinKicker');
-    const winHeading = $('v7WinHeading');
-    const winDesc = $('v7WinDesc');
-    const winCode = $('v7WinCode');
-    const winCta = $('v7WinCta');
-    const winMeta = $('v7WinMeta');
-    let activeKey = 'search';
-
-    if (winCta) {
-      winCta.addEventListener('click', () => {
-        const cfg = suiteData[activeKey];
-        if (cfg && typeof cfg.action === 'function') cfg.action();
-      });
-    }
-
-    $$('[data-suite-tab]').forEach(tab => {
-      tab.addEventListener('click', () => {
-        const key = tab.dataset.suiteTab;
-        const cfg = suiteData[key];
-        if (!cfg || key === activeKey) return;
-        activeKey = key;
-        $$('[data-suite-tab]').forEach(t => t.classList.toggle('active', t === tab));
-        if (panel) panel.classList.add('is-switching');
-        setTimeout(() => {
-          if (winTitle) winTitle.textContent = cfg.title;
-          if (winKicker) winKicker.textContent = cfg.kicker;
-          if (winHeading) winHeading.textContent = cfg.heading;
-          if (winDesc) winDesc.textContent = cfg.desc;
-          if (winCode) winCode.innerHTML = cfg.lines.map(l => `<div>${l}</div>`).join('');
-          if (winCta) winCta.textContent = cfg.ctaLabel;
-          if (winMeta) winMeta.textContent = cfg.meta;
-          if (panel) panel.classList.remove('is-switching');
-        }, 160);
-      });
-    });
-
-    // 4. v8 Search Console Scope Selector Pills
-    const mainSearchInput = $('searchInput');
-    $$('#v8SearchScopeBar .v8-scope-pill').forEach(pill => {
-      pill.addEventListener('click', () => {
-        $$('#v8SearchScopeBar .v8-scope-pill').forEach(p => p.classList.toggle('active', p === pill));
-        if (mainSearchInput) {
-          if (pill.dataset.scopePh) mainSearchInput.placeholder = pill.dataset.scopePh;
-          mainSearchInput.focus();
-        }
-      });
-    });
-
-    // 5. v8 Floating Glass Bottom Command Dock
-    const dockBtns = $$('#v8QuickDock .v8-dock-btn[data-dock-target]');
-    const syncDockActive = key => {
-      dockBtns.forEach(b => {
-        const t = b.dataset.dockTarget;
-        if (t === 'home' || t === 'search' || t === 'pro') {
-          b.classList.toggle('active', t === key);
-        }
-      });
-    };
-    dockBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const t = btn.dataset.dockTarget;
-        if (t === 'home') { $('navHomeBtn')?.click(); syncDockActive('home'); }
-        else if (t === 'search') { $('navSearchBtn')?.click(); syncDockActive('search'); setTimeout(() => $('searchInput')?.focus(), 80); }
-        else if (t === 'pro') { $('navProToolsBtn')?.click(); syncDockActive('pro'); }
-        else if (t === 'checkout') { openCheckoutModal('שדרג ל-REDSINT PREMIUM דרך PayPal / כרטיס אשראי לפתיחה מיידית.'); }
-        else if (t === 'cmd') { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true })); }
-      });
-    });
-    $('navHomeBtn')?.addEventListener('click', () => syncDockActive('home'));
-    $('navSearchBtn')?.addEventListener('click', () => syncDockActive('search'));
-    $('navProToolsBtn')?.addEventListener('click', () => syncDockActive('pro'));
-  }
-
   // Boot Application
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
@@ -5660,7 +5472,6 @@ labs\\Start_Discord_Bot.bat</pre>
       initHomeGraphDemo();
       initLiveTelemetryTerminal();
       initLabsAndMicroAnimations();
-      initV7Enhancements();
       initAuthAndCheckout();
       initEvents();
       bootSession();
@@ -5673,7 +5484,6 @@ labs\\Start_Discord_Bot.bat</pre>
     initHomeGraphDemo();
     initLiveTelemetryTerminal();
     initLabsAndMicroAnimations();
-    initV7Enhancements();
     initAuthAndCheckout();
     initEvents();
     bootSession();
