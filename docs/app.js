@@ -4598,16 +4598,6 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
       });
     }
     renderRecent();
-
-    // 4. Global Ctrl+K / Cmd+K Shortcut -> Jump directly to Search View
-    document.addEventListener('keydown', e => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        const navSearch = $('navSearchBtn');
-        if (navSearch) navSearch.click();
-        setTimeout(() => { if (inp) { inp.focus(); inp.select(); } }, 60);
-      }
-    });
   }
 
   // =========================================================================
@@ -5233,6 +5223,107 @@ labs\\Start_Discord_Bot.bat</pre>
       const v = supInp.value;
       supInp.value = '';
       sendSupportMsg(v);
+    });
+
+    // 10. ULTRA UI/UX MOTION ENGINE: 60FPS CURSOR AURA, SPOTLIGHT CARDS, RIPPLE & CMD+K PALETTE
+    const aura = $('cursorAura');
+    if (aura && window.matchMedia('(pointer: fine)').matches) {
+      let tx = -500, ty = -500, cx = -500, cy = -500, running = false;
+      const stepAura = () => {
+        cx += (tx - cx) * 0.14;
+        cy += (ty - cy) * 0.14;
+        aura.style.transform = `translate3d(${(cx - 170).toFixed(1)}px, ${(cy - 170).toFixed(1)}px, 0)`;
+        if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.6) {
+          requestAnimationFrame(stepAura);
+        } else {
+          running = false;
+        }
+      };
+      document.addEventListener('pointermove', e => {
+        tx = e.clientX; ty = e.clientY;
+        aura.classList.add('is-active');
+        if (!running) { running = true; requestAnimationFrame(stepAura); }
+        const card = e.target.closest?.('.land-card, .lab-card, .land-tier-card, .deck-mode-card, .land-step, .faq-item');
+        if (card) {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(1)}px`);
+          card.style.setProperty('--my', `${(e.clientY - r.top).toFixed(1)}px`);
+        }
+      }, { passive: true });
+      document.addEventListener('pointerleave', () => aura.classList.remove('is-active'));
+    }
+
+    // Tactile Click Ripple on Primary / Ghost / Nav Buttons
+    document.addEventListener('pointerdown', e => {
+      const btn = e.target.closest?.('.btn-mono-primary, .btn-mono-ghost, .btn-redsint-search, .lab-notify-btn, .pro-subtab');
+      if (!btn || btn.disabled) return;
+      const r = btn.getBoundingClientRect();
+      const size = Math.max(r.width, r.height);
+      const rip = document.createElement('span');
+      rip.className = 'rs-ripple';
+      rip.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px;`;
+      btn.appendChild(rip);
+      setTimeout(() => rip.remove(), 580);
+    });
+
+    // Raycast/Linear-Style Command Palette (Ctrl+K / ⌘K)
+    const cmdModal = $('cmdPaletteModal');
+    const cmdInp = $('cmdPaletteInput');
+    const cmdList = $('cmdPaletteList');
+    const cmdTrig = $('cmdPaletteTrigger');
+    const CMD_ACTIONS = [
+      { title: '🔍 כניסה למנוע החיפוש (REDSINT SEARCH)', tag: 'SEARCH', run: () => { $('navSearchBtn')?.click(); setTimeout(() => $('searchInput')?.focus(), 70); } },
+      { title: '🤖 פתח REDSINT CODE AI & כלי PRO', tag: 'PRO AI', run: () => $('navProToolsBtn')?.click() },
+      { title: '🔬 תוכנות בקרוב (REDSINT LABS)', tag: 'LABS', run: () => $('navLabsBtn')?.click() },
+      { title: '⚡ הצלבת זהויות (Cross-Reference)', tag: 'CROSS', run: () => $('navCrossBtn')?.click() },
+      { title: '💎 שדרוג ל-REDSINT PREMIUM', tag: 'PREMIUM', run: () => $('navCreditsBtn')?.click() },
+      { title: '💬 פתח צ׳אט תמיכה ועזרה באתר', tag: 'SUPPORT', run: () => { if (supBox) { supBox.hidden = false; supInp?.focus(); } } },
+      { title: '🏠 חזרה לעמוד הבית הראשי', tag: 'HOME', run: () => $('navHomeBtn')?.click() },
+    ];
+    let cmdSelIdx = 0;
+    function renderCmdList(q = '') {
+      if (!cmdList) return;
+      const clean = q.trim().toLowerCase();
+      const filtered = CMD_ACTIONS.filter(a => !clean || a.title.toLowerCase().includes(clean) || a.tag.toLowerCase().includes(clean));
+      cmdSelIdx = Math.min(cmdSelIdx, Math.max(0, filtered.length - 1));
+      cmdList.innerHTML = filtered.map((a, i) => `
+        <button type="button" class="cmd-item ${i === cmdSelIdx ? 'is-selected' : ''}" data-cmd-i="${i}">
+          <span>${escHtml(a.title)}</span>
+          <small class="mono">${escHtml(a.tag)}</small>
+        </button>`).join('') || '<div class="mono" style="padding:14px;text-align:center;color:#71717a;font-size:12px;">לא נמצאו פקודות תואמות</div>';
+      cmdList.querySelectorAll('[data-cmd-i]').forEach(el => {
+        el.addEventListener('click', () => {
+          const item = filtered[Number(el.dataset.cmdI)];
+          closeCmd();
+          if (item) item.run();
+        });
+      });
+    }
+    function openCmd() {
+      if (!cmdModal) return;
+      cmdModal.hidden = false;
+      if (cmdInp) { cmdInp.value = ''; cmdInp.focus(); }
+      cmdSelIdx = 0;
+      renderCmdList('');
+    }
+    function closeCmd() { if (cmdModal) cmdModal.hidden = true; }
+    cmdTrig?.addEventListener('click', openCmd);
+    cmdModal?.addEventListener('click', e => { if (e.target === cmdModal) closeCmd(); });
+    cmdInp?.addEventListener('input', () => { cmdSelIdx = 0; renderCmdList(cmdInp.value); });
+    cmdInp?.addEventListener('keydown', e => {
+      const items = [...(cmdList?.querySelectorAll('.cmd-item') || [])];
+      if (e.key === 'ArrowDown' && items.length) { e.preventDefault(); cmdSelIdx = (cmdSelIdx + 1) % items.length; renderCmdList(cmdInp.value); }
+      else if (e.key === 'ArrowUp' && items.length) { e.preventDefault(); cmdSelIdx = (cmdSelIdx - 1 + items.length) % items.length; renderCmdList(cmdInp.value); }
+      else if (e.key === 'Enter' && items[cmdSelIdx]) { e.preventDefault(); items[cmdSelIdx].click(); }
+      else if (e.key === 'Escape') { closeCmd(); }
+    });
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (cmdModal && cmdModal.hidden) openCmd(); else closeCmd();
+      } else if (e.key === 'Escape' && cmdModal && !cmdModal.hidden) {
+        closeCmd();
+      }
     });
   }
 

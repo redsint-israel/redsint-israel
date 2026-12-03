@@ -15,9 +15,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261203_help1">
+  <link rel="stylesheet" href="style.css?v=20261203_uxmax1">
 </head>
 <body class="oled-theme">
+  <!-- 60fps GPU Monochrome Cursor Aura -->
+  <div id="cursorAura" class="cursor-aura" aria-hidden="true"></div>
   <!-- Top White Laser Scroll Progress Beam -->
   <div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
   <!-- Cinematic Monochrome Intro Splash (פתיח לאתר) -->
@@ -64,6 +66,7 @@
 
       <!-- Clean Single-Row Operator Status -->
       <div class="topbar-actions">
+        <button id="cmdPaletteTrigger" class="pill-kbd mono" type="button" title="תפריט פקודות מהיר (Ctrl+K)">⌘K</button>
         <button id="creditBadgeBtn" class="pill-clean" type="button" title="סטטוס חשבון">
           <span id="tierIcon">◈</span>
           <b id="userCreditDisplay" class="mono">2/2</b>
@@ -955,6 +958,18 @@
     </div>
   </div>
 
+  <!-- Floating Raycast/Linear-Style Monochrome Command Palette (Ctrl+K) -->
+  <div id="cmdPaletteModal" class="cmd-overlay" hidden>
+    <div class="cmd-card">
+      <div class="cmd-search-row">
+        <span class="mono" style="color:#a1a1aa;font-size:13px;">⌘</span>
+        <input id="cmdPaletteInput" type="text" placeholder="חפש פעולה, כלי או עמוד באתר... (↑↓ לבחירה, Enter להפעלה)" autocomplete="off">
+        <kbd class="mono cmd-esc">ESC</kbd>
+      </div>
+      <div id="cmdPaletteList" class="cmd-list"></div>
+    </div>
+  </div>
+
   <!-- Floating Monochrome Site Support Chat Widget (Built-in /api/support_chat) -->
   <button id="supportChatFab" class="support-fab mono" type="button" title="עזרה ותמיכה באתר">💬 עזרה</button>
   <div id="supportChatBox" class="support-drawer" hidden>
@@ -986,6 +1001,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast-box" hidden></div>
 
-  <script src="app.js?v=20261203_help1"></script>
+  <script src="app.js?v=20261203_uxmax1"></script>
 </body>
 </html>

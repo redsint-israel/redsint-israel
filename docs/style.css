@@ -5199,3 +5199,195 @@ html, body {
   .support-fab { bottom: 16px; right: 16px; padding: 9px 14px; font-size: 12px; }
   .support-drawer { right: 12px; bottom: 66px; }
 }
+
+
+/* ========================================================================= */
+/* ULTRA UI/UX & 60FPS MONOCHROME MOTION ENGINE (SPOTLIGHT, CMD+K, RIPPLE)   */
+/* ========================================================================= */
+.cursor-aura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.02) 38%, transparent 72%);
+  transform: translate3d(-500px, -500px, 0);
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.cursor-aura.is-active { opacity: 1; }
+@media (pointer: coarse) { .cursor-aura { display: none !important; } }
+
+/* Topbar Command Palette Shortcut Pill */
+.pill-kbd {
+  appearance: none;
+  background: #0a0a0e;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #d4d4d8;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pill-kbd:hover {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.28);
+}
+
+/* Smooth Spring View Entry Transition */
+.site-view:not([hidden]) {
+  animation: rsViewSpringIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes rsViewSpringIn {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.992); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+/* Dynamic Obsidian Glass Spotlight Tracking (--mx, --my) on Cards */
+.land-card,
+.lab-card,
+.land-tier-card,
+.deck-mode-card,
+.land-step,
+.faq-item {
+  --mx: 50%;
+  --my: 50%;
+  background-image: radial-gradient(280px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.085), transparent 65%);
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s ease, box-shadow 0.28s ease !important;
+}
+.land-card:hover,
+.land-tier-card:hover,
+.land-step:hover {
+  border-color: rgba(255, 255, 255, 0.48) !important;
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.92), 0 0 26px rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Crisp Tactile Button Press & Ripple Physics */
+.btn-mono-primary,
+.btn-mono-ghost,
+.btn-redsint-search,
+.lab-notify-btn,
+.pro-subtab,
+.top-nav-tab {
+  position: relative;
+  overflow: hidden;
+}
+.btn-mono-primary:active,
+.btn-mono-ghost:active,
+.btn-redsint-search:active,
+.support-fab:active {
+  transform: scale(0.97) !important;
+}
+.rs-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(0);
+  animation: rsRippleAnim 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+.btn-mono-primary .rs-ripple { background: rgba(0, 0, 0, 0.22); }
+@keyframes rsRippleAnim {
+  to { transform: scale(2.8); opacity: 0; }
+}
+
+/* Raycast / Linear-Style Monochrome Command Palette (Ctrl+K) */
+.cmd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9950;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 16px 24px;
+  animation: cmdFade 0.18s ease;
+}
+.cmd-overlay[hidden] { display: none !important; }
+@keyframes cmdFade { from { opacity: 0; } to { opacity: 1; } }
+
+.cmd-card {
+  width: min(580px, 100%);
+  background: #060609;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 18px;
+  box-shadow: 0 32px 95px rgba(0, 0, 0, 0.96), 0 0 40px rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  animation: cmdPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes cmdPop { from { opacity: 0; transform: translateY(-10px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+.cmd-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.cmd-search-row input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  outline: none;
+}
+.cmd-esc {
+  font-size: 10px;
+  color: #a1a1aa;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+.cmd-list {
+  padding: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cmd-item {
+  appearance: none;
+  width: 100%;
+  text-align: right;
+  font-family: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  padding: 11px 14px;
+  color: #e4e4e7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.cmd-item:hover,
+.cmd-item.is-selected {
+  background: #ffffff;
+  color: #000000;
+  font-weight: 800;
+}
+.cmd-item small {
+  font-size: 10.5px;
+  opacity: 0.68;
+}
+
+@media (max-width: 640px) {
+  .pill-kbd { display: none !important; }
+}
