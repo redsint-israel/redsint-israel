@@ -112,7 +112,7 @@
             <!-- Instant Hero Quick-Search Bar -->
             <form id="heroQuickSearchForm" class="hero-v6-search">
               <span class="mono" style="color:#a1a1aa;font-size:15px;">⌕</span>
-              <input id="heroQuickSearchInput" type="search" dir="auto" autocomplete="off" placeholder="הזן Snowflake ID, אימייל, שם משתמש או טלפון והקש Enter...">
+              <input id="heroQuickSearchInput" type="search" dir="auto" autocomplete="off" placeholder="הזן DISCORD ID, אימייל, שם משתמש או טלפון והקש Enter...">
               <button type="submit" class="btn-mono-primary" style="padding:10px 22px;font-size:13.5px;">REDSINT SEARCH ↵</button>
             </form>
 
@@ -333,7 +333,7 @@
           <div class="land-step scroll-reveal">
             <span class="step-num mono">STEP 02</span>
             <h4>עוברים לטאב "חיפוש" ומזינים יעד</h4>
-            <p>מזינים מזהה דיסקורד (Snowflake ID), שם משתמש, אימייל או טלפון ומפעילים את REDSINT SEARCH.</p>
+            <p>מזינים מזהה דיסקורד (DISCORD ID), שם משתמש, אימייל או טלפון ומפעילים את REDSINT SEARCH.</p>
           </div>
           <div class="land-step scroll-reveal">
             <span class="step-num mono">STEP 03</span>
@@ -566,7 +566,7 @@
               autocapitalize="none"
               spellcheck="false"
               dir="auto"
-              placeholder="הזן מזהה דיסקורד (Snowflake ID), שם משתמש, אימייל או טלפון..."
+              placeholder="הזן מזהה דיסקורד (DISCORD ID), שם משתמש, אימייל או טלפון..."
               aria-label="REDSINT SEARCH"
             >
             <button id="clearSearchBtn" class="clear-btn" type="button" title="נקה שדה" hidden>✕</button>
@@ -627,8 +627,8 @@
           <p class="home-desc">בחר סוג מזהה או הקלד ישירות למעלה כדי להפיק גרף קשרים אינטראקטיבי, פלטפורמות מקובצות וארכיון ZIP מלא.</p>
 
           <div class="deck-modes-grid">
-            <button type="button" class="deck-mode-card" data-mode-hint="הזן Snowflake ID בן 17–20 ספרות (לדוגמה: 1252487803686617169)...">
-              <span class="dm-code mono">01 // SNOWFLAKE</span>
+            <button type="button" class="deck-mode-card" data-mode-hint="הזן DISCORD ID בן 17–20 ספרות (לדוגמה: 1252487803686617169)...">
+              <span class="dm-code mono">01 // DISCORD ID</span>
               <b>מזהה דיסקורד (ID)</b>
               <small>שליפת מחשבים, IPs, פלטפורמות, סיסמאות ועוגיות</small>
             </button>
@@ -654,7 +654,7 @@
         <div id="noResultsBox" class="no-results" hidden>
           <div class="no-results-icon">⊘</div>
           <h3>לא אותרו ממצאים עבור יעד זה</h3>
-          <p>בדוק את תקינות המזהה שהוזן (Snowflake ID בן 17-20 ספרות, שם משתמש מדויק, אימייל או טלפון).</p>
+          <p>בדוק את תקינות המזהה שהוזן (DISCORD ID בן 17-20 ספרות, שם משתמש מדויק, אימייל או טלפון).</p>
         </div>
 
         <!-- Infinite Scroll Trigger -->
@@ -681,7 +681,7 @@
           <button type="button" class="pro-subtab active" data-protool="codeai">🤖 REDSINT CODE AI</button>
           <button type="button" class="pro-subtab" data-protool="netrecon">🛰️ IP &amp; Domain Recon</button>
           <button type="button" class="pro-subtab" data-protool="userscan">🔎 Username OSINT (12+)</button>
-          <button type="button" class="pro-subtab" data-protool="ioctool">🆔 IOC &amp; Snowflake Decoder</button>
+          <button type="button" class="pro-subtab" data-protool="ioctool">🆔 IOC &amp; DISCORD ID Decoder</button>
         </div>
 
         <!-- PRO TOOL 1: REDSINT CODE AI -->
@@ -743,7 +743,7 @@
         <!-- PRO TOOL 4: IOC & SNOWFLAKE DECODER -->
         <div id="pt-ioctool" class="pro-tool-panel" hidden>
           <form id="proIocForm" class="auth-form">
-            <textarea id="proIocInp" rows="4" class="input-field mono" dir="ltr" placeholder="הדבק כאן טקסט גולמי, לוגים או מזהה דיסקורד (Snowflake ID) לחילוץ מיידי של IPs, מיילים, טלפונים ותאריכי יצירה..." required></textarea>
+            <textarea id="proIocInp" rows="4" class="input-field mono" dir="ltr" placeholder="הדבק כאן טקסט גולמי, לוגים או מזהה דיסקורד (DISCORD ID) לחילוץ מיידי של IPs, מיילים, טלפונים ותאריכי יצירה..." required></textarea>
             <button type="submit" class="btn-mono-primary" style="align-self:flex-start;">⚡ חלץ IOCs ופענח מזהים</button>
           </form>
           <div id="proIocOut" class="pro-out-grid" style="margin-top:14px;"></div>
@@ -1106,7 +1106,7 @@
     </div>
     <div id="supportSuggestions" class="support-sugs">
       <button type="button" class="pro-chip" data-sup-q="איך עושים חיפוש?">איך עושים חיפוש?</button>
-      <button type="button" class="pro-chip" data-sup-q="איך מוצאים Snowflake ID?">איך מוצאים Snowflake ID?</button>
+      <button type="button" class="pro-chip" data-sup-q="איך מוצאים DISCORD ID?">איך מוצאים DISCORD ID?</button>
       <button type="button" class="pro-chip" data-sup-q="איך משדרגים לפרימיום?">איך משדרגים לפרימיום?</button>
       <button type="button" class="pro-chip" data-sup-q="בעיה בהתחברות">בעיה בהתחברות</button>
     </div>
