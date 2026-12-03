@@ -4516,7 +4516,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
         localStorage.setItem('rs_api_base', qsApi.replace(/\/+$/, ''));
       }
       const defaultGhApi = window.location.hostname.endsWith('github.io')
-        ? 'https://leather-essentially-bent-plane.trycloudflare.com'
+        ? 'https://outer-switches-faces-qty.trycloudflare.com'
         : '';
       const apiBase = (window.REDSINT_API_BASE || localStorage.getItem('rs_api_base') || defaultGhApi).replace(/\/+$/, '');
       if (apiBase && !window.__rsFetchPatched) {
@@ -5189,6 +5189,50 @@ labs\\Start_Discord_Bot.bat</pre>
       const box = (t, arr) => arr && arr.length ? `<div class="pro-kv"><small class="mono">${t} (${arr.length})</small><b class="mono">${arr.map(escHtml).join('<br>')}</b></div>` : '';
       const sfHtml = (r.snowflakes || []).length ? `<div class="pro-kv"><small class="mono">DISCORD SNOWFLAKES</small><b class="mono">${r.snowflakes.map(s => `${escHtml(s.id)} → ${escHtml(s.created)}`).join('<br>')}</b></div>` : '';
       if (out) out.innerHTML = (box('IPv4', r.ips) + box('EMAILS', r.emails) + box('URLS', r.urls) + box('PHONES', r.phones) + sfHtml) || '<div class="pro-kv">לא נמצאו מזהים בטקסט.</div>';
+    });
+
+    // 9. FLOATING SITE SUPPORT CHAT WIDGET (/api/support_chat)
+    const supFab = $('supportChatFab');
+    const supBox = $('supportChatBox');
+    const supClose = $('closeSupportChatBtn');
+    const supFeed = $('supportChatFeed');
+    const supSugs = $('supportSuggestions');
+    const supForm = $('supportChatForm');
+    const supInp = $('supportChatInput');
+
+    async function sendSupportMsg(text) {
+      const q = String(text || '').trim();
+      if (!q || !supFeed) return;
+      supFeed.insertAdjacentHTML('beforeend', `<div class="support-msg user">${escHtml(q)}</div>`);
+      supFeed.scrollTop = supFeed.scrollHeight;
+      const r = await api('/api/support_chat', 'POST', { message: q });
+      const ans = (r && r.ok && r.reply) ? r.reply : (r?.error || 'אירעה שגיאה בחיבור לצ׳אט התמיכה.');
+      const formatted = escHtml(ans)
+        .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+        .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;">$1</a>')
+        .replace(/\n/g, '<br>');
+      supFeed.insertAdjacentHTML('beforeend', `<div class="support-msg bot">${formatted}</div>`);
+      supFeed.scrollTop = supFeed.scrollHeight;
+      if (supSugs && Array.isArray(r?.suggestions) && r.suggestions.length) {
+        supSugs.innerHTML = r.suggestions.map(s => `<button type="button" class="pro-chip" data-sup-q="${escHtml(s)}">${escHtml(s)}</button>`).join('');
+        supSugs.querySelectorAll('[data-sup-q]').forEach(b => b.addEventListener('click', () => sendSupportMsg(b.dataset.supQ)));
+      }
+    }
+
+    if (supFab && supBox) {
+      supFab.addEventListener('click', () => {
+        supBox.hidden = !supBox.hidden;
+        if (!supBox.hidden && supInp) supInp.focus();
+      });
+    }
+    if (supClose && supBox) supClose.addEventListener('click', () => { supBox.hidden = true; });
+    $$('[data-sup-q]').forEach(b => b.addEventListener('click', () => sendSupportMsg(b.dataset.supQ)));
+    supForm?.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!supInp) return;
+      const v = supInp.value;
+      supInp.value = '';
+      sendSupportMsg(v);
     });
   }
 

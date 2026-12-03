@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261203_proai1">
+  <link rel="stylesheet" href="style.css?v=20261203_help1">
 </head>
 <body class="oled-theme">
   <!-- Top White Laser Scroll Progress Beam -->
@@ -955,12 +955,37 @@
     </div>
   </div>
 
+  <!-- Floating Monochrome Site Support Chat Widget (Built-in /api/support_chat) -->
+  <button id="supportChatFab" class="support-fab mono" type="button" title="עזרה ותמיכה באתר">💬 עזרה</button>
+  <div id="supportChatBox" class="support-drawer" hidden>
+    <div class="support-head">
+      <div>
+        <div class="mono" style="font-size:10px;color:#a1a1aa;letter-spacing:1.2px;">REDSINT ISRAEL // SUPPORT API</div>
+        <b style="font-size:14.5px;color:#fff;">עוזר שאלות ותמיכה באתר</b>
+      </div>
+      <button id="closeSupportChatBtn" class="modal-close" type="button" title="סגור">✕</button>
+    </div>
+    <div id="supportChatFeed" class="support-feed">
+      <div class="support-msg bot">היי! נתקעת במשהו באתר? שאל אותי כל שאלה על חיפוש, התחברות, גרף הקשרים, הורדות או פרימיום ואעזור לך מיד.</div>
+    </div>
+    <div id="supportSuggestions" class="support-sugs">
+      <button type="button" class="pro-chip" data-sup-q="איך עושים חיפוש?">איך עושים חיפוש?</button>
+      <button type="button" class="pro-chip" data-sup-q="איך מוצאים Snowflake ID?">איך מוצאים Snowflake ID?</button>
+      <button type="button" class="pro-chip" data-sup-q="איך משדרגים לפרימיום?">איך משדרגים לפרימיום?</button>
+      <button type="button" class="pro-chip" data-sup-q="בעיה בהתחברות">בעיה בהתחברות</button>
+    </div>
+    <form id="supportChatForm" class="support-form">
+      <input id="supportChatInput" type="text" class="input-field" placeholder="כתוב שאלה על האתר..." autocomplete="off" required>
+      <button type="submit" class="btn-mono-primary" style="padding:9px 16px;font-size:12.5px;">שלח</button>
+    </form>
+  </div>
+
   <!-- Floating Monochrome Back-to-Top Button -->
   <button id="scrollTopBtn" class="scroll-top-btn mono" type="button" title="חזרה למעלה" hidden>↑</button>
 
   <!-- Toast Notification -->
   <div id="toast" class="toast-box" hidden></div>
 
-  <script src="app.js?v=20261203_proai1"></script>
+  <script src="app.js?v=20261203_help1"></script>
 </body>
 </html>
