@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REDSINT ISRAEL // Discord Auth</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #000000;
+      color: #ffffff;
+      font-family: 'Assistant', system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 18px;
+      padding: 28px 24px;
+      background: rgba(14,14,16,0.95);
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.8);
+    }
+    .kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #a1a1aa;
+      margin-bottom: 10px;
+    }
+    h2 { margin: 0 0 10px; font-size: 22px; font-weight: 900; }
+    p { margin: 0 0 16px; color: #d4d4d8; font-size: 14px; line-height: 1.6; }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #000000;
+      font-weight: 800;
+      font-size: 13.5px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="kicker">REDSINT ISRAEL // DISCORD OAUTH2</div>
+    <h2 id="title">מאמת התחברות לדיסקורד...</h2>
+    <p id="msg">אנא המתן רגע בזמן שהמערכת משלימה את האימות המאובטח.</p>
+    <a id="backBtn" class="btn" href="./" style="display:none;">חזרה לאתר REDSINT ISRAEL</a>
+  </div>
+  <script>
+    (async function () {
+      const titleEl = document.getElementById('title');
+      const msgEl = document.getElementById('msg');
+      const backBtn = document.getElementById('backBtn');
+      const qs = new URLSearchParams(window.location.search);
+      const code = qs.get('code') || '';
+      const state = qs.get('state') || '';
+      const err = qs.get('error') || '';
+
+      if (err || !code) {
+        titleEl.textContent = 'ההתחברות בוטלה';
+        msgEl.textContent = err ? ('דיסקורד החזיר שגיאה: ' + err) : 'לא התקבל קוד אימות מדיסקורד.';
+        backBtn.style.display = 'inline-block';
+        return;
+      }
+
+      const defaultApi = window.location.hostname.endsWith('github.io')
+        ? 'https://habitat-suites-appreciated-yearly.trycloudflare.com'
+        : '';
+      const apiBase = (localStorage.getItem('rs_api_base') || defaultApi).replace(/\/+$/, '');
+      const redirectUri = window.location.origin + window.location.pathname;
+
+      try {
+        const r = await fetch(apiBase + '/api/auth/discord/exchange', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code, state, redirect_uri: redirectUri }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.ok || !d.auth_token) {
+          titleEl.textContent = 'אימות דיסקורד נכשל';
+          msgEl.textContent = d.error || 'לא ניתן להשלים את האימות מול השרת.';
+          backBtn.style.display = 'inline-block';
+          return;
+        }
+        localStorage.setItem('rs_auth_token', d.auth_token);
+        titleEl.textContent = 'התחברת בהצלחה!';
+        msgEl.textContent = 'מחזיר אותך אוטומטית אל REDSINT ISRAEL...';
+        if (window.opener && !window.opener.closed) {
+          setTimeout(() => window.close(), 700);
+        } else {
+          setTimeout(() => { window.location.replace('./'); }, 600);
+        }
+      } catch (ex) {
+        titleEl.textContent = 'שגיאת תקשורת מול השרת';
+        msgEl.textContent = 'ודא שהשרת פעיל ונסה שוב.';
+        backBtn.style.display = 'inline-block';
+      }
+    })();
+  </script>
+</body>
+</html>

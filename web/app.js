@@ -4178,24 +4178,34 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
         clearInterval(dcPollTimer);
         if (dcErr) { dcErr.hidden = true; dcErr.innerHTML = ''; }
         if (dcOauthTxt) dcOauthTxt.textContent = 'ממתין לאישור בדיסקורד...';
-        // Open popup synchronously inside user gesture so browsers never block it!
+        // Use permanent GitHub Pages callback on phones / public URLs so 127.0.0.1 never fails on mobile!
+        const isLocalPc = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+        const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') || window.innerWidth <= 820;
+        const startPayload = isLocalPc
+          ? {}
+          : { redirect_uri: 'https://redsint-israel.github.io/redsint-israel/discord_cb.html' };
+
         let popup = null;
-        try { popup = window.open('about:blank', 'rs_discord_oauth', 'width=520,height=740'); } catch (_) {}
-        const r = await api('/api/auth/discord/start', 'POST', {});
+        if (!isMobile) {
+          try { popup = window.open('about:blank', 'rs_discord_oauth', 'width=520,height=740'); } catch (_) {}
+        }
+        const r = await api('/api/auth/discord/start', 'POST', startPayload);
         if (!r || !r.ok || !r.auth_url) {
           if (popup && !popup.closed) try { popup.close(); } catch (_) {}
           if (dcOauthTxt) dcOauthTxt.textContent = 'התחבר עם דיסקורד (Discord OAuth2)';
           if (dcErr) { dcErr.textContent = r?.error || 'שגיאה בפתיחת דיסקורד'; dcErr.hidden = false; }
           return;
         }
+        if (isMobile) {
+          window.location.href = r.auth_url;
+          return;
+        }
         if (popup && !popup.closed) {
           popup.location.href = r.auth_url;
         } else {
-          // Popup blocked (e.g., strict mobile browser) -> show direct clickable link immediately
-          if (dcErr) {
-            dcErr.innerHTML = `הדפדפן חסם חלון קופץ. <a href="${escHtml(r.auth_url)}" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;font-weight:800;">לחץ כאן לפתיחת אישור דיסקורד ↗</a>`;
-            dcErr.hidden = false;
-          }
+          // Popup blocked -> navigate directly in current tab
+          window.location.href = r.auth_url;
+          return;
         }
         let tries = 0;
         dcPollTimer = setInterval(async () => {
@@ -4607,7 +4617,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
         localStorage.setItem('rs_api_base', qsApi.replace(/\/+$/, ''));
       }
       const defaultGhApi = window.location.hostname.endsWith('github.io')
-        ? 'https://succeed-economic-living-legislation.trycloudflare.com'
+        ? 'https://habitat-suites-appreciated-yearly.trycloudflare.com'
         : '';
       const apiBase = (window.REDSINT_API_BASE || localStorage.getItem('rs_api_base') || defaultGhApi).replace(/\/+$/, '');
       if (apiBase && !window.__rsFetchPatched) {
