@@ -4516,7 +4516,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
         localStorage.setItem('rs_api_base', qsApi.replace(/\/+$/, ''));
       }
       const defaultGhApi = window.location.hostname.endsWith('github.io')
-        ? 'https://draws-wear-publishing-tamil.trycloudflare.com'
+        ? 'https://leather-essentially-bent-plane.trycloudflare.com'
         : '';
       const apiBase = (window.REDSINT_API_BASE || localStorage.getItem('rs_api_base') || defaultGhApi).replace(/\/+$/, '');
       if (apiBase && !window.__rsFetchPatched) {
@@ -5132,8 +5132,13 @@ labs\\Start_Discord_Bot.bat</pre>
       const r = await api('/api/pro/code_ai', 'POST', { prompt, lang: $('proAiLang')?.value || 'python' });
       if (r && r.ok && r.reply) {
         if (prov) prov.textContent = r.provider || 'ONLINE';
+        const tm = $('proAiTokenMeter');
+        if (tm && r.ai_tokens_remaining !== undefined) {
+          tm.textContent = r.ai_tokens_remaining >= 999999 ? 'TOKENS: ∞ (ADMIN)' : `TOKENS: ${Number(r.ai_tokens_remaining).toLocaleString()}`;
+        }
+        const uInfo = r.usage ? ` · ${r.usage.input_tokens} in / ${r.usage.output_tokens} out (${r.usage.total_tokens} tok)` : '';
         waitEl.className = 'pro-ai-msg bot';
-        waitEl.innerHTML = `<div class="mono" style="font-size:10px;color:#a1a1aa;margin-bottom:5px;">${escHtml(r.provider || 'REDSINT CODE AI')}</div><div>${formatAiReply(r.reply)}</div>`;
+        waitEl.innerHTML = `<div class="mono" style="font-size:10px;color:#a1a1aa;margin-bottom:5px;">${escHtml(r.provider || 'REDSINT CODE AI')}${escHtml(uInfo)}</div><div>${formatAiReply(r.reply)}</div>`;
       } else {
         waitEl.className = 'pro-ai-msg bot';
         waitEl.innerHTML = `<div>${escHtml(r?.error || 'נדרש מנוי REDSINT PREMIUM כדי להפעיל את REDSINT CODE AI.')}</div>` +
