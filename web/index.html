@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261203_labs1">
+  <link rel="stylesheet" href="style.css?v=20261203_proai1">
 </head>
 <body class="oled-theme">
   <!-- Top White Laser Scroll Progress Beam -->
@@ -54,6 +54,7 @@
       <nav class="top-nav-tabs" aria-label="Primary Navigation">
         <button class="top-nav-tab active" id="navHomeBtn" data-view="home" type="button">ראשי</button>
         <button class="top-nav-tab" id="navSearchBtn" data-view="search" type="button">חיפוש</button>
+        <button class="top-nav-tab" id="navProToolsBtn" data-view="protools" type="button">כלים PRO &amp; AI</button>
         <button class="top-nav-tab" id="navLabsBtn" type="button">תוכנות בקרוב</button>
         <button class="top-nav-tab" id="navCrossBtn" type="button">הצלבות</button>
         <button class="top-nav-tab" id="navCreditsBtn" type="button">פרימיום</button>
@@ -580,6 +581,91 @@
         <div id="scrollSentinel" class="scroll-sentinel"></div>
       </section>
     </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: PREMIUM PRO TOOLKIT & REDSINT CODE AI STUDIO                -->
+    <!-- =================================================================== -->
+    <div id="viewProTools" class="site-view" hidden>
+      <section class="pro-studio-wrap">
+        <div class="pro-studio-head">
+          <span class="land-kicker mono">REDSINT PREMIUM // EXCLUSIVE PRO TOOLKIT</span>
+          <h1 class="land-title" style="margin-bottom:6px;">REDSINT CODE AI &amp; OSINT PRO TOOLS</h1>
+          <p class="land-sub">כלי פיתוח, בינה מלאכותית לבניית קוד ומנועי OSINT בזמן אמת — פתוחים ללא מגבלת הודעות למנויי REDSINT PREMIUM.</p>
+          <div id="proLockBanner" class="pro-lock-banner" hidden>
+            <span>🔒 כלי ה-PRO וה-CODE AI נעולים בחשבון החינמי — שדרג ל-REDSINT PREMIUM לפתיחה מלאה ללא הגבלה.</span>
+            <button type="button" class="btn-mono-primary" data-open-checkout="1" style="padding:8px 18px;font-size:13px;">שדרג עכשיו</button>
+          </div>
+        </div>
+
+        <div class="pro-subtabs">
+          <button type="button" class="pro-subtab active" data-protool="codeai">🤖 REDSINT CODE AI</button>
+          <button type="button" class="pro-subtab" data-protool="netrecon">🛰️ IP &amp; Domain Recon</button>
+          <button type="button" class="pro-subtab" data-protool="userscan">🔎 Username OSINT (12+)</button>
+          <button type="button" class="pro-subtab" data-protool="ioctool">🆔 IOC &amp; Snowflake Decoder</button>
+        </div>
+
+        <!-- PRO TOOL 1: REDSINT CODE AI -->
+        <div id="pt-codeai" class="pro-tool-panel">
+          <div class="pro-ai-topbar">
+            <div class="mono" style="font-size:12px;color:#fff;">◈ REDSINT CODE AI // ARCHITECT &amp; BUILDER <span id="proAiProvider" style="color:#a1a1aa;margin-right:8px;">READY</span></div>
+            <select id="proAiLang" class="pro-select mono">
+              <option value="python">Python</option>
+              <option value="javascript">JavaScript / Web</option>
+              <option value="html">HTML / CSS UI</option>
+              <option value="sql">SQL / SQLite</option>
+              <option value="powershell">PowerShell</option>
+            </select>
+          </div>
+
+          <div class="pro-quick-prompts">
+            <button type="button" class="pro-chip" data-ai-prompt="בנה שרת REST API מאובטח ב-Python עם JSON">שרת REST API</button>
+            <button type="button" class="pro-chip" data-ai-prompt="בנה דף נחיתה OLED שחור-לבן רספונסיבי ב-HTML ו-CSS">ממשק OLED UI</button>
+            <button type="button" class="pro-chip" data-ai-prompt="כתוב מסד נתונים SQLite מהיר עם אינדקסים ו-WAL">מסד SQLite מהיר</button>
+            <button type="button" class="pro-chip" data-ai-prompt="בנה בוט Discord עם Slash Commands ב-discord.py">בוט Discord</button>
+          </div>
+
+          <div id="proAiFeed" class="pro-ai-feed">
+            <div class="pro-ai-msg bot">
+              <div class="mono" style="font-size:10px;color:#a1a1aa;margin-bottom:4px;">REDSINT CODE AI</div>
+              <div>שלום מפעיל. תאר לי מה תרצה לבנות (אתר, API, בוט, סקריפט אוטומציה, שאילתת SQL או תיקון קוד) — ואפיק לך קוד נקי ומוכן לפרודקשן.</div>
+            </div>
+          </div>
+
+          <form id="proAiForm" class="pro-ai-inputbar">
+            <input id="proAiInput" type="text" class="input-field" placeholder="תאר את הקוד או המערכת שתרצה לבנות..." autocomplete="off" required>
+            <button type="submit" id="proAiSendBtn" class="btn-mono-primary" style="padding:11px 24px;">שלח ↵</button>
+          </form>
+        </div>
+
+        <!-- PRO TOOL 2: IP & DOMAIN RECON -->
+        <div id="pt-netrecon" class="pro-tool-panel" hidden>
+          <form id="proNetForm" class="pro-inline-form">
+            <input id="proNetInp" type="text" class="input-field mono" dir="ltr" placeholder="הזן IP או דומיין (לדוגמה: 8.8.8.8 או github.com)" required>
+            <button type="submit" class="btn-mono-primary">🛰️ הפעל Recon</button>
+          </form>
+          <div id="proNetOut" class="pro-out-grid"></div>
+        </div>
+
+        <!-- PRO TOOL 3: USERNAME OSINT -->
+        <div id="pt-userscan" class="pro-tool-panel" hidden>
+          <form id="proUsrForm" class="pro-inline-form">
+            <input id="proUsrInp" type="text" class="input-field mono" dir="ltr" placeholder="הזן שם משתמש לסריקה ב-12 פלטפורמות (לדוגמה: torvalds)" required>
+            <button type="submit" class="btn-mono-primary">🔎 סרוק פרופילים</button>
+          </form>
+          <div id="proUsrSummary" class="mono" style="font-size:12px;color:#a1a1aa;margin:10px 0;"></div>
+          <div id="proUsrOut" class="pro-plat-grid"></div>
+        </div>
+
+        <!-- PRO TOOL 4: IOC & SNOWFLAKE DECODER -->
+        <div id="pt-ioctool" class="pro-tool-panel" hidden>
+          <form id="proIocForm" class="auth-form">
+            <textarea id="proIocInp" rows="4" class="input-field mono" dir="ltr" placeholder="הדבק כאן טקסט גולמי, לוגים או מזהה דיסקורד (Snowflake ID) לחילוץ מיידי של IPs, מיילים, טלפונים ותאריכי יצירה..." required></textarea>
+            <button type="submit" class="btn-mono-primary" style="align-self:flex-start;">⚡ חלץ IOCs ופענח מזהים</button>
+          </form>
+          <div id="proIocOut" class="pro-out-grid" style="margin-top:14px;"></div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <!-- Bottom Navigation removed: All navigation tabs live cleanly in the Top Header -->
@@ -871,6 +957,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast-box" hidden></div>
 
-  <script src="app.js?v=20261203_labs1"></script>
+  <script src="app.js?v=20261203_proai1"></script>
 </body>
 </html>

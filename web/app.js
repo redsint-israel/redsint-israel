@@ -4516,7 +4516,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
         localStorage.setItem('rs_api_base', qsApi.replace(/\/+$/, ''));
       }
       const defaultGhApi = window.location.hostname.endsWith('github.io')
-        ? 'https://packs-bodies-september-continental.trycloudflare.com'
+        ? 'https://draws-wear-publishing-tamil.trycloudflare.com'
         : '';
       const apiBase = (window.REDSINT_API_BASE || localStorage.getItem('rs_api_base') || defaultGhApi).replace(/\/+$/, '');
       if (apiBase && !window.__rsFetchPatched) {
@@ -5071,6 +5071,119 @@ labs\\Start_Discord_Bot.bat</pre>
           `;
         }
       });
+    });
+    // 8. PREMIUM PRO TOOLKIT & REDSINT CODE AI STUDIO
+    const navPro = $('navProToolsBtn');
+    const viewPro = $('viewProTools');
+    const viewHomeEl = $('viewHome');
+    const viewSearchEl = $('viewSearch');
+    if (navPro && viewPro) {
+      navPro.addEventListener('click', () => {
+        if (viewHomeEl) viewHomeEl.hidden = true;
+        if (viewSearchEl) viewSearchEl.hidden = true;
+        viewPro.hidden = false;
+        $$('.top-nav-tab').forEach(t => t.classList.remove('active'));
+        navPro.classList.add('active');
+        const lockBan = $('proLockBanner');
+        if (lockBan) lockBan.hidden = Boolean(State.user && (State.user.is_premium || State.user.is_admin));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      [$('navHomeBtn'), $('navSearchBtn')].forEach(b => {
+        if (b) b.addEventListener('click', () => { viewPro.hidden = true; });
+      });
+    }
+
+    $$('[data-protool]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $$('[data-protool]').forEach(b => b.classList.toggle('active', b === btn));
+        const key = btn.dataset.protool;
+        $$('.pro-tool-panel').forEach(p => { p.hidden = p.id !== 'pt-' + key; });
+      });
+    });
+
+    function formatAiReply(text) {
+      const safe = escHtml(String(text || ''));
+      return safe.replace(/```([a-zA-Z0-9_+-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
+        const id = 'cb_' + Math.random().toString(36).slice(2, 8);
+        return `<div class="pro-code-block"><div class="pro-code-head mono"><span>${lang || 'code'}</span><button type="button" class="pro-chip mono" onclick="navigator.clipboard.writeText(document.getElementById('${id}').textContent);this.textContent='✓ הועתק'">העתק קוד</button></div><pre class="mono" id="${id}">${code}</pre></div>`;
+      }).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+    }
+
+    $$('[data-ai-prompt]').forEach(ch => {
+      ch.addEventListener('click', () => {
+        const inp = $('proAiInput');
+        if (inp) { inp.value = ch.dataset.aiPrompt || ''; inp.focus(); }
+      });
+    });
+
+    $('proAiForm')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const inp = $('proAiInput'), feed = $('proAiFeed'), prov = $('proAiProvider');
+      const prompt = (inp?.value || '').trim();
+      if (!prompt || !feed) return;
+      inp.value = '';
+      feed.insertAdjacentHTML('beforeend', `<div class="pro-ai-msg user">${escHtml(prompt)}</div>`);
+      const waitEl = document.createElement('div');
+      waitEl.className = 'pro-ai-msg bot mono';
+      waitEl.textContent = 'REDSINT CODE AI // GENERATING...';
+      feed.appendChild(waitEl);
+      feed.scrollTop = feed.scrollHeight;
+
+      const r = await api('/api/pro/code_ai', 'POST', { prompt, lang: $('proAiLang')?.value || 'python' });
+      if (r && r.ok && r.reply) {
+        if (prov) prov.textContent = r.provider || 'ONLINE';
+        waitEl.className = 'pro-ai-msg bot';
+        waitEl.innerHTML = `<div class="mono" style="font-size:10px;color:#a1a1aa;margin-bottom:5px;">${escHtml(r.provider || 'REDSINT CODE AI')}</div><div>${formatAiReply(r.reply)}</div>`;
+      } else {
+        waitEl.className = 'pro-ai-msg bot';
+        waitEl.innerHTML = `<div>${escHtml(r?.error || 'נדרש מנוי REDSINT PREMIUM כדי להפעיל את REDSINT CODE AI.')}</div>` +
+          (r?.need_premium ? `<button type="button" class="btn-mono-primary" data-open-checkout="1" style="margin-top:10px;padding:7px 16px;font-size:12px;">שדרג ל-REDSINT PREMIUM</button>` : '');
+      }
+      feed.scrollTop = feed.scrollHeight;
+    });
+
+    $('proNetForm')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const out = $('proNetOut');
+      if (out) out.innerHTML = '<div class="mono" style="color:#a1a1aa;">מריץ GeoIP + SSL + HTTP Headers...</div>';
+      const r = await api('/api/pro/net_recon', 'POST', { target: $('proNetInp')?.value || '' });
+      if (!r || !r.ok) {
+        if (out) out.innerHTML = `<div class="pro-kv">${escHtml(r?.error || 'נדרש מנוי PREMIUM')}</div>`;
+        return;
+      }
+      const g = r.geo || {}, s = r.ssl || {}, h = r.headers || {};
+      if (out) out.innerHTML = `
+        <div class="pro-kv"><small class="mono">TARGET / IP</small><b class="mono">${escHtml(r.target)} → ${escHtml(r.ip || '—')}</b></div>
+        <div class="pro-kv"><small class="mono">REVERSE DNS</small><b class="mono">${escHtml(r.rdns || '—')}</b></div>
+        <div class="pro-kv"><small class="mono">LOCATION / ISP</small><b>${escHtml([g.city, g.country, g.isp].filter(Boolean).join(' · ') || '—')}</b></div>
+        <div class="pro-kv"><small class="mono">SSL CERTIFICATE</small><b class="mono">${escHtml(s.cn ? `${s.cn} (${s.issuer}) · Exp: ${s.not_after}` : '—')}</b></div>
+        ${Object.keys(h).length ? `<div class="pro-kv" style="grid-column:1/-1;"><small class="mono">HTTP HEADERS</small><b class="mono">${escHtml(Object.entries(h).map(([k,v])=>`${k}: ${v}`).join(' | '))}</b></div>` : ''}
+      `;
+    });
+
+    $('proUsrForm')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const out = $('proUsrOut'), sum = $('proUsrSummary');
+      if (sum) sum.textContent = 'סורק 12 פלטפורמות במקביל...';
+      if (out) out.innerHTML = '';
+      const r = await api('/api/pro/username_scan', 'POST', { username: $('proUsrInp')?.value || '' });
+      if (!r || !r.ok) { if (sum) sum.textContent = r?.error || 'נדרש מנוי PREMIUM'; return; }
+      if (sum) sum.textContent = `נמצאו ${r.found_count} פרופילים פעילים עבור @${r.username}`;
+      if (out) out.innerHTML = (r.results || []).map(x => `
+        <a class="pro-plat-card ${x.found ? 'found' : ''}" ${x.found ? `href="${escHtml(x.url)}" target="_blank" rel="noopener"` : ''}>
+          <b>${escHtml(x.platform)}</b>
+          <span class="mono" style="font-size:11px;">${x.found ? 'FOUND ↗' : 'MISS'}</span>
+        </a>`).join('');
+    });
+
+    $('proIocForm')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const out = $('proIocOut');
+      const r = await api('/api/pro/decode_ioc', 'POST', { text: $('proIocInp')?.value || '' });
+      if (!r || !r.ok) { if (out) out.innerHTML = `<div class="pro-kv">${escHtml(r?.error || 'נדרש מנוי PREMIUM')}</div>`; return; }
+      const box = (t, arr) => arr && arr.length ? `<div class="pro-kv"><small class="mono">${t} (${arr.length})</small><b class="mono">${arr.map(escHtml).join('<br>')}</b></div>` : '';
+      const sfHtml = (r.snowflakes || []).length ? `<div class="pro-kv"><small class="mono">DISCORD SNOWFLAKES</small><b class="mono">${r.snowflakes.map(s => `${escHtml(s.id)} → ${escHtml(s.created)}`).join('<br>')}</b></div>` : '';
+      if (out) out.innerHTML = (box('IPv4', r.ips) + box('EMAILS', r.emails) + box('URLS', r.urls) + box('PHONES', r.phones) + sfHtml) || '<div class="pro-kv">לא נמצאו מזהים בטקסט.</div>';
     });
   }
 
