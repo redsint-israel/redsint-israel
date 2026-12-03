@@ -947,14 +947,14 @@
       <div class="modal-header">
         <div class="modal-header-icon" style="background:#0b0b0f;border-color:rgba(255,255,255,.4);color:#ffffff;">◈</div>
         <div>
-          <h3 style="margin:0;">REDSINT PREMIUM // שדרוג ותשלום מאובטח</h3>
-          <div class="mono" style="font-size:10.5px;color:#4ade80;margin-top:2px;">🔒 256-BIT ENCRYPTED CHECKOUT · INSTANT UNLOCK</div>
+          <h3 style="margin:0;">REDSINT PREMIUM // תשלום מאובטח</h3>
+          <div class="mono" style="font-size:10.5px;color:#d4d4d8;margin-top:2px;">🔒 PAYPAL LIVE CHECKOUT · INSTANT PRO UNLOCK</div>
         </div>
         <button class="btn-close-modal" id="closeCheckoutBtn" type="button">✕</button>
       </div>
       <div class="modal-body" style="display:flex;flex-direction:column;gap:14px;">
         <div id="checkoutReasonBanner" class="checkout-reason-banner">
-          פתח את כל 100% הממצאים, סריקות ללא הגבלה, והורדת דוחות מלאים (TXT / CSV / JSON / PNG).
+          פתח את כל 100% הממצאים, סריקות ללא הגבלה, REDSINT CODE AI, והורדת דוחות מלאים (TXT / CSV / JSON / PNG).
         </div>
 
         <div class="plan-selector-grid">
@@ -963,56 +963,46 @@
             <b class="plan-name">PRO OPERATOR</b>
             <div class="plan-price">₪79 <small>/ חודש</small></div>
             <ul class="plan-perks">
-              <li>✓ 100% חשיפת סיסמאות ועוגיות</li>
+              <li>✓ 100% חשיפת ממצאים + 50,000 AI Tokens</li>
               <li>✓ סורקים ללא הגבלה (∞)</li>
               <li>✓ הורדת TXT / CSV / JSON / PNG</li>
             </ul>
           </button>
           <button type="button" class="plan-card" data-plan="elite_lifetime" data-price="249">
-            <span class="plan-tag mono" style="background:#e11d48;color:#fff;">BEST VALUE</span>
+            <span class="plan-tag mono" style="background:#ffffff;color:#000000;font-weight:800;">BEST VALUE</span>
             <b class="plan-name">ELITE LIFETIME</b>
             <div class="plan-price">₪249 <small>/ לתמיד</small></div>
             <ul class="plan-perks">
-              <li>✓ גישה לצמיתות לכל המאגרים</li>
-              <li>✓ מנוע Deep Recon מלא</li>
+              <li>✓ גישה לצמיתות + 250,000 AI Tokens</li>
+              <li>✓ מנוע Deep Recon וכלים PRO מלאים</li>
               <li>✓ ייצוא טבלאות וגרפים מלאים</li>
             </ul>
           </button>
         </div>
 
         <div class="pay-method-tabs">
-          <button type="button" class="pay-tab active" data-paymethod="card">💳 כרטיס אשראי</button>
+          <button type="button" class="pay-tab active" data-paymethod="paypal">💳 PayPal / אשראי (מיידי)</button>
           <button type="button" class="pay-tab" data-paymethod="bit">📱 Bit / PayBox</button>
           <button type="button" class="pay-tab" data-paymethod="crypto">₿ קריפטו USDT</button>
         </div>
 
-        <form id="checkoutCardForm" class="auth-form">
-          <label class="form-label">
-            <span>שם בעל הכרטיס</span>
-            <input id="coHolder" type="text" class="input-field" placeholder="ישראל ישראלי" required>
-          </label>
-          <label class="form-label">
-            <span>מספר כרטיס אשראי</span>
-            <input id="coCardNum" type="text" class="input-field mono" placeholder="4580 0000 0000 0000" maxlength="19" dir="ltr" required>
-          </label>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            <label class="form-label">
-              <span>תוקף (MM/YY)</span>
-              <input id="coExpiry" type="text" class="input-field mono" placeholder="12/28" maxlength="5" dir="ltr" required>
-            </label>
-            <label class="form-label">
-              <span>CVV</span>
-              <input id="coCvv" type="password" class="input-field mono" placeholder="123" maxlength="4" dir="ltr" required>
-            </label>
+        <div id="checkoutPaypalBox" class="auth-form">
+          <div id="paypalAuthNotice" style="display:none;padding:12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.18);font-size:13px;line-height:1.6;text-align:center;">
+            יש להתחבר לחשבון לפני התשלום כדי שהמנוי ייפתח אוטומטית בחשבונך.
+            <div style="margin-top:10px;">
+              <button type="button" id="paypalLoginFirstBtn" class="btn-mono-primary" style="width:100%;justify-content:center;">התחבר עכשיו להמשך תשלום</button>
+            </div>
           </div>
+          <div id="paypalSummaryLine" class="mono" style="font-size:12px;color:#d4d4d8;text-align:center;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);">
+            תשלום מאובטח דרך PayPal (תומך בכרטיסי אשראי ישראליים) — סה״כ: <b style="color:#fff;" id="paypalAmountLabel">₪79</b> · פתיחה מיידית
+          </div>
+          <div id="paypalButtonsContainer" style="min-height:92px;margin-top:4px;"></div>
+          <div id="paypalStatusMsg" class="mono" style="font-size:11.5px;color:#a1a1aa;text-align:center;"></div>
           <div id="checkoutErr" class="feedback-msg error" hidden></div>
-          <button type="submit" class="btn-redsint-search" style="width:100%;">
-            <span class="rs-btn-main" id="coSubmitLabel">🔒 שלח בקשת שדרוג (₪79) לאישור אדמין</span>
-          </button>
-        </form>
+        </div>
 
         <div id="checkoutAltBox" class="auth-form" hidden>
-          <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);font-size:13px;line-height:1.6;">
+          <div style="padding:12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);font-size:13px;line-height:1.6;">
             <b style="color:#fff;">העברה מאובטחת (באימות אדמין):</b><br>
             לאחר ביצוע ההעברה לחץ לשליחת בקשת השדרוג — האדמין יאשר ויפעיל את מנוי הפרימיום בחשבונך.
           </div>

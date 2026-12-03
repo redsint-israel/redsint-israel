@@ -178,6 +178,9 @@
       m.style.display = 'flex';
       m.style.zIndex = '9900';
       document.body.style.overflow = 'hidden';
+      if (typeof window._rsMountPayPalButtons === 'function') {
+        window._rsMountPayPalButtons();
+      }
     }
   }
   window.rsOpenCheckout = openCheckoutModal;
@@ -4299,16 +4302,23 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
       });
     }
 
-    // Checkout Modal Controls
+    // Checkout Modal Controls (PayPal Live Orders API v2 + Manual Bit/Crypto)
     const coModal = $('checkoutModal');
     const closeCoBtn = $('closeCheckoutBtn');
-    const coForm = $('checkoutCardForm');
+    const coPaypalBox = $('checkoutPaypalBox');
     const coAltBox = $('checkoutAltBox');
     const coErr = $('checkoutErr');
-    const coSubmitLabel = $('coSubmitLabel');
+    const ppContainer = $('paypalButtonsContainer');
+    const ppStatus = $('paypalStatusMsg');
+    const ppAmountLabel = $('paypalAmountLabel');
+    const ppAuthNotice = $('paypalAuthNotice');
+    const ppLoginBtn = $('paypalLoginFirstBtn');
     let selectedPlan = 'pro_monthly';
     let selectedPrice = 79;
-    let selectedPayMethod = 'card';
+    let selectedPayMethod = 'paypal';
+    let ppSdkLoaded = false;
+    let ppSdkLoading = null;
+    let ppButtonsMounted = false;
 
     if (closeCoBtn && coModal) {
       const closeCo = () => {
@@ -4322,12 +4332,121 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
       });
     }
 
+    if (ppLoginBtn) {
+      ppLoginBtn.addEventListener('click', () => {
+        if (coModal) { coModal.hidden = true; coModal.style.display = 'none'; document.body.style.overflow = ''; }
+        if (typeof openAuthModal === 'function') openAuthModal('login');
+      });
+    }
+
+    function showCoError(msg) {
+      if (!coErr) return;
+      coErr.textContent = msg || 'שגיאה בתשלום';
+      coErr.hidden = false;
+    }
+
+    async function ensurePayPalSdk() {
+      if (ppSdkLoaded && window.paypal && window.paypal.Buttons) return true;
+      if (ppSdkLoading) return ppSdkLoading;
+      ppSdkLoading = (async () => {
+        const cfg = await api('/api/paypal/config');
+        if (!cfg || !cfg.enabled || !cfg.client_id) {
+          if (ppStatus) ppStatus.textContent = 'PayPal לא מוגדר כרגע בשרת — בחר Bit / PayBox.';
+          return false;
+        }
+        return await new Promise(resolve => {
+          const s = document.createElement('script');
+          const cur = encodeURIComponent(cfg.currency || 'ILS');
+          s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(cfg.client_id)}&currency=${cur}&intent=capture&locale=he_IL`;
+          s.async = true;
+          s.onload = () => { ppSdkLoaded = true; resolve(true); };
+          s.onerror = () => {
+            if (ppStatus) ppStatus.textContent = 'לא ניתן לטעון את PayPal SDK (בדוק חיבור אינטרנט / חוסם פרסומות).';
+            resolve(false);
+          };
+          document.head.appendChild(s);
+        });
+      })();
+      return ppSdkLoading;
+    }
+
+    async function mountPayPalButtons() {
+      if (!ppContainer) return;
+      if (coErr) coErr.hidden = true;
+      if (ppAmountLabel) ppAmountLabel.textContent = `₪${selectedPrice}`;
+
+      const loggedIn = Boolean(State.user);
+      if (ppAuthNotice) ppAuthNotice.style.display = loggedIn ? 'none' : 'block';
+      ppContainer.style.display = loggedIn ? 'block' : 'none';
+      if (!loggedIn) {
+        if (ppStatus) ppStatus.textContent = '';
+        return;
+      }
+      if (ppButtonsMounted && ppContainer.childElementCount > 0) return;
+
+      if (ppStatus) ppStatus.textContent = 'טוען כפתורי תשלום מאובטחים של PayPal...';
+      const ok = await ensurePayPalSdk();
+      if (!ok || !window.paypal || !window.paypal.Buttons) return;
+
+      ppContainer.innerHTML = '';
+      ppButtonsMounted = true;
+      if (ppStatus) ppStatus.textContent = 'מאובטח ע״י PayPal Checkout · פתיחה אוטומטית מיידית';
+
+      window.paypal.Buttons({
+        style: {
+          layout: 'vertical',
+          color: 'white',
+          shape: 'rect',
+          label: 'pay',
+          height: 44,
+        },
+        createOrder: async () => {
+          if (coErr) coErr.hidden = true;
+          if (ppStatus) ppStatus.textContent = 'יוצר הזמנה מאובטחת מול PayPal...';
+          const res = await api('/api/paypal/create_order', 'POST', { plan: selectedPlan });
+          if (!res || !res.ok || !res.order_id) {
+            const msg = (res && res.error) || 'שגיאה ביצירת הזמנת PayPal';
+            showCoError(msg);
+            if (ppStatus) ppStatus.textContent = '';
+            throw new Error(msg);
+          }
+          if (ppStatus) ppStatus.textContent = 'השלם את התשלום בחלון PayPal...';
+          return res.order_id;
+        },
+        onApprove: async (data) => {
+          if (ppStatus) ppStatus.textContent = 'מאמת חיוב מול שרתי PayPal ופותח את ה-PRO...';
+          const res = await api('/api/paypal/capture_order', 'POST', { order_id: data.orderID });
+          if (!res || !res.ok) {
+            showCoError((res && res.error) || 'אימות התשלום נכשל');
+            if (ppStatus) ppStatus.textContent = '';
+            return;
+          }
+          if (res.user) updateAuthUI(res.user);
+          if (coModal) { coModal.hidden = true; coModal.style.display = 'none'; document.body.style.overflow = ''; }
+          if (ppStatus) ppStatus.textContent = '';
+          toast(`👑 ${res.message}`, 5000);
+          if (State.q && State.q.trim()) {
+            performSearch(true);
+          }
+        },
+        onCancel: () => {
+          if (ppStatus) ppStatus.textContent = 'התשלום בוטל — ניתן לנסות שוב בכל עת.';
+        },
+        onError: (err) => {
+          showCoError('שגיאה בתקשורת עם PayPal — נסה שוב או בדוק שאין חוסם חלונות קופצים.');
+          if (ppStatus) ppStatus.textContent = '';
+          console.error('[PayPal]', err);
+        },
+      }).render('#paypalButtonsContainer');
+    }
+    window._rsMountPayPalButtons = mountPayPalButtons;
+
     $$('[data-plan]').forEach(card => {
       card.addEventListener('click', () => {
         $$('[data-plan]').forEach(c => c.classList.toggle('active', c === card));
         selectedPlan = card.dataset.plan;
         selectedPrice = Number(card.dataset.price || 79);
-        if (coSubmitLabel) coSubmitLabel.textContent = `🔒 שלם ₪${selectedPrice} ושדרג מיידית`;
+        if (ppAmountLabel) ppAmountLabel.textContent = `₪${selectedPrice}`;
       });
     });
 
@@ -4335,38 +4454,24 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
       tab.addEventListener('click', () => {
         $$('[data-paymethod]').forEach(t => t.classList.toggle('active', t === tab));
         selectedPayMethod = tab.dataset.paymethod;
-        if (coForm) coForm.hidden = selectedPayMethod !== 'card';
-        if (coAltBox) coAltBox.hidden = selectedPayMethod === 'card';
+        if (coPaypalBox) coPaypalBox.hidden = selectedPayMethod !== 'paypal';
+        if (coAltBox) coAltBox.hidden = selectedPayMethod === 'paypal';
+        if (selectedPayMethod === 'paypal') mountPayPalButtons();
       });
     });
-
-    const coCardNum = $('coCardNum');
-    if (coCardNum) {
-      coCardNum.addEventListener('input', e => {
-        const d = e.target.value.replace(/\D/g, '').slice(0, 16);
-        e.target.value = d.replace(/(.{4})/g, '$1 ').trim();
-      });
-    }
-    const coExpiry = $('coExpiry');
-    if (coExpiry) {
-      coExpiry.addEventListener('input', e => {
-        const d = e.target.value.replace(/\D/g, '').slice(0, 4);
-        e.target.value = d.length > 2 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
-      });
-    }
 
     async function completeCheckout(payload) {
       if (coErr) coErr.hidden = true;
       const res = await api('/api/checkout', 'POST', payload);
       if (!res.ok) {
-        if (coErr) { coErr.textContent = res.error || 'התשלום נדחה'; coErr.hidden = false; }
+        showCoError(res.error || 'התשלום נדחה');
         return;
       }
       if (res.pending) {
         const rb = $('checkoutReasonBanner');
         if (rb) {
-          rb.style.borderColor = '#f59e0b';
-          rb.style.color = '#fde68a';
+          rb.style.borderColor = '#ffffff';
+          rb.style.color = '#ffffff';
           rb.innerHTML = `<b>⏳ הזמנה ${escHtml(res.order_id)} ממתינה לאימות תשלום!</b><br>${escHtml(res.message)}<br>פנה בדיסקורד עם מספר ההזמנה או המתן לאישור האדמין.`;
         }
         toast(`⏳ הזמנה ${res.order_id} נפתחה וממתינה לאישור אדמין`, 4500);
@@ -4378,20 +4483,6 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
       if (State.q && State.q.trim()) {
         performSearch(true);
       }
-    }
-
-    if (coForm) {
-      coForm.addEventListener('submit', e => {
-        e.preventDefault();
-        completeCheckout({
-          plan: selectedPlan,
-          method: 'card',
-          holder: $('coHolder')?.value || '',
-          card_number: $('coCardNum')?.value || '',
-          expiry: $('coExpiry')?.value || '',
-          cvv: $('coCvv')?.value || '',
-        });
-      });
     }
 
     const coAltConfirmBtn = $('coAltConfirmBtn');
@@ -4516,7 +4607,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
         localStorage.setItem('rs_api_base', qsApi.replace(/\/+$/, ''));
       }
       const defaultGhApi = window.location.hostname.endsWith('github.io')
-        ? 'https://delivery-casino-stop-lopez.trycloudflare.com'
+        ? 'https://socket-newspapers-allows-occasions.trycloudflare.com'
         : '';
       const apiBase = (window.REDSINT_API_BASE || localStorage.getItem('rs_api_base') || defaultGhApi).replace(/\/+$/, '');
       if (apiBase && !window.__rsFetchPatched) {
