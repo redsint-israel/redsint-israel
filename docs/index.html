@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261203_legal1">
+  <link rel="stylesheet" href="style.css?v=20261203_v6">
 </head>
 <body class="oled-theme">
   <!-- 60fps GPU Monochrome Cursor Aura -->
@@ -39,8 +39,8 @@
     <div class="cyber-grid"></div>
   </div>
 
-  <!-- Brand-New Clean Top Navigation Header (All Tabs On Top) -->
-  <header class="topbar topbar-v2">
+  <!-- Floating Pill Glassmorphic Top Navigation Header (v6.0) -->
+  <header class="topbar topbar-v2 topbar-v6">
     <div class="topbar-inner topbar-v2-inner">
       <div class="brand" id="brandHomeTrigger" style="cursor:pointer;">
         <div class="brand-mono-mark">
@@ -88,57 +88,87 @@
     <!-- VIEW 1: FULL LANDING PAGE / HOME SHOWCASE (WITH SCROLL ANIMATIONS)  -->
     <!-- =================================================================== -->
     <div id="viewHome" class="site-view">
-      <!-- Centerpiece Animated Orbital Logo Showcase (Real Server Logo + Real Live Stats) -->
-      <section class="orbital-showcase">
-        <div class="orbital-stage-wrap">
-          <canvas id="orbitalLogoCanvas" width="1040" height="560"></canvas>
+      <!-- =============================================================== -->
+      <!-- HERO v6.0: EDITORIAL SPLIT-HERO + INSTANT SEARCH + 3D STAGE     -->
+      <!-- =============================================================== -->
+      <section class="hero-v6-section">
+        <div class="hero-v6-grid">
+          <!-- Right Column: Editorial Headline, Instant Search & Live KPIs -->
+          <div class="hero-v6-copy">
+            <div class="hero-v6-pill mono">
+              <span class="dot-live"></span>
+              <span>REDSINT OS v6.0 // ZERO-TRUST INTELLIGENCE</span>
+            </div>
 
-          <!-- Real Server Logo Floating in the Exact Center of the 3D Orbitals -->
-          <div class="orbital-center-logo">
-            <img id="orbitalServerLogo" src="logo.png" alt="REDSINT ISRAEL" class="server-logo-mono-big" onerror="this.src='logo.svg'">
-          </div>
+            <h1 class="hero-v6-title">
+              מודיעין סייבר.<br>
+              <span class="hero-v6-dim">בדיוק כירורגי.</span>
+            </h1>
 
-          <!-- Real Live Server Stats Callouts -->
-          <div class="orb-callout orb-c-tl">
-            <div class="orb-big mono" id="statRecordsBig">58.1M</div>
-            <div class="orb-sub">רשומות מאונדקסות <span class="orb-live-dot"></span> Live</div>
-            <div class="orb-dim mono"><span id="statDbCount">12</span> מאגרים פעילים בשרת</div>
-          </div>
+            <p class="hero-v6-desc">
+              פלטפורמת חקירה רב-שכבתית המאחדת <b>58.1 מיליון רשומות</b>, גרף קשרים אינטראקטיבי 2200×1400, הצלבת פלטפורמות, כלי PRO &amp; AI וייצוא ZIP מלא למחשב — בממשק OLED שחור-לבן מהיר במיוחד.
+            </p>
 
-          <div class="orb-callout orb-c-tr">
-            <div class="orb-row-ic">
-              <span class="orb-mini-ring">◈</span>
-              <div>
-                <div class="orb-stat-line"><b id="statDiscordMembers">—</b> חברים בשרת הדיסקורד</div>
-                <div class="orb-dim"><span id="statDiscordOnline">—</span> מחוברים כרגע · <span id="statDiscordName">REDSINT ISRAEL</span></div>
+            <!-- Instant Hero Quick-Search Bar -->
+            <form id="heroQuickSearchForm" class="hero-v6-search">
+              <span class="mono" style="color:#a1a1aa;font-size:15px;">⌕</span>
+              <input id="heroQuickSearchInput" type="search" dir="auto" autocomplete="off" placeholder="הזן Snowflake ID, אימייל, שם משתמש או טלפון והקש Enter...">
+              <button type="submit" class="btn-mono-primary" style="padding:10px 22px;font-size:13.5px;">REDSINT SEARCH ↵</button>
+            </form>
+
+            <!-- Action CTAs -->
+            <div class="hero-v6-ctas">
+              <button type="button" id="heroGoSearchBtn" class="btn-mono-primary">
+                <span>🔍 פתח מסוף חיפוש מלא</span>
+              </button>
+              <button type="button" class="btn-mono-ghost" onclick="document.getElementById('navProToolsBtn')?.click()">
+                <span>🤖 כלי PRO &amp; AI</span>
+              </button>
+              <a href="https://discord.gg/Nzg8QSFUyd" target="_blank" rel="noopener noreferrer" class="btn-mono-ghost">
+                <span>💬 דיסקורד רשמי</span>
+              </a>
+            </div>
+
+            <!-- 3 Crisp Monochrome KPI Tiles -->
+            <div class="hero-v6-kpis">
+              <div class="hv6-kpi">
+                <span class="hv6-kpi-val mono" id="statRecordsBig">58.1M</span>
+                <span class="hv6-kpi-lbl">רשומות מאונדקסות · <b id="statDbCount">12</b> מאגרים</span>
+              </div>
+              <div class="hv6-kpi">
+                <span class="hv6-kpi-val mono" id="statRegUsers">—</span>
+                <span class="hv6-kpi-lbl">מפעילים רשומים באתר</span>
+              </div>
+              <div class="hv6-kpi">
+                <span class="hv6-kpi-val mono" id="statTotalScans">—</span>
+                <span class="hv6-kpi-lbl">סריקות עומק בזמן אמת</span>
               </div>
             </div>
           </div>
 
-          <div class="orb-callout orb-c-bl">
-            <div class="orb-row-ic">
-              <span class="orb-mini-ring">⌘</span>
-              <div>
-                <div class="orb-stat-line"><b id="statRegUsers">—</b> מפעילים רשומים באתר</div>
-                <div class="orb-dim"><span id="statTotalScans">—</span> סריקות עומק בוצעו בזמן אמת</div>
+          <!-- Left Column: Glass 3D Holographic Orbital Logo Showcase -->
+          <div class="hero-v6-stage-card">
+            <div class="hv6-stage-head mono">
+              <span>◈ <span id="statDiscordName">REDSINT ISRAEL</span> // LIVE NODE</span>
+              <span class="hv6-stage-live"><i class="dot-live"></i> <b id="statDiscordOnline">—</b> ONLINE · <b id="statDiscordMembers">—</b> MEMBERS</span>
+            </div>
+
+            <div class="orbital-stage-wrap hv6-orbital-wrap">
+              <canvas id="orbitalLogoCanvas" width="640" height="440"></canvas>
+              <div class="orbital-center-logo hv6-center-logo">
+                <img id="orbitalServerLogo" src="logo.png" alt="REDSINT ISRAEL" class="server-logo-mono-big" onerror="this.src='logo.svg'">
               </div>
+              <div class="graph-hud-reticles"><i class="r-tl"></i><i class="r-tr"></i><i class="r-bl"></i><i class="r-br"></i></div>
+            </div>
+
+            <div class="hv6-stage-foot mono">
+              <span>ENGINE: 60FPS OLED</span>
+              <span>•</span>
+              <span>OAUTH2 + IP-GUARD</span>
+              <span>•</span>
+              <span>⌘K PALETTE</span>
             </div>
           </div>
-
-          <div class="orb-callout orb-c-bc">
-            <div class="orb-big mono" style="font-size:34px;">REDSINT ISRAEL</div>
-            <div class="orb-dim">מערכת מודיעין סייבר, הצלבת זהויות וניתוח קשרים מתקדם</div>
-          </div>
-        </div>
-
-        <!-- Primary Action Buttons -->
-        <div class="hero-cta-row">
-          <button type="button" id="heroGoSearchBtn" class="btn-mono-primary">
-            <span>🔍 כניסה למנוע החיפוש (REDSINT SEARCH)</span>
-          </button>
-          <a href="https://discord.gg/Nzg8QSFUyd" target="_blank" rel="noopener noreferrer" class="btn-mono-ghost">
-            <span>💬 הצטרף לשרת הדיסקורד הרשמי</span>
-          </a>
         </div>
       </section>
 
@@ -176,44 +206,80 @@
         </div>
       </div>
 
-      <!-- SCROLL-REVEAL SECTION 1: FULL SYSTEM EXPLANATION -->
+      <!-- SCROLL-REVEAL SECTION 1: ASYMMETRIC 12-COL BENTO ARCHITECTURE -->
       <section class="land-section scroll-reveal">
         <div class="land-head">
-          <span class="land-kicker mono">01 // SYSTEM ARCHITECTURE</span>
-          <h2 class="land-title">מה המערכת של REDSINT ISRAEL יודעת לעשות?</h2>
-          <p class="land-sub">פלטפורמת חקירת סייבר אחודה המשלבת שליפה חיה, הצלבת מאגרים מקומיים, מיפוי גרפי רב-שכבתי וייצוא מלא למחשב.</p>
+          <span class="land-kicker mono">01 // BENTO ARCHITECTURE</span>
+          <h2 class="land-title">כל כלי התחקור במערכת אחת חדה</h2>
+          <p class="land-sub">ארכיטקטורה מודולרית אחודה המשלבת מיפוי גרפי רב-שכבתי, אבטחת Zero-Trust, הצלבת סיסמאות וייצוא מלא בלחיצה.</p>
         </div>
 
-        <div class="land-grid-3">
-          <article class="land-card scroll-reveal">
-            <div class="land-ic mono">01</div>
-            <h3>גרף קשרים רב-שכבתי (2200×1400)</h3>
-            <p>ממפה אוטומטית את היעד המרכזי מול מחשבים נגועים, כתובות IP, HWID, טלפונים, אימיילים, פלטפורמות וסיסמאות משותפות — עם 4 פריסות תצוגה ומיני-מפה חיה.</p>
+        <div class="bento-grid-v6">
+          <!-- Wide 7-col Card: Multi-Hop Graph with Live SVG Visual -->
+          <article class="bento-card bento-span-7 scroll-reveal">
+            <div class="bento-top mono"><span>01 // LINK-ANALYSIS ENGINE</span><span class="bento-tag">2200×1400 · 60FPS</span></div>
+            <h3>גרף קשרים רב-שכבתי עם Focus Neighborhood</h3>
+            <p>ממפה אוטומטית את היעד המרכזי מול מחשבים, כתובות IP, HWID, טלפונים, אימיילים, פלטפורמות וסיסמאות משותפות — עם 4 תצורות וזרמי מידע מונפשים.</p>
+            <div class="bento-visual-graph">
+              <svg viewBox="0 0 420 110" width="100%" height="110" fill="none">
+                <line x1="210" y1="55" x2="70" y2="26" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 4"/>
+                <line x1="210" y1="55" x2="70" y2="86" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 4"/>
+                <line x1="210" y1="55" x2="350" y2="26" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 4"/>
+                <line x1="210" y1="55" x2="350" y2="86" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 4"/>
+                <circle cx="210" cy="55" r="14" fill="#ffffff"/><circle cx="210" cy="55" r="22" stroke="rgba(255,255,255,.3)"/>
+                <circle cx="70" cy="26" r="7" fill="#08080c" stroke="#fff" stroke-width="1.5"/>
+                <circle cx="70" cy="86" r="7" fill="#08080c" stroke="#fff" stroke-width="1.5"/>
+                <circle cx="350" cy="26" r="7" fill="#08080c" stroke="#fff" stroke-width="1.5"/>
+                <circle cx="350" cy="86" r="7" fill="#08080c" stroke="#fff" stroke-width="1.5"/>
+                <text x="70" y="14" fill="#a1a1aa" font-size="9" text-anchor="middle" font-family="JetBrains Mono">HOST / IP</text>
+                <text x="70" y="104" fill="#a1a1aa" font-size="9" text-anchor="middle" font-family="JetBrains Mono">COOKIES</text>
+                <text x="350" y="14" fill="#a1a1aa" font-size="9" text-anchor="middle" font-family="JetBrains Mono">PLATFORMS</text>
+                <text x="350" y="104" fill="#a1a1aa" font-size="9" text-anchor="middle" font-family="JetBrains Mono">REUSE HUB</text>
+              </svg>
+            </div>
           </article>
-          <article class="land-card scroll-reveal">
-            <div class="land-ic mono">02</div>
-            <h3>פלטפורמות והתחברויות מקובצות</h3>
-            <p>כל פרטי ההתחברות, הסיסמאות הגלויות, עוגיות הסשן (Cookies), אותות ה-Signals וההצלבות בין אתרים מוצגים מסודר אחד ליד השני בצמוד לכל פלטפורמה.</p>
+
+          <!-- 5-col Card: Zero-Trust Security -->
+          <article class="bento-card bento-span-5 scroll-reveal">
+            <div class="bento-top mono"><span>02 // ZERO-TRUST SHIELD</span><span class="bento-tag">HARDENED</span></div>
+            <h3>אבטחה קשיחה, זיהוי IP ו-Discord OAuth2</h3>
+            <p>אימות חד-פעמי ב-OAuth2, זיהוי כניסות מ-IP חשוד עם קישור אישור למייל, הצפנת PBKDF2-SHA256 וכותרות HSTS מלאות.</p>
+            <div class="bento-pills mono">
+              <span>PBKDF2 120K</span><span>IP-GUARD</span><span>OAUTH2 NONCE</span><span>HSTS</span><span>RATE-LIMIT</span>
+            </div>
           </article>
-          <article class="land-card scroll-reveal">
-            <div class="land-ic mono">03</div>
-            <h3>מנוע REDSINT DEEP ENGINE</h3>
-            <p>בנוסף לסריקה החיה, המנוע הפנימי מפענח Snowflake בינארי, מבצע הצלבה מקבילית במאגרים המקומיים ומאתר יעדים רגישים (קריפטו, בנקים, .gov.il).</p>
+
+          <!-- 4-col Card: 32-File ZIP Export -->
+          <article class="bento-card bento-span-4 scroll-reveal">
+            <div class="bento-top mono"><span>03 // ZIP ARCHIVER</span><span class="bento-tag">32 FILES</span></div>
+            <h3>ארכיון ZIP מסודר למחשב</h3>
+            <p>הורדה בלחיצה אחת של כל התיק מחולק לתיקיות לפי פלטפורמות, CSV ל-Excel וגיבוי JSON.</p>
+            <div class="bento-tree mono" dir="ltr">
+              <div>├── 00_SUMMARY.txt</div>
+              <div>├── 01_ALL_PLATFORMS_GROUPED.txt</div>
+              <div>├── 02_BY_PLATFORM/</div>
+              <div>└── 03_TABLES_EXPORT.csv</div>
+            </div>
           </article>
-          <article class="land-card scroll-reveal">
-            <div class="land-ic mono">04</div>
-            <h3>טלמטריית מחשבים ועץ קבצים</h3>
-            <p>חשיפת מזהי חומרה (HWID), כתובות IP, אפליקציות מותקנות, חשבונות דיסקורד נוספים על אותו מחשב ועץ קבצים מפורט.</p>
+
+          <!-- 4-col Card: Grouped Platforms & Reuse -->
+          <article class="bento-card bento-span-4 scroll-reveal">
+            <div class="bento-top mono"><span>04 // CORRELATION</span><span class="bento-tag">MULTI-HOP</span></div>
+            <h3>פלטפורמות והצלבת סיסמאות</h3>
+            <p>התחברויות, סיסמאות, Cookies ואותות Signals מקובצים בצמוד לכל אתר עם סימון מיחזור סיסמאות.</p>
+            <div class="bento-pills mono">
+              <span>STEAM</span><span>DISCORD</span><span>GMAIL</span><span>🔁 REUSE</span>
+            </div>
           </article>
-          <article class="land-card scroll-reveal">
-            <div class="land-ic mono">05</div>
-            <h3>הורדת ארכיון ZIP מסודר למחשב</h3>
-            <p>בלחיצה אחת מקבלים קובץ ZIP שלם המחולק לתיקיות לפי פלטפורמות, טבלאות CSV ל-Excel, דוח HTML מלא וגיבוי JSON גולמי.</p>
-          </article>
-          <article class="land-card scroll-reveal">
-            <div class="land-ic mono">06</div>
-            <h3>אבטחה 100%, Discord OAuth2 ולוגים</h3>
-            <p>התחברות מאובטחת דרך דיסקורד או חשבון מוצפן PBKDF2, הגנת Rate-Limit, כותרות אבטחה מלאות ויומן ביקורת חי לפאנל האדמין.</p>
+
+          <!-- 4-col Card: PRO Toolkit & Code AI -->
+          <article class="bento-card bento-span-4 scroll-reveal">
+            <div class="bento-top mono"><span>05 // PRO &amp; AI STUDIO</span><span class="bento-tag">TOKEN METER</span></div>
+            <h3>REDSINT CODE AI וכלי OSINT</h3>
+            <p>מנוע קוד עם מדידת טוקנים כמו Claude, סורק 12 פלטפורמות, GeoIP/SSL ומפענח Snowflake.</p>
+            <div class="bento-pills mono">
+              <span>CODE AI</span><span>SSL RECON</span><span>USER SCAN</span><span>IOC</span>
+            </div>
           </article>
         </div>
       </section>
@@ -1056,6 +1122,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast-box" hidden></div>
 
-  <script src="app.js?v=20261203_legal1"></script>
+  <script src="app.js?v=20261203_v6"></script>
 </body>
 </html>

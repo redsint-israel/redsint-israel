@@ -5243,7 +5243,7 @@ labs\\Start_Discord_Bot.bat</pre>
         tx = e.clientX; ty = e.clientY;
         aura.classList.add('is-active');
         if (!running) { running = true; requestAnimationFrame(stepAura); }
-        const card = e.target.closest?.('.land-card, .lab-card, .land-tier-card, .deck-mode-card, .land-step, .faq-item');
+        const card = e.target.closest?.('.bento-card, .land-card, .lab-card, .land-tier-card, .deck-mode-card, .land-step, .faq-item');
         if (card) {
           const r = card.getBoundingClientRect();
           card.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(1)}px`);
@@ -5352,6 +5352,22 @@ labs\\Start_Discord_Bot.bat</pre>
       });
       if (out) out.textContent = r?.message || r?.error || 'הבקשה נשלחה.';
       if (r?.ok) { $('optIdent').value = ''; $('optReason').value = ''; }
+    });
+
+    // 12. HERO v6.0 INSTANT QUICK-SEARCH BAR
+    $('heroQuickSearchForm')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const q = ($('heroQuickSearchInput')?.value || '').trim();
+      $('navSearchBtn')?.click();
+      setTimeout(() => {
+        const sInp = $('searchInput');
+        if (sInp && q) {
+          sInp.value = q;
+          $('executeSearchBtn')?.click();
+        } else if (sInp) {
+          sInp.focus();
+        }
+      }, 80);
     });
   }
 
