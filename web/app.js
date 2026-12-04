@@ -105,7 +105,7 @@
     try {
       document.execCommand('copy');
       toast(`הועתק ללוח: ${label || text}`);
-    } catch {}
+    } catch { }
     document.body.removeChild(el);
   }
 
@@ -250,7 +250,7 @@
         State.token = data.token;
         localStorage.setItem('rs_web_token', data.token);
       }
-    } catch (_) {}
+    } catch (_) { }
     window.location.href = window.location.pathname + '?r=' + Date.now();
   }
 
@@ -706,13 +706,13 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
 
     const totalFindings = r
       ? (r.signals?.length || 0) +
-        (r.applications?.length || 0) +
-        (r.linked_phones?.length || 0) +
-        (r.linked_emails?.length || 0) +
-        (r.victims?.length || 0) +
-        (r.breaches?.length || 0) +
-        (r.raw_records?.length || 0) +
-        (r.user || r.id ? 1 : 0)
+      (r.applications?.length || 0) +
+      (r.linked_phones?.length || 0) +
+      (r.linked_emails?.length || 0) +
+      (r.victims?.length || 0) +
+      (r.breaches?.length || 0) +
+      (r.raw_records?.length || 0) +
+      (r.user || r.id ? 1 : 0)
       : 0;
 
     if (resultsMeta) {
@@ -1354,21 +1354,21 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
     // Dataset 6: Cookies & Sessions
     const cookieTableRows = cookieItems.length
       ? cookieItems.map(c => ({
-          domain: c.domain || c.cookie_domain || '—',
-          name: c.name || '—',
-          status: c.status === 'expired' ? 'פג תוקף' : '🟢 פעיל / תקף',
-          secure: c.secure ? '🔒 HTTPS' : 'HTTP',
-          expires: c.expires_at ? String(c.expires_at).slice(0, 10) : (c.session ? 'Session' : '—'),
-          source: c.source_path || 'Browser Cookies',
-        }))
+        domain: c.domain || c.cookie_domain || '—',
+        name: c.name || '—',
+        status: c.status === 'expired' ? 'פג תוקף' : '🟢 פעיל / תקף',
+        secure: c.secure ? '🔒 HTTPS' : 'HTTP',
+        expires: c.expires_at ? String(c.expires_at).slice(0, 10) : (c.session ? 'Session' : '—'),
+        source: c.source_path || 'Browser Cookies',
+      }))
       : cookieDomains.map(cd => ({
-          domain: cd.domain,
-          name: (cd.names || []).join(', ') || `${cd.count} עוגיות`,
-          status: cd.active > 0 ? `🟢 ${cd.active} פעילים` : 'פג תוקף',
-          secure: '—',
-          expires: `${cd.count} סה"כ`,
-          source: cd.source_path || 'Browser Cookies',
-        }));
+        domain: cd.domain,
+        name: (cd.names || []).join(', ') || `${cd.count} עוגיות`,
+        status: cd.active > 0 ? `🟢 ${cd.active} פעילים` : 'פג תוקף',
+        secure: '—',
+        expires: `${cd.count} סה"כ`,
+        source: cd.source_path || 'Browser Cookies',
+      }));
 
     // Dataset 7: Phones, Emails, Registry & Servers
     const commsTableRows = [
@@ -1699,9 +1699,9 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
             ${q ? `<button type="button" class="osint-btn amber" data-clear-tf="1">✕ נקה סינון צומת ("${escHtml(tableFilterText)}")</button>` : ''}
             <button type="button" class="osint-btn green" data-export-csv="1">📥 ייצא טבלה ל-Excel (CSV)</button>
             ${isModal
-              ? `<button type="button" class="osint-btn" data-close-modal="1" style="background:rgba(239,68,68,.25);border-color:#ef4444;color:#fca5a5;">✕ סגור חלון</button>`
-              : `<button type="button" class="osint-btn" data-open-modal="1">⛶ פתח טבלה במסך מלא</button>`
-            }
+          ? `<button type="button" class="osint-btn" data-close-modal="1" style="background:rgba(239,68,68,.25);border-color:#ef4444;color:#fca5a5;">✕ סגור חלון</button>`
+          : `<button type="button" class="osint-btn" data-open-modal="1">⛶ פתח טבלה במסך מלא</button>`
+        }
           </div>
         </div>
 
@@ -1738,22 +1738,22 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
                   </td>
                 </tr>
               ` : rows.map((row, idx) => {
-                const copyPrimary = row.password || row.account_id || row.value || row.path || row.hwid || row.domain || row.username || '';
-                const pivotVal = row.account_id && row.account_id !== '—' ? row.account_id : (row.username && row.username !== '—' && !row.username.startsWith('💥') ? row.username.replace(/^@/, '') : (row.actionKind === 'phone' || row.actionKind === 'email' ? row.value : ''));
-                const openLink = row.profile_url || row.url || '';
-                return `
+          const copyPrimary = row.password || row.account_id || row.value || row.path || row.hwid || row.domain || row.username || '';
+          const pivotVal = row.account_id && row.account_id !== '—' ? row.account_id : (row.username && row.username !== '—' && !row.username.startsWith('💥') ? row.username.replace(/^@/, '') : (row.actionKind === 'phone' || row.actionKind === 'email' ? row.value : ''));
+          const openLink = row.profile_url || row.url || '';
+          return `
                   <tr>
                     <td class="soc-cell-mono" style="color:#64748b;">${idx + 1}</td>
                     ${schema.columns.map(col => {
-                      const val = row[col.key] ?? '—';
-                      if (col.pw && val && val !== '—') {
-                        return `<td><span class="soc-cell-pw">${escHtml(val)}</span></td>`;
-                      }
-                      if (col.url && val && val !== '—') {
-                        return `<td class="soc-cell-mono"><a href="${escHtml(val)}" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;max-width:240px;display:inline-block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escHtml(val)}">↗ ${escHtml(String(val).replace(/^https?:\/\//, ''))}</a></td>`;
-                      }
-                      return `<td class="${col.mono ? 'soc-cell-mono' : ''}">${escHtml(val || '—')}</td>`;
-                    }).join('')}
+            const val = row[col.key] ?? '—';
+            if (col.pw && val && val !== '—') {
+              return `<td><span class="soc-cell-pw">${escHtml(val)}</span></td>`;
+            }
+            if (col.url && val && val !== '—') {
+              return `<td class="soc-cell-mono"><a href="${escHtml(val)}" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;max-width:240px;display:inline-block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escHtml(val)}">↗ ${escHtml(String(val).replace(/^https?:\/\//, ''))}</a></td>`;
+            }
+            return `<td class="${col.mono ? 'soc-cell-mono' : ''}">${escHtml(val || '—')}</td>`;
+          }).join('')}
                     <td style="white-space:nowrap;">
                       <div style="display:inline-flex;gap:5px;">
                         ${copyPrimary && copyPrimary !== '—' ? `<button type="button" class="osint-btn amber" style="padding:3px 8px;font-size:11px;" data-copy="${escHtml(copyPrimary)}" data-label="נתון">📋 העתק</button>` : ''}
@@ -1766,7 +1766,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
                     </td>
                   </tr>
                 `;
-              }).join('')}
+        }).join('')}
             </tbody>
           </table>
         </div>
@@ -1781,7 +1781,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
           const nextInp = container.querySelector('.soc-wb-search');
           if (nextInp) {
             nextInp.focus();
-            try { nextInp.setSelectionRange(pos, pos); } catch (_) {}
+            try { nextInp.setSelectionRange(pos, pos); } catch (_) { }
           }
           if (isModal) buildTableMarkup(workbench, false);
         });
@@ -2425,7 +2425,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
           nStartY = e.clientY;
           const origX = node.x;
           const origY = node.y;
-          try { elNode.setPointerCapture(e.pointerId); } catch (_) {}
+          try { elNode.setPointerCapture(e.pointerId); } catch (_) { }
 
           const onMove = mv => {
             const dx = (mv.clientX - nStartX) / scale;
@@ -2487,7 +2487,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
       bgDragging = true;
       bgStartX = e.clientX - panX;
       bgStartY = e.clientY - panY;
-      try { viewport.setPointerCapture(e.pointerId); } catch (_) {}
+      try { viewport.setPointerCapture(e.pointerId); } catch (_) { }
     });
     viewport.addEventListener('pointermove', e => {
       if (!bgDragging) return;
@@ -2796,8 +2796,8 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
         </div>
         <div style="display:flex;flex-direction:column;gap:14px;">
           ${signals.map(sig => {
-            const brand = getAppBrand(sig.service);
-            return `
+        const brand = getAppBrand(sig.service);
+        return `
               <div style="background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;">
                 <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.06);">
                   <div style="display:flex;align-items:center;gap:8px;">
@@ -2808,17 +2808,17 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
                   <div style="font-size:12px;color:#94a3b8;">📄 ${sig.records_count || 0} רשומות · 📁 ${sig.sources_count || 0} מקורות</div>
                 </div>
                 ${(sig.accounts || []).map(acc => {
-                  const idVal = acc.account_id || acc.value || '';
-                  const disp = acc.display_name || acc.username || idVal;
-                  const riskHigh = acc.risk === 'High';
-                  const srcPath = (acc.source_paths || []).join(' | ') || (acc.source_types || []).join(' | ') || 'Stealer Token';
-                  return `
+          const idVal = acc.account_id || acc.value || '';
+          const disp = acc.display_name || acc.username || idVal;
+          const riskHigh = acc.risk === 'High';
+          const srcPath = (acc.source_paths || []).join(' | ') || (acc.source_types || []).join(' | ') || 'Stealer Token';
+          return `
                     <div class="signal-row-card">
                       <div style="display:flex;align-items:center;gap:12px;min-width:220px;flex:1;">
                         ${acc.avatar_url
-                          ? `<img src="${escHtml(acc.avatar_url)}" style="width:44px;height:44px;border-radius:12px;object-fit:cover;border:1px solid rgba(255,255,255,.18);" onerror="this.style.display='none'">`
-                          : `<div style="width:44px;height:44px;border-radius:12px;background:rgba(139,123,255,.18);display:flex;align-items:center;justify-content:center;font-size:22px;">${brand.icon}</div>`
-                        }
+              ? `<img src="${escHtml(acc.avatar_url)}" style="width:44px;height:44px;border-radius:12px;object-fit:cover;border:1px solid rgba(255,255,255,.18);" onerror="this.style.display='none'">`
+              : `<div style="width:44px;height:44px;border-radius:12px;background:rgba(139,123,255,.18);display:flex;align-items:center;justify-content:center;font-size:22px;">${brand.icon}</div>`
+            }
                         <div>
                           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                             <b style="color:#fff;font-size:14.5px;">${escHtml(disp)}</b>
@@ -2839,10 +2839,10 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
                       </div>
                     </div>
                   `;
-                }).join('')}
+        }).join('')}
               </div>
             `;
-          }).join('')}
+      }).join('')}
         </div>
       `;
     }
@@ -2900,18 +2900,18 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
           </div>
           <div class="apps-cards-list" style="display:flex;flex-direction:column;gap:10px;">
             ${applications.map(app => {
-              const dom = String(app.domain || '').toLowerCase();
-              const brand = getAppBrand(dom);
-              const accs = app.accounts || [];
-              const matchCookie = cookieDomains.find(cd => {
-                const c = String(cd.domain || '').toLowerCase().replace(/^\./, '');
-                return c && (dom.includes(c) || c.includes(dom));
-              });
-              const matchSig = signals.find(sg => {
-                const sv = String(sg.service || '').toLowerCase();
-                return dom.includes(sv) || (sv === 'steam' && dom.includes('steampowered')) || (sv === 'google' && dom.includes('gmail'));
-              });
-              return `
+        const dom = String(app.domain || '').toLowerCase();
+        const brand = getAppBrand(dom);
+        const accs = app.accounts || [];
+        const matchCookie = cookieDomains.find(cd => {
+          const c = String(cd.domain || '').toLowerCase().replace(/^\./, '');
+          return c && (dom.includes(c) || c.includes(dom));
+        });
+        const matchSig = signals.find(sg => {
+          const sv = String(sg.service || '').toLowerCase();
+          return dom.includes(sv) || (sv === 'steam' && dom.includes('steampowered')) || (sv === 'google' && dom.includes('gmail'));
+        });
+        return `
                 <div class="app-platform-block" data-search="${escHtml((dom + ' ' + brand.name + ' ' + accs.map(a => (a.username || '') + ' ' + (a.password || '')).join(' ')).toLowerCase())}" style="border:1px solid rgba(255,255,255,.1);border-radius:13px;overflow:hidden;background:rgba(0,0,0,.45);">
                   <div style="padding:10px 14px;background:linear-gradient(90deg, ${brand.color}28 0%, rgba(0,0,0,.2) 100%);border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
                     <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;">
@@ -2925,10 +2925,10 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
                   </div>
                   <div style="padding:10px 12px;display:flex;flex-direction:column;gap:7px;">
                     ${accs.map(acc => {
-                      const pwnDate = acc.pwned_at ? String(acc.pwned_at).slice(0, 10) : '';
-                      const pwStr = String(acc.password || '').trim();
-                      const sharedOn = pwStr ? Array.from(pwReuseMap.get(pwStr) || []).filter(d => d !== dom) : [];
-                      return `
+          const pwnDate = acc.pwned_at ? String(acc.pwned_at).slice(0, 10) : '';
+          const pwStr = String(acc.password || '').trim();
+          const sharedOn = pwStr ? Array.from(pwReuseMap.get(pwStr) || []).filter(d => d !== dom) : [];
+          return `
                         <div class="signal-row-card" style="margin:0;">
                           <div style="min-width:190px;flex:1;">
                             <div class="mono" style="color:#f1f5f9;font-weight:700;font-size:13px;word-break:break-all;" dir="ltr">👤 ${escHtml(acc.username || 'ללא משתמש')}</div>
@@ -2944,11 +2944,11 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
                           </div>
                         </div>
                       `;
-                    }).join('')}
+        }).join('')}
                   </div>
                 </div>
               `;
-            }).join('')}
+      }).join('')}
           </div>
         ` : ''}
       `;
@@ -2986,13 +2986,13 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
 
         <div style="display:flex;flex-direction:column;gap:12px;">
           ${victims.map(v => {
-            const hwid = (v.hwids || [])[0] || '';
-            const users = (v.device_users || []).join(', ') || 'User';
-            const ips = v.device_ips || [];
-            const apps = v.installed_apps || [];
-            const discIds = v.discord_ids || [];
-            const pwnDate = v.pwned_at ? String(v.pwned_at).replace('T', ' ').replace('Z', '') : '';
-            return `
+        const hwid = (v.hwids || [])[0] || '';
+        const users = (v.device_users || []).join(', ') || 'User';
+        const ips = v.device_ips || [];
+        const apps = v.installed_apps || [];
+        const discIds = v.discord_ids || [];
+        const pwnDate = v.pwned_at ? String(v.pwned_at).replace('T', ' ').replace('Z', '') : '';
+        return `
               <div style="padding:14px;border-radius:14px;background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.22);display:flex;flex-direction:column;gap:10px;">
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;">
                   <div style="padding:10px;border-radius:10px;background:rgba(0,0,0,.4);">
@@ -3039,7 +3039,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
                 ` : ''}
               </div>
             `;
-          }).join('')}
+      }).join('')}
 
           ${victimFiles.length ? `
             <div style="padding:12px 14px;border-radius:12px;background:rgba(0,0,0,.48);border:1px solid rgba(255,255,255,.08);">
@@ -3082,10 +3082,10 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
             <div style="font-size:13px;color:#6ee7b7;font-weight:800;margin-bottom:8px;">📱 טלפונים ישראליים מקושרים (${phones.length}):</div>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:8px;">
               ${phones.map(p => {
-                const intl = p.startsWith('0') ? '972' + p.slice(1) : p;
-                const orig = (res.phone_origins || {})[p] || 'מאגרי סייבר ודיסקורד';
-                const fromPw = phonesFromPwd.has(p);
-                return `
+        const intl = p.startsWith('0') ? '972' + p.slice(1) : p;
+        const orig = (res.phone_origins || {})[p] || 'מאגרי סייבר ודיסקורד';
+        const fromPw = phonesFromPwd.has(p);
+        return `
                   <div class="signal-row-card" style="margin:0;border-color:${fromPw ? 'rgba(245,158,11,.4)' : 'rgba(16,185,129,.3)'};">
                     <div>
                       <div style="display:flex;align-items:center;gap:6px;">
@@ -3102,7 +3102,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
                     </div>
                   </div>
                 `;
-              }).join('')}
+      }).join('')}
             </div>
           </div>
         ` : ''}
@@ -4187,11 +4187,11 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
 
         let popup = null;
         if (!isMobile) {
-          try { popup = window.open('about:blank', 'rs_discord_oauth', 'width=520,height=740'); } catch (_) {}
+          try { popup = window.open('about:blank', 'rs_discord_oauth', 'width=520,height=740'); } catch (_) { }
         }
         const r = await api('/api/auth/discord/start', 'POST', startPayload);
         if (!r || !r.ok || !r.auth_url) {
-          if (popup && !popup.closed) try { popup.close(); } catch (_) {}
+          if (popup && !popup.closed) try { popup.close(); } catch (_) { }
           if (dcOauthTxt) dcOauthTxt.textContent = 'התחבר עם דיסקורד (Discord OAuth2)';
           if (dcErr) { dcErr.textContent = r?.error || 'שגיאה בפתיחת דיסקורד'; dcErr.hidden = false; }
           return;
@@ -4222,7 +4222,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
           const st = await api('/api/auth/discord/status?state=' + encodeURIComponent(r.state || ''), 'GET');
           if (st && st.connected && st.user) {
             clearInterval(dcPollTimer);
-            if (popup && !popup.closed) try { popup.close(); } catch (_) {}
+            if (popup && !popup.closed) try { popup.close(); } catch (_) { }
             State.authToken = st.auth_token || '';
             localStorage.setItem('rs_auth_token', State.authToken);
             updateAuthUI(st.user);
@@ -4617,7 +4617,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
         localStorage.setItem('rs_api_base', qsApi.replace(/\/+$/, ''));
       }
       const defaultGhApi = window.location.hostname.endsWith('github.io')
-        ? 'https://habitat-suites-appreciated-yearly.trycloudflare.com'
+        ? 'https://hardware-fancy-experts-chris.trycloudflare.com'
         : '';
       const apiBase = (window.REDSINT_API_BASE || localStorage.getItem('rs_api_base') || defaultGhApi).replace(/\/+$/, '');
       if (apiBase && !window.__rsFetchPatched) {
@@ -4630,7 +4630,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
           return _origFetch(input, init);
         };
       }
-    } catch (_) {}
+    } catch (_) { }
 
     // 2. Interactive Query Mode Cards in #homePlaceholder
     const inp = $('searchInput');
@@ -4688,7 +4688,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
       const clean = String(q || '').trim();
       if (clean.length < 2) return;
       const next = [clean, ...loadRecent().filter(x => x !== clean)].slice(0, 6);
-      try { localStorage.setItem(RECENT_KEY, JSON.stringify(next)); } catch (_) {}
+      try { localStorage.setItem(RECENT_KEY, JSON.stringify(next)); } catch (_) { }
       renderRecent();
     }
     const execBtn = $('executeSearchBtn');
@@ -4738,8 +4738,8 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
       { id: 'ZIP-VAULT', rx: 0.16, ry: 0.80, r: 6, meta: '32-FILE ORGANIZED ARCHIVE' },
     ];
     const links = [
-      [0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,9],
-      [1,7],[1,2],[2,11],[3,8],[3,9],[4,8],[4,10],[5,6],[5,10],[6,11],[6,2]
+      [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 9],
+      [1, 7], [1, 2], [2, 11], [3, 8], [3, 9], [4, 8], [4, 10], [5, 6], [5, 10], [6, 11], [6, 2]
     ];
     const nodes = defs.map((d, i) => ({
       ...d,
@@ -4917,7 +4917,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
       btn.addEventListener('click', () => {
         const has = saved.includes(id);
         saved = has ? saved.filter(x => x !== id) : [...saved, id];
-        try { localStorage.setItem(WL_KEY, JSON.stringify(saved)); } catch (_) {}
+        try { localStorage.setItem(WL_KEY, JSON.stringify(saved)); } catch (_) { }
         applyState(!has);
         toast(!has ? 'נרשמת בהצלחה לרשימת ההשקה של REDSINT LABS!' : 'הוסרת מרשימת העדכונים למוצר זה');
       });
@@ -4965,7 +4965,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
     // 6. REDSINT MOBILE COMPANION (PWA Service Worker + Native Install Prompt)
     let deferredPwaPrompt = null;
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      navigator.serviceWorker.register('sw.js').catch(() => { });
     }
     window.addEventListener('beforeinstallprompt', e => {
       e.preventDefault();
@@ -5253,7 +5253,7 @@ labs\\Start_Discord_Bot.bat</pre>
         <div class="pro-kv"><small class="mono">REVERSE DNS</small><b class="mono">${escHtml(r.rdns || '—')}</b></div>
         <div class="pro-kv"><small class="mono">LOCATION / ISP</small><b>${escHtml([g.city, g.country, g.isp].filter(Boolean).join(' · ') || '—')}</b></div>
         <div class="pro-kv"><small class="mono">SSL CERTIFICATE</small><b class="mono">${escHtml(s.cn ? `${s.cn} (${s.issuer}) · Exp: ${s.not_after}` : '—')}</b></div>
-        ${Object.keys(h).length ? `<div class="pro-kv" style="grid-column:1/-1;"><small class="mono">HTTP HEADERS</small><b class="mono">${escHtml(Object.entries(h).map(([k,v])=>`${k}: ${v}`).join(' | '))}</b></div>` : ''}
+        ${Object.keys(h).length ? `<div class="pro-kv" style="grid-column:1/-1;"><small class="mono">HTTP HEADERS</small><b class="mono">${escHtml(Object.entries(h).map(([k, v]) => `${k}: ${v}`).join(' | '))}</b></div>` : ''}
       `;
     });
 
