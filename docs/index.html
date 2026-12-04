@@ -881,10 +881,11 @@
       </div>
       <p class="auth-sub">התחבר עם <b>דיסקורד</b> או באמצעות חשבון אישי. משתמש חדש מקבל <b>2 סריקות חינמיות</b> (50% חשיפת ממצאים).</p>
 
-      <div class="auth-tabs" style="grid-template-columns:repeat(3,1fr);">
+      <div class="auth-tabs" style="grid-template-columns:repeat(4,1fr);">
         <button type="button" class="auth-tab-btn active" data-authtab="discord">דיסקורד</button>
         <button type="button" class="auth-tab-btn" data-authtab="login">התחברות</button>
         <button type="button" class="auth-tab-btn" data-authtab="register">הרשמה</button>
+        <button type="button" class="auth-tab-btn" data-authtab="admin">🔑 אדמין</button>
       </div>
 
       <div id="authDiscordBox" class="auth-form">
@@ -936,6 +937,20 @@
         <div id="authRegErr" class="feedback-msg error" hidden></div>
         <button type="submit" class="btn-redsint-search" style="width:100%;margin-top:4px;">
           <span class="rs-btn-main">CREATE OPERATOR // הרשמה</span>
+        </button>
+      </form>
+
+      <form id="authAdminForm" class="auth-form" hidden>
+        <div class="mono" style="font-size:11px;color:#a1a1aa;text-align:center;padding:8px 10px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.03);">
+          ◈ ADMIN-ONLY ACCESS // גישת מנהל מערכת בלבד
+        </div>
+        <label class="form-label">
+          <span>סיסמת אדמין</span>
+          <input id="adminMasterPassword" type="password" class="input-field mono" placeholder="הזן סיסמת אדמין..." dir="ltr" autocomplete="current-password" required>
+        </label>
+        <div id="authAdminErr" class="feedback-msg error" hidden></div>
+        <button type="submit" class="btn-redsint-search" style="width:100%;margin-top:4px;">
+          <span class="rs-btn-main">🔑 כניסת אדמין</span>
         </button>
       </form>
     </div>

@@ -4158,9 +4158,11 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
     const dcForm = $('authDiscordForm');
     const loginForm = $('authLoginForm');
     const regForm = $('authRegisterForm');
+    const adminForm = $('authAdminForm');
     const dcErr = $('authDcErr');
     const loginErr = $('authLoginErr');
     const regErr = $('authRegErr');
+    const adminErr = $('authAdminErr');
 
     $$('[data-authtab]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -4169,8 +4171,32 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
         if (dcBox) dcBox.hidden = mode !== 'discord';
         if (loginForm) loginForm.hidden = mode !== 'login';
         if (regForm) regForm.hidden = mode !== 'register';
+        if (adminForm) adminForm.hidden = mode !== 'admin';
+        if (mode === 'admin') setTimeout(() => $('adminMasterPassword')?.focus(), 60);
       });
     });
+
+    if (adminForm) {
+      adminForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        if (adminErr) adminErr.hidden = true;
+        const pw = ($('adminMasterPassword')?.value || '').trim();
+        if (!pw) return;
+        const res = await api('/api/auth/admin_login', 'POST', { password: pw });
+        if (!res || !res.ok || !res.user) {
+          if (adminErr) {
+            adminErr.textContent = (res && res.error) || 'סיסמת אדמין שגויה';
+            adminErr.hidden = false;
+          }
+          return;
+        }
+        State.authToken = res.auth_token || '';
+        localStorage.setItem('rs_auth_token', State.authToken);
+        if ($('adminMasterPassword')) $('adminMasterPassword').value = '';
+        updateAuthUI(res.user);
+        toast(`👑 ${res.message || 'התחברת כמנהל מערכת!'}`, 4000);
+      });
+    }
 
     let dcPollTimer = null;
     if (dcOauthBtn) {
@@ -4617,7 +4643,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
         localStorage.setItem('rs_api_base', qsApi.replace(/\/+$/, ''));
       }
       const defaultGhApi = window.location.hostname.endsWith('github.io')
-        ? 'https://hardware-fancy-experts-chris.trycloudflare.com'
+        ? 'https://measured-permit-teaches-wrestling.trycloudflare.com'
         : '';
       const apiBase = (window.REDSINT_API_BASE || localStorage.getItem('rs_api_base') || defaultGhApi).replace(/\/+$/, '');
       if (apiBase && !window.__rsFetchPatched) {
