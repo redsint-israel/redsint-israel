@@ -150,17 +150,18 @@
       if (modalDisp) modalDisp.textContent = '∞ (ללא הגבלה)';
       if (btnCost) btnCost.textContent = user.is_admin ? '∞ ADMIN' : '∞ PRO';
     } else {
-      const rem = user.scans_remaining != null ? user.scans_remaining : Math.max(0, 2 - (user.free_scans_used || 0));
+      const lim = user.free_scans_limit || 5;
+      const rem = user.scans_remaining != null ? user.scans_remaining : Math.max(0, lim - (user.free_scans_used || 0));
       State.credits = user.credits != null ? user.credits : rem * 2;
-      if (disp) disp.textContent = `${rem}/2`;
-      if (tierLbl) tierLbl.textContent = 'סריקות חינם';
-      if (tierIcon) tierIcon.textContent = '🛡️';
+      if (disp) disp.textContent = `${rem}/${lim}`;
+      if (tierLbl) tierLbl.textContent = 'חיפושים היום';
+      if (tierIcon) tierIcon.textContent = '◈';
       if (upgBadge) {
         upgBadge.textContent = 'UPGRADE';
         upgBadge.style.background = '';
       }
-      if (modalDisp) modalDisp.textContent = `${rem}/2 סריקות`;
-      if (btnCost) btnCost.textContent = rem > 0 ? `FREE (${rem}/2)` : '🔒 PRO';
+      if (modalDisp) modalDisp.textContent = `${rem}/${lim} חיפושים היום`;
+      if (btnCost) btnCost.textContent = rem > 0 ? `FREE (${rem}/${lim})` : '🔒 PRO';
     }
   }
 
@@ -4322,7 +4323,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
         State.authToken = res.auth_token || '';
         localStorage.setItem('rs_auth_token', State.authToken);
         updateAuthUI(res.user);
-        toast(`🛡️ נרשמת בהצלחה! קיבלת 2 סריקות חינם.`);
+        toast(`🛡️ נרשמת בהצלחה! יש לך 5 חיפושים חינם בכל יום.`);
       });
     }
 
@@ -4648,7 +4649,7 @@ ${dbHits ? sec(`🗄️ הצלבות במאגרים המקומיים (${(di.loca
         localStorage.setItem('rs_api_base', qsApi.replace(/\/+$/, ''));
       }
       const defaultGhApi = window.location.hostname.endsWith('github.io')
-        ? 'https://huntington-therapy-production-estimate.trycloudflare.com'
+        ? 'https://seeker-happy-gardens-broadcast.trycloudflare.com'
         : '';
       const apiBase = (window.REDSINT_API_BASE || localStorage.getItem('rs_api_base') || defaultGhApi).replace(/\/+$/, '');
       if (apiBase && !window.__rsFetchPatched) {
