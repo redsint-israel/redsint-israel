@@ -5734,3 +5734,306 @@ html, body {
   .hv6-orbital-wrap { height: 290px !important; }
   .hv6-center-logo { width: 96px !important; height: 96px !important; }
 }
+
+
+/* ========================================================================= */
+/* REDSINT v6.5 — CONVERSION & LUXURY MONOCHROME POLISH (100% BLACK & WHITE) */
+/* Clean v6.0 foundation + high-converting customer sections · 60FPS GPU     */
+/* ========================================================================= */
+
+/* Subtle Chrome Sheen on Hero Title + Glossy Sweep on Primary Buttons */
+.hero-v6-title {
+  background: linear-gradient(108deg, #ffffff 0%, #ffffff 38%, #a1a1aa 48%, #ffffff 58%, #e4e4e7 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: v65TitleSheen 6s ease-in-out infinite;
+}
+@keyframes v65TitleSheen {
+  0%, 100% { background-position: 100% 50%; }
+  50% { background-position: 0% 50%; }
+}
+
+.btn-mono-primary {
+  position: relative;
+  overflow: hidden;
+}
+.btn-mono-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-mono-primary:hover::after {
+  left: 165%;
+}
+
+/* Animated SVG Data Lines in Bento Link Graph */
+.bento-visual-graph svg line {
+  animation: v65DashFlow 2.6s linear infinite;
+}
+@keyframes v65DashFlow {
+  to { stroke-dashoffset: -24; }
+}
+
+/* Crisp Top-Edge Specular Highlight on Cards */
+.bento-card,
+.land-step,
+.lab-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.bento-card:hover,
+.land-step:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Hero Conversion Trust Strip */
+.v65-hero-trust {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #a1a1aa;
+  letter-spacing: 0.5px;
+  padding-top: 2px;
+}
+
+/* Comparison Matrix */
+.v65-compare-card {
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(14, 14, 18, 0.92), rgba(5, 5, 7, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.v65-cmp-row {
+  display: grid;
+  grid-template-columns: 1.15fr 1.25fr 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 16px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13.5px;
+  transition: background 0.2s ease;
+}
+.v65-cmp-row:last-child {
+  border-bottom: none;
+}
+.v65-cmp-row:not(.v65-cmp-head):hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+.v65-cmp-head {
+  background: rgba(255, 255, 255, 0.045);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  color: #a1a1aa;
+}
+.v65-cmp-row b {
+  color: #ffffff;
+  font-weight: 800;
+}
+.v65-cmp-ours {
+  color: #ffffff;
+  font-weight: 700;
+}
+.v65-cmp-old {
+  color: #71717a;
+}
+
+/* 3-Tier Conversion Pricing Grid */
+.v65-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+.v65-tier {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 22px;
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
+}
+.v65-tier:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.38);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.84), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.v65-tier-featured {
+  border-color: rgba(255, 255, 255, 0.65) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(8, 8, 10, 0.98)) !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(255, 255, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+.v65-tier-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #a1a1aa;
+  letter-spacing: 0.8px;
+}
+.v65-badge-white {
+  background: #ffffff;
+  color: #000000;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 900;
+}
+.v65-badge-outline {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.v65-li-off {
+  color: #71717a !important;
+}
+.v65-btn-invert:hover {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+}
+.v65-pay-badges {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 11px;
+  color: #a1a1aa;
+  letter-spacing: 0.7px;
+}
+
+/* Verified Operator Reviews Grid */
+.v65-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.v65-review-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 20px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(14, 14, 18, 0.9), rgba(6, 6, 8, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+.v65-review-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78);
+}
+.v65-stars {
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #ffffff;
+}
+.v65-quote {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: #e4e4e7;
+  flex: 1;
+}
+.v65-reviewer {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.v65-av {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #000000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+.v65-reviewer b {
+  display: block;
+  font-size: 13.5px;
+  color: #ffffff;
+}
+.v65-reviewer span {
+  display: block;
+  font-size: 10.5px;
+  color: #a1a1aa;
+  margin-top: 2px;
+}
+
+/* Final High-Converting Spotlight CTA Banner */
+.v65-final-cta {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 46px 28px;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse 65% 60% at 50% 0%, rgba(255, 255, 255, 0.12), transparent 70%),
+    linear-gradient(180deg, rgba(16, 16, 20, 0.94), rgba(4, 4, 6, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.v65-final-cta h2 {
+  margin: 10px 0 10px;
+  font-size: clamp(24px, 3.4vw, 38px);
+  font-weight: 900;
+  color: #ffffff;
+}
+.v65-final-cta p {
+  margin: 0 auto 24px;
+  max-width: 600px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #d4d4d8;
+}
+.v65-final-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 960px) {
+  .v65-pricing-grid,
+  .v65-reviews-grid {
+    grid-template-columns: 1fr;
+  }
+  .v65-cmp-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 14px 16px;
+  }
+  .v65-cmp-head {
+    display: none;
+  }
+}

@@ -188,7 +188,12 @@
     const btn = e.target.closest('[data-open-checkout]');
     if (btn) {
       e.preventDefault();
-      openCheckoutModal('שדרג ל-REDSINT PREMIUM כדי לפתוח את כל 100% הממצאים הנעולים, להוריד דוחות מלאים ולקבל סריקות ללא הגבלה.');
+      const targetPlan = btn.dataset.selectPlan;
+      if (targetPlan) {
+        const planCard = document.querySelector(`[data-plan="${targetPlan}"]`);
+        if (planCard) planCard.click();
+      }
+      openCheckoutModal('שדרג ל-REDSINT PREMIUM בצורה מאובטחת דרך PayPal / כרטיס אשראי לפתיחה מיידית.');
     }
   });
 
