@@ -5503,6 +5503,65 @@ labs\\Start_Discord_Bot.bat</pre>
     });
   }
 
+  // =========================================================================
+  // 16. v6.6 CONVERSION INTERACTIONS (PROMO BAR, FREE↔PRO DEMO, SHARE)
+  // =========================================================================
+  function initV66ConversionUX() {
+    const promo = $('v66PromoStrip');
+    const promoClose = $('v66PromoClose');
+    if (promo && sessionStorage.getItem('rs_promo_closed') === '1') {
+      promo.style.display = 'none';
+    }
+    if (promoClose && promo) {
+      promoClose.addEventListener('click', () => {
+        promo.style.display = 'none';
+        sessionStorage.setItem('rs_promo_closed', '1');
+      });
+    }
+
+    // Interactive FREE <-> PRO Unblur Demo Toggle
+    const demoCard = $('v66DemoCard');
+    const demoCap = $('v66DemoCaption');
+    $$('[data-demo-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isPro = btn.dataset.demoMode === 'pro';
+        $$('[data-demo-mode]').forEach(b => b.classList.toggle('active', b === btn));
+        if (demoCard) demoCard.classList.toggle('is-pro-preview', isPro);
+        if (demoCap) {
+          demoCap.textContent = isPro
+            ? '✦ מצב PRO (100% פתוח): כל הממצאים, הקשרים, ה-IP וייצוא ה-ZIP המלא נחשפים מיד!'
+            : 'במצב FREE חלק מהממצאים והייצוא נעולים — לחץ על "מצב PRO" למעלה כדי לראות את ההבדל.';
+          demoCap.style.color = isPro ? '#ffffff' : '#a1a1aa';
+        }
+        $$('.v66-tag-lock').forEach(t => { t.textContent = isPro ? 'UNLOCKED ✓' : 'PRO ONLY'; });
+      });
+    });
+
+    // Organic Share / Copy Site Link Button
+    const shareBtn = $('v66ShareSiteBtn');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', async () => {
+        const shareUrl = 'https://redsint-israel.github.io/redsint-israel/';
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: 'REDSINT ISRAEL',
+              text: 'פלטפורמת מודיעין סייבר ו-OSINT מהירה עם 58.1M רשומות וגרף קשרים חי.',
+              url: shareUrl,
+            });
+            return;
+          } catch (_) {}
+        }
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          toast('✓ קישור האתר הועתק ללוח — שלח לחברים!', 3500);
+        } catch (_) {
+          toast(shareUrl, 4000);
+        }
+      });
+    }
+  }
+
   // Boot Application
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
@@ -5513,6 +5572,7 @@ labs\\Start_Discord_Bot.bat</pre>
       initHomeGraphDemo();
       initLiveTelemetryTerminal();
       initLabsAndMicroAnimations();
+      initV66ConversionUX();
       initAuthAndCheckout();
       initEvents();
       bootSession();
@@ -5525,6 +5585,7 @@ labs\\Start_Discord_Bot.bat</pre>
     initHomeGraphDemo();
     initLiveTelemetryTerminal();
     initLabsAndMicroAnimations();
+    initV66ConversionUX();
     initAuthAndCheckout();
     initEvents();
     bootSession();

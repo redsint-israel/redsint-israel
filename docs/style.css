@@ -6037,3 +6037,209 @@ html, body {
     display: none;
   }
 }
+
+
+/* ========================================================================= */
+/* REDSINT v6.6 — TOP PROMO BAR, FREE↔PRO UNBLUR DEMO & GUARANTEE STRIP      */
+/* ========================================================================= */
+
+.v66-promo-strip {
+  position: relative;
+  z-index: 950;
+  width: 100%;
+  background: #08080a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 8px 42px 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+  color: #e4e4e7;
+}
+.v66-promo-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  text-align: center;
+}
+.v66-promo-cta {
+  appearance: none;
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.v66-promo-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.35);
+}
+.v66-promo-close {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: #71717a;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+.v66-promo-close:hover {
+  color: #ffffff;
+}
+
+.v66-top-pro-btn {
+  appearance: none;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #ffffff;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.v66-top-pro-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
+}
+
+/* Interactive FREE <-> PRO Unblur Demo Card */
+.v66-demo-card {
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(14, 14, 18, 0.94), rgba(5, 5, 7, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.v66-demo-card.is-pro-preview {
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.88), 0 0 36px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+.v66-demo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.v66-demo-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: #020203;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  gap: 4px;
+}
+.v66-sw-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #a1a1aa;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.22s ease, color 0.22s ease;
+}
+.v66-sw-btn.active {
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.26);
+}
+.v66-demo-grid {
+  display: flex;
+  flex-direction: column;
+}
+.v66-demo-row {
+  display: grid;
+  grid-template-columns: 150px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 15px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.v66-k {
+  font-size: 11px;
+  font-weight: 800;
+  color: #a1a1aa;
+  letter-spacing: 0.8px;
+}
+.v66-v {
+  font-size: 12.5px;
+  color: #ffffff;
+  direction: ltr;
+  text-align: left;
+  transition: filter 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+.v66-demo-card:not(.is-pro-preview) .v66-blur-val {
+  filter: blur(6px);
+  opacity: 0.55;
+  user-select: none;
+}
+.v66-demo-card.is-pro-preview .v66-blur-val {
+  filter: blur(0);
+  opacity: 1;
+}
+.v66-tag {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #d4d4d8;
+}
+.v66-demo-card.is-pro-preview .v66-tag-lock {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+.v66-demo-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px 22px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.v66-guarantee-row {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #e4e4e7;
+}
+
+@media (max-width: 720px) {
+  .v66-demo-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 13px 16px;
+  }
+  .v66-top-pro-btn {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+}

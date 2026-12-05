@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261205_v65">
+  <link rel="stylesheet" href="style.css?v=20261205_v66">
 </head>
 <body class="oled-theme">
   <!-- 60fps GPU Monochrome Cursor Aura -->
@@ -37,6 +37,16 @@
   <div class="cyber-bg" aria-hidden="true">
     <canvas id="bg3dCanvas" class="bg-3d-canvas"></canvas>
     <div class="cyber-grid"></div>
+  </div>
+
+  <!-- Classy Monochrome Top Conversion Bar (Dismissible) -->
+  <div id="v66PromoStrip" class="v66-promo-strip mono">
+    <div class="v66-promo-inner">
+      <span class="dot-live"></span>
+      <span>REDSINT PRO LIVE · תשלום מאובטח ב-PayPal / אשראי ישראלי + 50,000 AI Tokens · פתיחה מיידית</span>
+      <button type="button" class="v66-promo-cta" data-open-checkout="1" data-select-plan="pro_monthly">שדרג עכשיו ↵</button>
+    </div>
+    <button type="button" id="v66PromoClose" class="v66-promo-close" aria-label="סגור">✕</button>
   </div>
 
   <!-- Floating Pill Glassmorphic Top Navigation Header (v6.0) -->
@@ -67,6 +77,7 @@
       <!-- Clean Single-Row Operator Status -->
       <div class="topbar-actions">
         <button id="cmdPaletteTrigger" class="pill-kbd mono" type="button" title="תפריט פקודות מהיר (Ctrl+K)">⌘K</button>
+        <button type="button" class="v66-top-pro-btn" data-open-checkout="1" data-select-plan="pro_monthly" title="שדרג ל-REDSINT PRO">✦ שדרג PRO</button>
         <button id="creditBadgeBtn" class="pill-clean" type="button" title="סטטוס חשבון">
           <span id="tierIcon">◈</span>
           <b id="userCreditDisplay" class="mono">2/2</b>
@@ -394,12 +405,71 @@
         </div>
       </section>
 
+      <!-- SCROLL-REVEAL SECTION 2.8: INTERACTIVE FREE vs PRO UNBLUR DEMO -->
+      <section class="land-section scroll-reveal" id="v66DemoSection">
+        <div class="land-head">
+          <span class="land-kicker mono">02.8 // INTERACTIVE BEFORE &amp; AFTER</span>
+          <h2 class="land-title">ראה בעיניים מה נפתח ב-REDSINT PRO</h2>
+          <p class="land-sub">לחץ על המתג למטה כדי לעבור בין תצוגת <b>FREE (50% מוסתר)</b> לבין תצוגת <b>PRO (100% פתוח)</b> על דוח לדוגמה.</p>
+        </div>
+
+        <div class="v66-demo-card" id="v66DemoCard">
+          <div class="v66-demo-bar">
+            <div class="mono" style="font-size:11.5px;color:#d4d4d8;">
+              <span class="dot-live"></span> SAMPLE DOSSIER // TARGET: <b style="color:#fff;">DEMO_OPERATOR</b>
+            </div>
+            <div class="v66-demo-switch" role="group" aria-label="החלף תצוגה">
+              <button type="button" class="v66-sw-btn active" data-demo-mode="free">🔒 מצב FREE (50%)</button>
+              <button type="button" class="v66-sw-btn" data-demo-mode="pro">✦ מצב PRO (100%)</button>
+            </div>
+          </div>
+
+          <div class="v66-demo-grid">
+            <div class="v66-demo-row">
+              <span class="mono v66-k">DISCORD ID</span>
+              <span class="mono v66-v">1541925406477783164 (VERIFIED)</span>
+              <span class="v66-tag mono">OPEN</span>
+            </div>
+            <div class="v66-demo-row">
+              <span class="mono v66-k">PLATFORMS</span>
+              <span class="mono v66-v">DISCORD · STEAM · GITHUB · GMAIL · INSTAGRAM</span>
+              <span class="v66-tag mono">OPEN</span>
+            </div>
+            <div class="v66-demo-row v66-locked-row">
+              <span class="mono v66-k">SHARED SIGNALS</span>
+              <span class="mono v66-v v66-blur-val">3 REUSED HASH CLUSTERS · 2 LINKED HOSTS (WIN11-PRO)</span>
+              <span class="v66-tag v66-tag-lock mono">PRO ONLY</span>
+            </div>
+            <div class="v66-demo-row v66-locked-row">
+              <span class="mono v66-k">NETWORK / IP</span>
+              <span class="mono v66-v v66-blur-val">IL-TEL-AVIV · ASN-12400 · MULTI-HOP CONFIRMED</span>
+              <span class="v66-tag v66-tag-lock mono">PRO ONLY</span>
+            </div>
+            <div class="v66-demo-row v66-locked-row">
+              <span class="mono v66-k">ZIP EXPORT</span>
+              <span class="mono v66-v v66-blur-val">REDSINT_CASE_DEMO.zip (32 FILES · CSV · JSON · PNG GRAPH)</span>
+              <span class="v66-tag v66-tag-lock mono">PRO ONLY</span>
+            </div>
+          </div>
+
+          <div class="v66-demo-foot">
+            <span id="v66DemoCaption" class="mono" style="font-size:12px;color:#a1a1aa;">במצב FREE חלק מהממצאים והייצוא נעולים — לחץ על "מצב PRO" למעלה כדי לראות את ההבדל.</span>
+            <button type="button" class="btn-mono-primary" data-open-checkout="1" data-select-plan="pro_monthly" style="padding:10px 20px;font-size:13px;">פתח 100% ממצאים עכשיו (₪79) ↵</button>
+          </div>
+        </div>
+      </section>
+
       <!-- SCROLL-REVEAL SECTION 3: CONVERSION 3-TIER PRICING -->
       <section class="land-section scroll-reveal">
         <div class="land-head">
           <span class="land-kicker mono">03 // ACCESS TIERS · INSTANT PAYPAL LIVE</span>
           <h2 class="land-title">מסלולי שימוש באתר</h2>
           <p class="land-sub">שדרוג מאובטח דרך PayPal (תומך בכרטיסי אשראי ישראליים ללא חשבון PayPal) — המנוי והטוקנים נפתחים אוטומטית.</p>
+          <div class="v66-guarantee-row mono">
+            <span>✓ ללא חיוב מתחדש אוטומטי מפתיע</span>
+            <span>✓ הפעלת PRO תוך 3 שניות</span>
+            <span>✓ תמיכה ישירה בדיסקורד</span>
+          </div>
         </div>
 
         <div class="v65-pricing-grid">
@@ -646,6 +716,7 @@
           <div class="v65-final-actions">
             <button type="button" class="btn-mono-primary" data-open-checkout="1" data-select-plan="pro_monthly">✦ שדרג ל-REDSINT PRO (₪79)</button>
             <button type="button" class="btn-mono-ghost" data-go-search="1">🔍 התחל ב-2 סריקות חינם</button>
+            <button type="button" class="btn-mono-ghost" id="v66ShareSiteBtn">📤 שתף את האתר עם חבר</button>
           </div>
         </div>
       </section>
@@ -1261,6 +1332,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast-box" hidden></div>
 
-  <script src="app.js?v=20261205_v65"></script>
+  <script src="app.js?v=20261205_v66"></script>
 </body>
 </html>
