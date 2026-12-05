@@ -6243,3 +6243,94 @@ html, body {
     font-size: 11px;
   }
 }
+
+/* ========================================================================= */
+/* v6.7 FULL-WIDTH PANORAMIC ORBITAL TOP BANNER                              */
+/* ========================================================================= */
+.v67-hero-panoramic {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.v67-panoramic-stage {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 22px;
+}
+
+.v67-panoramic-stage .hv6-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.v67-panoramic-stage .hv6-stage-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.v67-orbital-wide {
+  width: 100% !important;
+  height: 330px !important;
+  position: relative;
+}
+
+.v67-orbital-wide #orbitalLogoCanvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.v67-hero-stack {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  grid-template-columns: 1fr !important;
+}
+
+.v67-hero-copy-wide {
+  width: 100%;
+  max-width: 860px;
+  align-items: center;
+  text-align: center;
+}
+
+.v67-hero-copy-wide .hero-v6-desc {
+  max-width: 720px;
+  text-align: center;
+}
+
+.v67-hero-copy-wide .hero-v6-search {
+  width: 100%;
+  max-width: 760px;
+}
+
+.v67-hero-copy-wide .hero-v6-ctas,
+.v67-hero-copy-wide .v65-hero-trust {
+  justify-content: center;
+}
+
+.v67-hero-copy-wide .hero-v6-kpis {
+  width: 100%;
+  max-width: 820px;
+}
+
+@media (max-width: 720px) {
+  .v67-orbital-wide {
+    height: 240px !important;
+  }
+  .v67-panoramic-stage .hv6-stage-head {
+    font-size: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261205_v66">
+  <link rel="stylesheet" href="style.css?v=20261205_v67">
 </head>
 <body class="oled-theme">
   <!-- 60fps GPU Monochrome Cursor Aura -->
@@ -71,7 +71,6 @@
         <button class="top-nav-tab" id="navCrossBtn" type="button">הצלבות</button>
         <button class="top-nav-tab" id="navCreditsBtn" type="button">פרימיום</button>
         <a href="https://discord.gg/Nzg8QSFUyd" target="_blank" rel="noopener noreferrer" class="top-nav-tab">דיסקורד</a>
-        <a id="adminPanelBtn" href="/admin/" target="_blank" rel="noopener" class="top-nav-tab top-nav-admin" hidden>אדמין</a>
       </nav>
 
       <!-- Clean Single-Row Operator Status -->
@@ -100,20 +99,43 @@
     <!-- =================================================================== -->
     <div id="viewHome" class="site-view">
       <!-- =============================================================== -->
-      <!-- HERO v6.0: EDITORIAL SPLIT-HERO + INSTANT SEARCH + 3D STAGE     -->
+      <!-- HERO: FULL-WIDTH PANORAMIC ORBITAL BANNER + CENTERED EDITORIAL  -->
       <!-- =============================================================== -->
-      <section class="hero-v6-section">
-        <div class="hero-v6-grid">
-          <!-- Right Column: Editorial Headline, Instant Search & Live KPIs -->
-          <div class="hero-v6-copy">
+      <section class="hero-v6-section v67-hero-panoramic">
+        <!-- Full-Width Panoramic 3D Orbital Logo Showcase across the entire top -->
+        <div class="hero-v6-stage-card v67-panoramic-stage">
+          <div class="hv6-stage-head mono" dir="ltr">
+            <span>◈ <span id="statDiscordName">REDSINT ISRAEL</span> // LIVE NODE</span>
+            <span class="hv6-stage-live"><i class="dot-live"></i> <b id="statDiscordOnline">—</b> ONLINE · <b id="statDiscordMembers">—</b> MEMBERS</span>
+          </div>
+
+          <div class="orbital-stage-wrap hv6-orbital-wrap v67-orbital-wide">
+            <canvas id="orbitalLogoCanvas" width="1280" height="360"></canvas>
+            <div class="orbital-center-logo hv6-center-logo">
+              <img id="orbitalServerLogo" src="logo.png" alt="REDSINT ISRAEL" class="server-logo-mono-big" onerror="this.src='logo.svg'">
+            </div>
+            <div class="graph-hud-reticles"><i class="r-tl"></i><i class="r-tr"></i><i class="r-bl"></i><i class="r-br"></i></div>
+          </div>
+
+          <div class="hv6-stage-foot mono" dir="ltr">
+            <span>ENGINE: 60FPS OLED</span>
+            <span>•</span>
+            <span>OAUTH2 + IP-GUARD</span>
+            <span>•</span>
+            <span>⌘K PALETTE</span>
+          </div>
+        </div>
+
+        <div class="hero-v6-grid v67-hero-stack">
+          <!-- Editorial Headline, Instant Search & Live KPIs -->
+          <div class="hero-v6-copy v67-hero-copy-wide">
             <div class="hero-v6-pill mono">
               <span class="dot-live"></span>
               <span>REDSINT OS v6.0 // ZERO-TRUST INTELLIGENCE</span>
             </div>
 
             <h1 class="hero-v6-title">
-              REDSINT<br>
-              <span class="hero-v6-dim">ISRAEL</span>
+              REDSINT <span class="hero-v6-dim">ISRAEL</span>
             </h1>
 
             <p class="hero-v6-desc">
@@ -163,30 +185,6 @@
                 <span class="hv6-kpi-val mono" id="statTotalScans">—</span>
                 <span class="hv6-kpi-lbl">סריקות עומק בזמן אמת</span>
               </div>
-            </div>
-          </div>
-
-          <!-- Left Column: Glass 3D Holographic Orbital Logo Showcase -->
-          <div class="hero-v6-stage-card">
-            <div class="hv6-stage-head mono">
-              <span>◈ <span id="statDiscordName">REDSINT ISRAEL</span> // LIVE NODE</span>
-              <span class="hv6-stage-live"><i class="dot-live"></i> <b id="statDiscordOnline">—</b> ONLINE · <b id="statDiscordMembers">—</b> MEMBERS</span>
-            </div>
-
-            <div class="orbital-stage-wrap hv6-orbital-wrap">
-              <canvas id="orbitalLogoCanvas" width="640" height="440"></canvas>
-              <div class="orbital-center-logo hv6-center-logo">
-                <img id="orbitalServerLogo" src="logo.png" alt="REDSINT ISRAEL" class="server-logo-mono-big" onerror="this.src='logo.svg'">
-              </div>
-              <div class="graph-hud-reticles"><i class="r-tl"></i><i class="r-tr"></i><i class="r-bl"></i><i class="r-br"></i></div>
-            </div>
-
-            <div class="hv6-stage-foot mono">
-              <span>ENGINE: 60FPS OLED</span>
-              <span>•</span>
-              <span>OAUTH2 + IP-GUARD</span>
-              <span>•</span>
-              <span>⌘K PALETTE</span>
             </div>
           </div>
         </div>
